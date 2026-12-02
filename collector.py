@@ -24,17 +24,17 @@ ETF_CODES = ('00922', '00918', '00878', '0056', '00929')
 ENDPOINTS = {
     'twse_stocks': 'https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL',
     'twse_index': 'https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK',
-    'twse_institutional': 'https://openapi.twse.com.tw/v1/exchangeReport/T86',
-    'twse_margin': 'https://openapi.twse.com.tw/v1/exchangeReport/MI_MARGN',
+    'twse_institutional': 'https://www.twse.com.tw/rwd/zh/fund/T86?date={date}&selectType=ALLBUT0999&response=json',
+    'twse_margin': 'https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date={date}&selectType=ALL&response=json',
     'taifex_futures': 'https://openapi.taifex.com.tw/v1/DailyMarketReportFut',
     'taifex_put_call': 'https://openapi.taifex.com.tw/v1/PutCallRatio',
     'taifex_institutional': 'https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate',
     # TPEx 的端點名稱可能更新，失敗會在 sources 明確留下紀錄，不會被當成已核實。
     'tpex_stocks': 'https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes',
 }
-US_SYMBOLS = {'sp500': '^spx', 'nasdaq': '^ndq', 'dow': '^dji', 'nasdaq100': '^ndx',
-              'sox': '^sox', 'tsm_adr': 'tsm.us', 'nvidia': 'nvda.us', 'ewt': 'ewt.us'}
-HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; TWMarketEvidence/0.1; research-only)',
+US_SYMBOLS = {'sp500': '^GSPC', 'nasdaq': '^IXIC', 'dow': '^DJI', 'nasdaq100': '^NDX',
+              'sox': '^SOX', 'tsm_adr': 'TSM', 'nvidia': 'NVDA', 'ewt': 'EWT'}
+HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; TWMarketEvidence/0.2; research-only)',
            'Accept': 'application/json,text/csv,text/plain;q=0.9,*/*;q=0.6'}
 
 
@@ -122,18 +122,38 @@ def decode_records(body: bytes, content_type: str = '') -> list[dict]:
         if isinstance(data, list):
             records = data
         elif isinstance(data, dict):
-            records = next((data[k] for k in ('data', 'Data', 'records', 'results') if isinstance(data.get(k), list)), None)
+            # Official RWD reports commonly contain a root-level report date,
+            # field names and row arrays. Map these without inferring date from URL.
+            if data.get('stat') and str(data['stat']).upper() not in ('OK', 'SUCCESS'):
+                raise ValueError('official_report_status_' + str(data['stat'])[:80])
+            date_hint = parse_date(data.get('date') or data.get('Date'))
+            records = None
+            for key in ('data', 'Data', 'records', 'results'):
+                candidate = data.get(key)
+                if isinstance(candidate, list):
+                    fields = data.get('fields') or data.get('Fields') or data.get('columns')
+                    if all(isinstance(v, dict) for v in candidate):
+                        records = [dict(v) for v in candidate]
+                    elif isinstance(fields, list):
+                        records = [dict(zip(fields, row)) for row in candidate
+                                   if isinstance(row, list) and len(row) == len(fields)]
+                    break
             if records is None:
                 tables = data.get('tables') or data.get('Tables')
                 if isinstance(tables, list):
-                    # 有些官方舊式API為表格陣列，只在 columns/data 可完全對齊時轉換。
                     records = []
                     for tab in tables:
                         cols, rows = tab.get('fields') or tab.get('columns'), tab.get('data')
                         if isinstance(cols, list) and isinstance(rows, list):
-                            records.extend(dict(zip(cols, row)) for row in rows if isinstance(row, list) and len(cols) == len(row))
+                            records.extend(dict(zip(cols, row)) for row in rows
+                                           if isinstance(row, list) and len(cols) == len(row))
                 else:
                     raise ValueError('unknown_json_schema')
+            # Only an explicit date in the actual server response is valid.
+            if date_hint:
+                for row in records:
+                    if not date_from_row(row):
+                        row['Date'] = date_hint
         else:
             raise ValueError('unknown_json_schema')
     else:
@@ -278,6 +298,55 @@ def fetch_stooq(symbol, ref_date, loader=http_get):
     return src, max(values, key=lambda x:x['date']) if values else None
 
 
+
+def fetch_yahoo_chart(symbol, ref_date, loader=http_get):
+    """Optional nonofficial Yahoo chart fallback; does not bypass 403/429."""
+    from urllib.parse import quote
+    from zoneinfo import ZoneInfo
+    url = ('https://query1.finance.yahoo.com/v8/finance/chart/' + quote(symbol, safe='')
+           + '?interval=1d&range=7d')
+    src = {'url':url, 'retrieved_at':now_tw().isoformat(), 'status':'error',
+           'trust_level':'secondary_unofficial'}
+    try:
+        body, mime, http_status = loader(url)
+        src['http_status'] = http_status
+        src['content_type'] = mime
+        src['sha256'] = hashlib.sha256(body).hexdigest()
+        if len(body) > 2_500_000 or body.lstrip().lower().startswith((b'<html',b'<!doctype html')):
+            raise ValueError('not_json_market_data')
+        data = json.loads(body)
+        chart = data.get('chart', {})
+        if chart.get('error'):
+            raise ValueError('upstream_chart_error')
+        results = chart.get('result') or []
+        if not results:
+            raise ValueError('missing_chart_result')
+        result = results[0]
+        timestamps = result.get('timestamp') or []
+        indicators = result.get('indicators') or {}
+        prices = (indicators.get('quote') or [{}])[0].get('close') or []
+        if not timestamps or len(timestamps)!=len(prices):
+            raise ValueError('missing_or_mismatched_chart_data')
+        ny = ZoneInfo('America/New_York')
+        valid=[]
+        for ts,px in zip(timestamps,prices):
+            date=dt.datetime.fromtimestamp(int(ts),ny).date().isoformat()
+            price=number(px)
+            if price is not None and price>0 and is_recent(date,ref_date,5):
+                valid.append((date,price))
+        if not valid:
+            src['status']='unverified_date'
+            src['issue']='no_recent_daily_close'
+            return src,None
+        date,close=max(valid)
+        src.update(status='ok',source_date=date,row_count=len(valid))
+        return src,{'date':date,'close':close,'currency':'USD_or_index_points',
+                    'source':'Yahoo Finance secondary, undocumented API',
+                    'verified_date_and_value':True}
+    except Exception as exc:
+        src['issue'] = str(exc)[:250]
+        return src,None
+
 def validate_etf_premium(market_date, price, nav_date, nav, nav_type='formal'):
     # 僅在同一日期、正式淨值的情況下才計算「正式折溢價」。
     if market_date != nav_date or nav_type != 'formal' or number(price) is None or number(nav) is None or float(nav) <= 0:
@@ -300,7 +369,7 @@ def _text_markdown(snapshot: dict) -> str:
     for x in s['market']['futures_tx']:
         lines.append(f'- 台指期 {x["session"]} {x["contract_month"]}：開{x["open"]}／高{x["high"]}／低{x["low"]}／收{x["close"]}，資料歸屬日 {x["date"]}（夜盤結束時刻未獨立證實）；來源：{ENDPOINTS["taifex_futures"]}')
     for code, x in sorted(s['market']['us_secondary_quotes'].items()):
-        lines.append(f'- {code}：{x["close"]}，資料日 {x["date"]}，Stooq次級行情（不能當官方來源）')
+        lines.append(f'- {code}：{x["close"]}，資料日 {x["date"]}，{x["source"]}（非官方，需交叉驗證）')
     if s.get('historical_fallback_not_current'):
         lines += ['', '## 前次已驗證資料（歷史備援，不得當最新）', '',
                   f'前次時間：{s["historical_fallback_not_current"]["previous_snapshot_generated_at"]}',
@@ -323,10 +392,26 @@ def _text_markdown(snapshot: dict) -> str:
     return '\n'.join(lines)
 
 
+def report_date_candidates(ref_date):
+    """Prioritize the last likely completed Taiwan trading day, then older
+    weekday reports. Holidays are resolved by actual dated official responses.
+    """
+    d = ref_date
+    tw = now_tw()
+    if d == tw.date() and tw.time() < dt.time(16, 0):
+        d -= dt.timedelta(days=1)
+    choices = []
+    while len(choices) < 4:
+        if d.weekday() < 5:
+            choices.append(d)
+        d -= dt.timedelta(days=1)
+    return choices
+
+
 def collect(ref_date=None, loader=http_get):
     ref_date = ref_date or now_tw().date()
     data = {
-        'schema_version': '0.1', 'generated_at_taipei': now_tw().isoformat(),
+        'schema_version': '0.2', 'generated_at_taipei': now_tw().isoformat(),
         'reference_date_taipei': ref_date.isoformat(), 'readiness': 'partial',
         'privacy': 'public_market_data_only_no_personal_portfolio',
         'sources': {},
@@ -343,7 +428,24 @@ def collect(ref_date=None, loader=http_get):
     }
     rows_by_source = {}
     for name, url in ENDPOINTS.items():
-        src, rows = source_result(name, url, ref_date, loader)
+        selected_url = url.format(date=ref_date.strftime('%Y%m%d'))
+        if name in ('twse_institutional', 'twse_margin'):
+            # Do not request today's official after-market report at 06:30.
+            # Check recent trading dates until the content *itself* proves date.
+            attempts = []
+            for trading_date in report_date_candidates(ref_date):
+                candidate = url.format(date=trading_date.strftime('%Y%m%d'))
+                src, rows = source_result(name, candidate, ref_date, loader)
+                if src['status']=='ok' and src.get('source_date')==trading_date.isoformat():
+                    break
+                if src['status']=='ok':
+                    src['status']='unverified_date'
+                    src['issue']='date_not_matching_requested_report_date'
+                attempts.append({'date':trading_date.isoformat(), 'issue':src.get('issue','unverified')})
+            if attempts:
+                src['prior_attempts']=attempts
+        else:
+            src, rows = source_result(name, selected_url, ref_date, loader)
         data['sources'][name] = src
         rows_by_source[name] = rows
         time.sleep(0.25)
@@ -352,8 +454,19 @@ def collect(ref_date=None, loader=http_get):
     data['market']['futures_tx'] = extract_futures(rows_by_source.get('taifex_futures', []), ref_date)
     data['market']['put_call'] = summarize_pcr(rows_by_source.get('taifex_put_call', []), ref_date)
     for name, ticker in US_SYMBOLS.items():
-        src, quote = fetch_stooq(ticker, ref_date, loader)
-        data['sources']['stooq_' + name] = src
+        src, quote = fetch_yahoo_chart(ticker, ref_date, loader)
+        if not quote:
+            # Stooq was returning HTML at deployment; retry with a separate source,
+            # recording the reason. Do not hide unsuccessful requests.
+            fallback_sym = {'sp500':'^spx','nasdaq':'^ndq','dow':'^dji',
+                'nasdaq100':'^ndx','sox':'^sox','tsm_adr':'tsm.us',
+                'nvidia':'nvda.us','ewt':'ewt.us'}[name]
+            secondary, alternate_quote = fetch_stooq(fallback_sym, ref_date, loader)
+            src['fallback'] = {'url':secondary['url'], 'status':secondary['status'],
+                                'issue':secondary.get('issue')}
+            if alternate_quote:
+                src,quote = secondary,alternate_quote
+        data['sources']['us_' + name] = src
         if quote:
             data['market']['us_secondary_quotes'][name] = quote
         time.sleep(0.2)

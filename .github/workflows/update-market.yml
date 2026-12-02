@@ -1,0 +1,47 @@
+name: Taiwan public market evidence collector
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 22 * * 0-4'
+    - cron: '0 8 * * 1-5'
+    - cron: '30 14 * * 1-5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-evidence
+  cancel-in-progress: false
+
+jobs:
+  gather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check program
+        run: python -m unittest discover -s tests -v
+
+      - name: Collect market data
+        continue-on-error: true
+        run: python collector.py --out data
+
+      - name: Save reports
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data
+          if ! git diff --cached --quiet; then
+            git commit -m "Update market evidence"
+            git push
+          fi

@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo('Asia/Taipei')
 TARGETS = ('00922', '00918', '00878', '0056', '00929', '3481', '00701', '2330')
 ETF_CODES = ('00922', '00918', '00878', '0056', '00929')
+ETF_MIS_URL = 'https://mis.twse.com.tw/stock/data/all_etf.txt'
 # 這些網址已核對服務名稱／端點；是否於實際部署主機可用，仍須第一次線上實跑。
 ENDPOINTS = {
     'twse_stocks': 'https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL',
@@ -34,7 +35,7 @@ ENDPOINTS = {
 }
 US_SYMBOLS = {'sp500': '^GSPC', 'nasdaq': '^IXIC', 'dow': '^DJI', 'nasdaq100': '^NDX',
               'sox': '^SOX', 'tsm_adr': 'TSM', 'nvidia': 'NVDA', 'ewt': 'EWT'}
-HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; TWMarketEvidence/0.2; research-only)',
+HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; TWMarketEvidence/0.3; research-only)',
            'Accept': 'application/json,text/csv,text/plain;q=0.9,*/*;q=0.6'}
 
 
@@ -267,16 +268,173 @@ def extract_futures(rows: list[dict], ref_date: dt.date):
 
 
 def summarize_pcr(rows, ref_date):
+    """The official TAIFEX ratios are percentages, not decimal fractions.
+    Recompute from the underlying Put/Call volume and OI when present.
+    """
     latest = sorted(((date_from_row(r), r) for r in rows if date_from_row(r)), reverse=True)
     if not latest or not is_recent(latest[0][0], ref_date):
         return None
     date, row = latest[0]
-    # 交易所源格式可能修改；只提取確定的欄位，原始其他欄位留在 schema_keys。
-    return {'date': date, 'source': 'taifex_put_call',
-            'schema_keys': list(row.keys()),
-            'volume_ratio_raw': getval(row, ('VolumeRatio', 'PutCallRatioOfTradingVolume', '買賣權成交量比率%')),
-            'open_interest_ratio_raw': getval(row, ('OpenInterestRatio', 'PutCallRatioOfOpenInterest', '買賣權未平倉量比率%')),
-            'verified_date_only': True}
+    specs = (
+        ('volume', 'PutVolume', 'CallVolume', ('PutCallVolumeRatio%', 'VolumeRatio', 'PutCallRatioOfTradingVolume')),
+        ('open_interest', 'PutOI', 'CallOI', ('PutCallOIRatio%', 'OpenInterestRatio', 'PutCallRatioOfOpenInterest')),
+    )
+    result = {'date': date, 'source': 'taifex_put_call', 'schema_keys': list(row.keys()),
+              'unit': 'percent', 'verified_date_only': True}
+    fully_checked = True
+    for key, putkey, callkey, ratio_keys in specs:
+        put = number(row.get(putkey))
+        call = number(row.get(callkey))
+        published = number(getval(row, ratio_keys))
+        if put is None or call is None or put < 0 or call <= 0:
+            result[key + '_issue'] = 'missing_or_invalid_put_call_count'
+            fully_checked = False
+            continue
+        calculated = round(100.0 * put / call, 4)
+        result[key + '_put'] = put
+        result[key + '_call'] = call
+        result[key + '_computed_ratio_pct'] = calculated
+        result[key + '_published_ratio_pct'] = published
+        if published is None or abs(calculated - published) > 0.11:
+            result[key + '_issue'] = 'missing_or_inconsistent_published_ratio'
+            fully_checked = False
+        else:
+            result[key + '_verified_ratio_pct'] = published
+    result['fully_verified'] = fully_checked
+    result['verified_date_only'] = not fully_checked
+    return result
+
+
+def extract_twse_institutional(rows, ref_date):
+    """Official T86 is net SHARES per individual listed security, not TWD.
+    Foreign excludes foreign brokers for the dedicated field; do not add dealers
+    unless the explicit source field and a documented desired definition permit it.
+    """
+    spec = {
+        'foreign_excluding_foreign_dealers': '外陸資買賣超股數(不含外資自營商)',
+        'foreign_dealers': '外資自營商買賣超股數',
+        'trust': '投信買賣超股數',
+        'dealer_total': '自營商買賣超股數',
+        'dealer_proprietary': '自營商買賣超股數(自行買賣)',
+        'dealer_hedging': '自營商買賣超股數(避險)',
+        'all_three_total': '三大法人買賣超股數',
+    }
+    out = {}
+    for row in rows:
+        date = date_from_row(row)
+        if not date or not is_recent(date, ref_date):
+            continue
+        code = str(getval(row, ('證券代號','Code','SecuritiesCode','Symbol')) or '').strip()
+        if code not in TARGETS:
+            continue
+        nrow={str(k).replace(' ', '').replace('（','(').replace('）',')'):v for k,v in row.items()}
+        vals={name: number(nrow.get(k)) for name,k in spec.items()}
+        # A missing individual column must remain null, never silently 0.
+        required=('foreign_excluding_foreign_dealers','trust','dealer_total','all_three_total')
+        issues=[]
+        if any(vals.get(k) is None for k in required):
+            issues.append('missing_core_t86_column')
+        elif all(vals[k] is not None for k in ('foreign_dealers','trust','dealer_total')):
+            total=vals['foreign_excluding_foreign_dealers']+vals['foreign_dealers']+vals['trust']+vals['dealer_total']
+            if abs(total-vals['all_three_total'])>1:
+                issues.append('three_investor_net_shares_not_balanced')
+        if vals['dealer_total'] is not None and vals['dealer_proprietary'] is not None and vals['dealer_hedging'] is not None:
+            if abs(vals['dealer_total']-vals['dealer_proprietary']-vals['dealer_hedging'])>1:
+                issues.append('dealer_total_not_balanced')
+        out[code]={'date':date, 'unit':'shares', 'source':'twse_institutional',
+                   'values':vals, 'verified':not issues, 'issues':issues}
+    return out
+
+
+def extract_taifex_tx_oi(rows, ref_date):
+    """OpenInterest(Net), not gross long, indicates foreign futures direction."""
+    selected=[]
+    for row in rows:
+        date=date_from_row(row)
+        if not date or not is_recent(date,ref_date):
+            continue
+        if str(row.get('ContractCode','')).strip() not in ('臺股期貨','台股期貨'):
+            continue
+        if str(row.get('Item','')).strip() != '外資及陸資':
+            continue
+        long=number(row.get('OpenInterest(Long)'))
+        short=number(row.get('OpenInterest(Short)'))
+        net=number(row.get('OpenInterest(Net)'))
+        if None in (long,short,net) or abs(long-short-net)>1:
+            continue
+        selected.append({'date':date,'contract':'臺股期貨', 'investor':'外資及陸資',
+                         'oi_long_contracts':long,'oi_short_contracts':short,
+                         'oi_net_contracts':net,'unit':'contracts',
+                         'source':'taifex_institutional','verified':True})
+    return max(selected,key=lambda r:r['date']) if selected else None
+
+
+def fetch_mis_etf_indicative(ref_date, loader=http_get):
+    """MIS all_etf.txt is NOT a same-day formally settled NAV feed.
+    f = estimated/iNAV, h = previous trading day formal NAV without an exact
+    dated NAV-day field. Under no circumstances expose f as formal NAV.
+    """
+    result={'url':ETF_MIS_URL,'retrieved_at':now_tw().isoformat(),
+            'status':'error','trust_level':'TWSE_MIS_issuer_supplied_indicative'}
+    try:
+        body,mime,http_status=loader(ETF_MIS_URL)
+        result.update(http_status=http_status,content_type=mime,sha256=hashlib.sha256(body).hexdigest())
+        if len(body)>6_000_000 or body.lstrip().lower().startswith((b'<html',b'<!doctype html')):
+            raise ValueError('html_or_excessive_body_instead_of_mis_json')
+        data=json.loads(body.decode('utf-8-sig'))
+        if not isinstance(data,dict):
+            raise ValueError('invalid_mis_root')
+        groups=data.get('a1')
+        if not isinstance(groups,list):
+            raise ValueError('missing_a1_groups')
+        entries=[]
+        for group in groups:
+            if isinstance(group,dict):
+                records=group.get('msgArray',[])
+                if isinstance(records,list):
+                    entries.extend(x for x in records if isinstance(x,dict))
+        found={}
+        for row in entries:
+            code=str(row.get('a') or '').strip()
+            if code not in ETF_CODES:
+                continue
+            date=parse_date(row.get('i'))
+            if not date or not is_recent(date,ref_date):
+                continue
+            price=number(row.get('e'))
+            indicative=number(row.get('f'))
+            previous_formal=number(row.get('h'))
+            premium_reported=number(row.get('g'))
+            if indicative is None or indicative<=0:
+                continue
+            issues=[]
+            calc=None
+            if price is not None and price>0:
+                calc=round((price/indicative-1)*100,4)
+                if premium_reported is not None and abs(calc-premium_reported)>0.11:
+                    issues.append('indicative_premium_inconsistent')
+            found[code]={
+                'market_display_date':date,'price_reference_time':str(row.get('j') or '').strip(),
+                'display_price_twd':price,'indicative_nav_twd':indicative,
+                'indicative_premium_computed_pct':calc,
+                'indicative_premium_published_pct':premium_reported,
+                'previous_trading_day_formal_nav_twd':previous_formal,
+                'previous_formal_nav_date_proven':False,
+                'same_day_formal_nav_twd':None,
+                'same_day_formal_nav_verified':False,
+                'source':'twse_mis_etf','issues':issues,
+            }
+        result.update(row_count=len(entries),matched_codes=len(found),
+                      latest_display_date=max((x['market_display_date'] for x in found.values()),default=None),
+                      status='ok' if len(found)==len(ETF_CODES) else 'incomplete')
+        if not found:
+            result['issue']='no_fresh_etf_rows'
+        elif len(found)!=len(ETF_CODES):
+            result['issue']='not_all_five_etfs_present'
+        return result,found
+    except Exception as exc:
+        result['issue']=str(exc)[:300]
+        return result,{}
 
 
 def fetch_stooq(symbol, ref_date, loader=http_get):
@@ -358,7 +516,7 @@ def _text_markdown(snapshot: dict) -> str:
     s = snapshot
     lines = ['# 台股公開行情查證快照（機器生成，非交易建議）', '',
              f'產生時間（台北）：{s["generated_at_taipei"]}',
-             f'資料完整性：**{s["readiness"]}**；資料來源成功 {s["metrics"]["sources_ok"]}/{s["metrics"]["sources_total"]}',
+             f'資料完整性：**{s["readiness"]}**；來源基本日期/連線檢查 {s["metrics"]["sources_ok"]}/{s["metrics"]["sources_total"]}（不等於P0驗收）',
              '> 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。', '',
              '## 正式已核實的欄位（以實際資料日期為準）', '']
     ix = s['market'].get('taiex')
@@ -370,11 +528,44 @@ def _text_markdown(snapshot: dict) -> str:
         lines.append(f'- 台指期 {x["session"]} {x["contract_month"]}：開{x["open"]}／高{x["high"]}／低{x["low"]}／收{x["close"]}，資料歸屬日 {x["date"]}（夜盤結束時刻未獨立證實）；來源：{ENDPOINTS["taifex_futures"]}')
     for code, x in sorted(s['market']['us_secondary_quotes'].items()):
         lines.append(f'- {code}：{x["close"]}，資料日 {x["date"]}，{x["source"]}（非官方，需交叉驗證）')
+    pcr=s['market'].get('put_call')
+    if pcr:
+        lines += ['', '## 期交所Put/Call比率（成交量與未平倉量分開）', '']
+        for k,label in [('volume','成交量'),('open_interest','未平倉量')]:
+            if k+'_verified_ratio_pct' in pcr:
+                lines.append(f'- {label}P/C：{pcr[k+"_verified_ratio_pct"]:.2f}%；計算值 {pcr[k+"_computed_ratio_pct"]:.2f}%；日期{pcr["date"]}；來源 {ENDPOINTS["taifex_put_call"]}')
+            else:
+                lines.append(f'- {label}P/C尚未核實：{pcr.get(k+"_issue", "未提供") }')
+    foreign=s['market'].get('taifex_foreign_tx_oi')
+    if foreign:
+        lines += ['', '## 台指期外資及陸資未平倉（口數）', '',
+            f'- {foreign["date"]} 外資台股期貨淨未平倉：{foreign["oi_net_contracts"]:,.0f}口（多 {foreign["oi_long_contracts"]:,.0f}，空 {foreign["oi_short_contracts"]:,.0f}），來源 {ENDPOINTS["taifex_institutional"]}；不能等同單月口數或現貨買賣超。']
+    inst=s['market'].get('twse_institutional_by_ticker') or {}
+    if inst:
+        lines += ['', '## 關注股票與ETF T86 法人逐檔買賣超', '',
+            '| 代碼 | 日期 | 外陸資(不含外資自營商)股 | 投信股 | 自營商股 | 自營自行股 | 自營避險股 | 核對 |',
+            '|---|---|---:|---:|---:|---:|---:|---|']
+        for code,x in sorted(inst.items()):
+            v=x['values']
+            fmt=lambda a: ('未核實' if v.get(a) is None else f'{v[a]:,.0f}')
+            lines.append(f'| {code} | {x["date"]} | {fmt("foreign_excluding_foreign_dealers")} | {fmt("trust")} | {fmt("dealer_total")} | {fmt("dealer_proprietary")} | {fmt("dealer_hedging")} | {"通過" if x["verified"] else ",".join(x["issues"])} |')
+        lines.append('單位為「股」，**不是億元**；不能用收盤價乘淨股數冒充三大法人當日買賣超金額。')
+    mis=s['market'].get('etf_mis_indicative') or {}
+    lines += ['', '## 五ETF證交所MIS估計淨值（與正式NAV不同）','']
+    if mis:
+        lines += ['| ETF | 顯示日期/時間 | 市價/揭露價 | 盤中估計淨值 | 估計折溢價 | 前一營業日NAV數值（日期未證明） | 同日正式NAV |',
+                  '|---|---|---:|---:|---:|---:|---|']
+        for code,x in sorted(mis.items()):
+            fmt=lambda v:'未核實' if v is None else f'{v:.3f}'
+            lines.append(f'| {code} | {x["market_display_date"]} {x["price_reference_time"]} | {fmt(x["display_price_twd"])} | {fmt(x["indicative_nav_twd"])} | {fmt(x["indicative_premium_computed_pct"])}% | {fmt(x["previous_trading_day_formal_nav_twd"])} | **仍缺** |')
+        lines.append(f'來源：{ETF_MIS_URL}。欄位 f 是**估計淨值**；h 是**上一營業日淨值**，並非該顯示日期的正式NAV。')
+    else:
+        lines.append('MIS估計淨值來源本次未取得；正式NAV仍缺。')
     if s.get('historical_fallback_not_current'):
         lines += ['', '## 前次已驗證資料（歷史備援，不得當最新）', '',
                   f'前次時間：{s["historical_fallback_not_current"]["previous_snapshot_generated_at"]}',
                   '前次欄位保留於latest.json的historical_fallback_not_current；**不計入當次覆蓋率**。', '']
-    lines += ['', '## ETF正式NAV及折溢價', '', '目前版本尚未建立經過實測驗證的五家投信正式NAV機器解析器，因此**不自動產生正式NAV數值或折溢價**。可使用下方官方查詢入口人工覆核，或在驗證新版解析器後接入。', '']
+    lines += ['', '## ETF正式NAV及折溢價', '', '本版已加入交易所MIS的**盤中估計淨值與上一營業日NAV**辨識；**同日正式NAV解析器仍待完成，正式NAV為0/5，不計算正式收盤折溢價**。以下僅為官網人工覆核入口。', '']
     for code, link in s['etf_reference_urls'].items():
         lines.append(f'- {code}: {link}')
     lines += ['', '## 未完成及來源錯誤（保留錯誤證據）', '']
@@ -411,12 +602,14 @@ def report_date_candidates(ref_date):
 def collect(ref_date=None, loader=http_get):
     ref_date = ref_date or now_tw().date()
     data = {
-        'schema_version': '0.2', 'generated_at_taipei': now_tw().isoformat(),
+        'schema_version': '0.3', 'generated_at_taipei': now_tw().isoformat(),
         'reference_date_taipei': ref_date.isoformat(), 'readiness': 'partial',
         'privacy': 'public_market_data_only_no_personal_portfolio',
         'sources': {},
         'market': {'taiex': None, 'taiwan_prices': {}, 'futures_tx': [],
-                   'put_call': None, 'us_secondary_quotes': {}},
+                   'put_call': None, 'us_secondary_quotes': {},
+                   'twse_institutional_by_ticker': {}, 'taifex_foreign_tx_oi': None,
+                   'etf_mis_indicative': {}},
         'etf_reference_urls': {
             '00922': 'https://www.cathaysite.com.tw/ETF/estimate?ETFTypeId=01&keyword=',
             '00878': 'https://www.cathaysite.com.tw/ETF/estimate?ETFTypeId=01&keyword=',
@@ -424,7 +617,7 @@ def collect(ref_date=None, loader=http_get):
             '0056': 'https://www.yuantaetfs.com/tradeInfo/comparison/0056/realtime',
             '00929': 'https://www.fhtrust.com.tw/ETF/etf_data_value',
         },
-        'data_gaps': ['ETF正式NAV：未建立可靠的日期型自動解析器，不填假值'],
+        'data_gaps': ['ETF正式NAV 0/5：MIS估值f不是正式NAV，前日NAV h沒有對應資料日；仍需投信/MOPS同日結算NAV，故不填假值'],
     }
     rows_by_source = {}
     for name, url in ENDPOINTS.items():
@@ -453,6 +646,21 @@ def collect(ref_date=None, loader=http_get):
     data['market']['taiex'] = extract_twse_index(rows_by_source.get('twse_index', []), ref_date)
     data['market']['futures_tx'] = extract_futures(rows_by_source.get('taifex_futures', []), ref_date)
     data['market']['put_call'] = summarize_pcr(rows_by_source.get('taifex_put_call', []), ref_date)
+    data['market']['twse_institutional_by_ticker'] = extract_twse_institutional(
+        rows_by_source.get('twse_institutional', []), ref_date)
+    data['market']['taifex_foreign_tx_oi'] = extract_taifex_tx_oi(
+        rows_by_source.get('taifex_institutional', []), ref_date)
+    etf_src,etf_rows=fetch_mis_etf_indicative(ref_date,loader)
+    data['sources']['twse_mis_etf'] = etf_src
+    data['market']['etf_mis_indicative'] = etf_rows
+    if etf_src['status']!='ok':
+        data['data_gaps'].append('ETF盤中估計淨值資料：MIS '+etf_src.get('issue','incomplete'))
+    if data['market']['put_call'] is None or not data['market']['put_call']['fully_verified']:
+        data['data_gaps'].append('期交所Put/Call比率仍需數值核算或發布比率欄位不一致')
+    if not data['market']['taifex_foreign_tx_oi']:
+        data['data_gaps'].append('台指期外資未平倉淨口數尚未完成欄位核算')
+    if len(data['market']['twse_institutional_by_ticker'])<len(TARGETS):
+        data['data_gaps'].append('T86關注標的法人逐股資料不完整')
     for name, ticker in US_SYMBOLS.items():
         src, quote = fetch_yahoo_chart(ticker, ref_date, loader)
         if not quote:
@@ -470,6 +678,15 @@ def collect(ref_date=None, loader=http_get):
         if quote:
             data['market']['us_secondary_quotes'][name] = quote
         time.sleep(0.2)
+    us_prices=data['market']['us_secondary_quotes']
+    market_indices=[us_prices[k]['date'] for k in ('dow','sp500','nasdaq','nasdaq100','sox') if k in us_prices]
+    if market_indices:
+        benchmark_date=max(market_indices)
+        for k in ('tsm_adr','nvidia','ewt'):
+            if k in us_prices and us_prices[k]['date']!=benchmark_date:
+                us_prices[k]['latest_index_date']=benchmark_date
+                us_prices[k]['not_synchronized_with_index_close']=True
+                data['data_gaps'].append(f'US {k}次級收盤日落後最近美股指數交易日，不能冒稱最新：{us_prices[k]["date"]} vs {benchmark_date}')
     required = ['twse_index','twse_stocks','twse_institutional','twse_margin',
                 'taifex_futures','taifex_put_call','taifex_institutional']
     for item in required:
@@ -486,6 +703,11 @@ def collect(ref_date=None, loader=http_get):
         'taiwan_prices_ok': len(data['market']['taiwan_prices']),
         'taiwan_prices_target': len(TARGETS),
         'etf_formal_nav_ok': 0, 'etf_formal_nav_target': len(ETF_CODES),
+        'etf_indicative_rows_ok': len(data['market']['etf_mis_indicative']),
+        'twse_institutional_tickers_verified': sum(1 for x in data['market']['twse_institutional_by_ticker'].values() if x['verified']),
+        'put_call_ratios_verified': bool(data['market']['put_call'] and data['market']['put_call']['fully_verified']),
+        'taifex_foreign_oi_verified': bool(data['market']['taifex_foreign_tx_oi']),
+        'us_quotes_stale_or_unsynchronized': sum(1 for x in data['market']['us_secondary_quotes'].values() if x.get('not_synchronized_with_index_close')),
     }
     # 只有資料完整時才可稱ready；目前正式NAV尚未驗證，故固定partial。
     return data

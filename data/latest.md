@@ -1,7 +1,7 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-02T09:40:41.738809+08:00
-資料完整性：**partial**；資料來源成功 6/16
+產生時間（台北）：2026-12-02T09:51:06.924406+08:00
+資料完整性：**partial**；資料來源成功 16/16
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
 ## 正式已核實的欄位（以實際資料日期為準）
@@ -17,6 +17,14 @@
 - 3481：收盤 36.00 TWD，資料日 2026-12-01；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
 - 台指期 一般 202612：開41297.0／高42343.0／低40965.0／收41542.0，資料歸屬日 2026-12-01（夜盤結束時刻未獨立證實）；來源：https://openapi.taifex.com.tw/v1/DailyMarketReportFut
 - 台指期 盤後 202612：開41305.0／高41489.0／低40906.0／收41130.0，資料歸屬日 2026-12-01（夜盤結束時刻未獨立證實）；來源：https://openapi.taifex.com.tw/v1/DailyMarketReportFut
+- dow：50935.328125，資料日 2026-12-01，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- ewt：90.91000366210938，資料日 2026-11-30，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq：24800.046875，資料日 2026-12-01，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq100：27523.767578125，資料日 2026-12-01，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nvidia：152.5500030517578，資料日 2026-11-30，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sox：9883.185546875，資料日 2026-12-01，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sp500：7404.2001953125，資料日 2026-12-01，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- tsm_adr：365.3699951171875，資料日 2026-11-30，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 
 ## ETF正式NAV及折溢價
 
@@ -30,16 +38,6 @@
 
 ## 未完成及來源錯誤（保留錯誤證據）
 
-- twse_institutional: error，html_instead_of_api_data；https://openapi.twse.com.tw/v1/exchangeReport/T86
-- twse_margin: unverified_date，date_not_proven_in_response；https://openapi.twse.com.tw/v1/exchangeReport/MI_MARGN
-- stooq_sp500: error，html_instead_of_api_data；https://stooq.com/q/d/l/?s=%5Espx&d1=20261123&d2=20261202&i=d
-- stooq_nasdaq: error，html_instead_of_api_data；https://stooq.com/q/d/l/?s=%5Endq&d1=20261123&d2=20261202&i=d
-- stooq_dow: error，html_instead_of_api_data；https://stooq.com/q/d/l/?s=%5Edji&d1=20261123&d2=20261202&i=d
-- stooq_nasdaq100: error，html_instead_of_api_data；https://stooq.com/q/d/l/?s=%5Endx&d1=20261123&d2=20261202&i=d
-- stooq_sox: error，html_instead_of_api_data；https://stooq.com/q/d/l/?s=%5Esox&d1=20261123&d2=20261202&i=d
-- stooq_tsm_adr: error，html_instead_of_api_data；https://stooq.com/q/d/l/?s=tsm.us&d1=20261123&d2=20261202&i=d
-- stooq_nvidia: error，html_instead_of_api_data；https://stooq.com/q/d/l/?s=nvda.us&d1=20261123&d2=20261202&i=d
-- stooq_ewt: error，html_instead_of_api_data；https://stooq.com/q/d/l/?s=ewt.us&d1=20261123&d2=20261202&i=d
 
 ## 來源驗收清單
 
@@ -47,20 +45,20 @@
 |---|---|---|---:|---|
 | twse_stocks | ok | 2026-12-01 | 1397 | https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL |
 | twse_index | ok | 2026-12-01 | 1 | https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK |
-| twse_institutional | error | 未證實 | 0 | https://openapi.twse.com.tw/v1/exchangeReport/T86 |
-| twse_margin | unverified_date | 未證實 | 1314 | https://openapi.twse.com.tw/v1/exchangeReport/MI_MARGN |
+| twse_institutional | ok | 2026-12-01 | 1357 | https://www.twse.com.tw/rwd/zh/fund/T86?date=20261201&selectType=ALLBUT0999&response=json |
+| twse_margin | ok | 2026-12-01 | 1317 | https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261201&selectType=ALL&response=json |
 | taifex_futures | ok | 2026-12-01 | 2235 | https://openapi.taifex.com.tw/v1/DailyMarketReportFut |
 | taifex_put_call | ok | 2026-12-01 | 22 | https://openapi.taifex.com.tw/v1/PutCallRatio |
 | taifex_institutional | ok | 2026-12-01 | 66 | https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate |
 | tpex_stocks | ok | 2026-12-01 | 1023 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
-| stooq_sp500 | error | 未證實 | 0 | https://stooq.com/q/d/l/?s=%5Espx&d1=20261123&d2=20261202&i=d |
-| stooq_nasdaq | error | 未證實 | 0 | https://stooq.com/q/d/l/?s=%5Endq&d1=20261123&d2=20261202&i=d |
-| stooq_dow | error | 未證實 | 0 | https://stooq.com/q/d/l/?s=%5Edji&d1=20261123&d2=20261202&i=d |
-| stooq_nasdaq100 | error | 未證實 | 0 | https://stooq.com/q/d/l/?s=%5Endx&d1=20261123&d2=20261202&i=d |
-| stooq_sox | error | 未證實 | 0 | https://stooq.com/q/d/l/?s=%5Esox&d1=20261123&d2=20261202&i=d |
-| stooq_tsm_adr | error | 未證實 | 0 | https://stooq.com/q/d/l/?s=tsm.us&d1=20261123&d2=20261202&i=d |
-| stooq_nvidia | error | 未證實 | 0 | https://stooq.com/q/d/l/?s=nvda.us&d1=20261123&d2=20261202&i=d |
-| stooq_ewt | error | 未證實 | 0 | https://stooq.com/q/d/l/?s=ewt.us&d1=20261123&d2=20261202&i=d |
+| us_sp500 | ok | 2026-12-01 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |
+| us_nasdaq | ok | 2026-12-01 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=7d |
+| us_dow | ok | 2026-12-01 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&range=7d |
+| us_nasdaq100 | ok | 2026-12-01 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?interval=1d&range=7d |
+| us_sox | ok | 2026-12-01 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?interval=1d&range=7d |
+| us_tsm_adr | ok | 2026-11-30 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/TSM?interval=1d&range=7d |
+| us_nvidia | ok | 2026-11-30 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&range=7d |
+| us_ewt | ok | 2026-11-30 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/EWT?interval=1d&range=7d |
 
 ## 使用限制
 

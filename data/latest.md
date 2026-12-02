@@ -1,7 +1,7 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-02T09:25:14.969670+08:00
-資料完整性：**partial**；資料來源成功 3/16
+產生時間（台北）：2026-12-02T09:40:41.738809+08:00
+資料完整性：**partial**；資料來源成功 6/16
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
 ## 正式已核實的欄位（以實際資料日期為準）
@@ -15,6 +15,8 @@
 - 00929：收盤 23.72 TWD，資料日 2026-12-01；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
 - 2330：收盤 2,280.00 TWD，資料日 2026-12-01；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
 - 3481：收盤 36.00 TWD，資料日 2026-12-01；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
+- 台指期 一般 202612：開41297.0／高42343.0／低40965.0／收41542.0，資料歸屬日 2026-12-01（夜盤結束時刻未獨立證實）；來源：https://openapi.taifex.com.tw/v1/DailyMarketReportFut
+- 台指期 盤後 202612：開41305.0／高41489.0／低40906.0／收41130.0，資料歸屬日 2026-12-01（夜盤結束時刻未獨立證實）；來源：https://openapi.taifex.com.tw/v1/DailyMarketReportFut
 
 ## ETF正式NAV及折溢價
 
@@ -30,9 +32,6 @@
 
 - twse_institutional: error，html_instead_of_api_data；https://openapi.twse.com.tw/v1/exchangeReport/T86
 - twse_margin: unverified_date，date_not_proven_in_response；https://openapi.twse.com.tw/v1/exchangeReport/MI_MARGN
-- taifex_futures: error，HTTPError: HTTP Error 403: Forbidden；https://openapi.taifex.com.tw/v1/DailyMarketReportFut
-- taifex_put_call: error，HTTPError: HTTP Error 403: Forbidden；https://openapi.taifex.com.tw/v1/PutCallRatio
-- taifex_institutional: error，HTTPError: HTTP Error 403: Forbidden；https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate
 - stooq_sp500: error，html_instead_of_api_data；https://stooq.com/q/d/l/?s=%5Espx&d1=20261123&d2=20261202&i=d
 - stooq_nasdaq: error，html_instead_of_api_data；https://stooq.com/q/d/l/?s=%5Endq&d1=20261123&d2=20261202&i=d
 - stooq_dow: error，html_instead_of_api_data；https://stooq.com/q/d/l/?s=%5Edji&d1=20261123&d2=20261202&i=d
@@ -50,9 +49,9 @@
 | twse_index | ok | 2026-12-01 | 1 | https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK |
 | twse_institutional | error | 未證實 | 0 | https://openapi.twse.com.tw/v1/exchangeReport/T86 |
 | twse_margin | unverified_date | 未證實 | 1314 | https://openapi.twse.com.tw/v1/exchangeReport/MI_MARGN |
-| taifex_futures | error | 未證實 | 0 | https://openapi.taifex.com.tw/v1/DailyMarketReportFut |
-| taifex_put_call | error | 未證實 | 0 | https://openapi.taifex.com.tw/v1/PutCallRatio |
-| taifex_institutional | error | 未證實 | 0 | https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate |
+| taifex_futures | ok | 2026-12-01 | 2235 | https://openapi.taifex.com.tw/v1/DailyMarketReportFut |
+| taifex_put_call | ok | 2026-12-01 | 22 | https://openapi.taifex.com.tw/v1/PutCallRatio |
+| taifex_institutional | ok | 2026-12-01 | 66 | https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate |
 | tpex_stocks | ok | 2026-12-01 | 1023 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
 | stooq_sp500 | error | 未證實 | 0 | https://stooq.com/q/d/l/?s=%5Espx&d1=20261123&d2=20261202&i=d |
 | stooq_nasdaq | error | 未證實 | 0 | https://stooq.com/q/d/l/?s=%5Endq&d1=20261123&d2=20261202&i=d |

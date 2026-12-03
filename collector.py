@@ -609,13 +609,13 @@ def _text_markdown(snapshot: dict) -> str:
              '## 正式已核實的欄位（以實際資料日期為準）', '']
     ix = s['market'].get('taiex')
     if ix:
-        lines.append(f'- 加權指數：{ix["taiex"]:,.2f}，資料日 {ix["date"]}；來源：{ENDPOINTS["twse_index"]}')
+        lines.append(f'- 加權指數：{ix["taiex"]:,.2f}，資料日 {ix["date"]}；來源：{s["sources"]["twse_index"]["url"]}')
     for code, x in sorted(s['market']['taiwan_prices'].items()):
-        lines.append(f'- {code}：收盤 {x["close"]:,.2f} TWD，資料日 {x["date"]}；來源：{ENDPOINTS["twse_stocks"]}')
+        lines.append(f'- {code}：收盤 {x["close"]:,.2f} TWD，資料日 {x["date"]}；來源：{s["sources"]["twse_stocks"]["url"]}')
     for x in s['market']['futures_tx']:
         lines.append(f'- 台指期 {x["session"]} {x["contract_month"]}：開{x["open"]}／高{x["high"]}／低{x["low"]}／收{x["close"]}，資料歸屬日 {x["date"]}（夜盤結束時刻未獨立證實）；來源：{ENDPOINTS["taifex_futures"]}')
     for code, x in sorted(s['market']['us_secondary_quotes'].items()):
-        lines.append(f'- {code}：{x["close"]}，資料日 {x["date"]}，{x["source"]}（非官方，需交叉驗證）')
+        lines.append(f'- {code}：{x.get("intraday_price", x.get("close"))}，資料日 {x["date"]}，{x.get("quote_status", "daily_close_candidate_secondary")}，{x["source"]}（非官方，需交叉驗證）')
     pcr=s['market'].get('put_call')
     if pcr:
         lines += ['', '## 期交所Put/Call比率（成交量與未平倉量分開）', '']
@@ -899,6 +899,133 @@ def main():
     if not result['market']['taiwan_prices'] and not result['market']['taiex']:
         return 2
     return 0
+
+# === v0.5 dated fallback and session QA ===
+# This block augments v0.4 without replacing its established parsers.
+_v04_source_result = source_result
+_v04_cbc_rate = fetch_cbc_rate
+_v04_collect = collect
+
+
+def _html_rows(body):
+    from html.parser import HTMLParser
+    class TableRows(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.rows = []; self.row = None; self.cell = None
+        def handle_starttag(self, tag, attrs):
+            if tag == 'tr': self.row = []
+            elif tag in ('td', 'th') and self.row is not None: self.cell = []
+        def handle_data(self, data):
+            if self.cell is not None: self.cell.append(data)
+        def handle_endtag(self, tag):
+            if tag in ('td', 'th') and self.cell is not None and self.row is not None:
+                self.row.append(''.join(self.cell).strip()); self.cell = None
+            elif tag == 'tr' and self.row is not None:
+                self.rows.append(self.row); self.row = None; self.cell = None
+    parser = TableRows()
+    parser.feed(body.decode('utf-8-sig'))
+    return parser.rows
+
+
+def source_result(name, url, ref_date, loader=http_get):
+    src, rows = _v04_source_result(name, url, ref_date, loader)
+    # CBC schema aliases must have explicitly identified currency direction.
+    if name == 'cbc_usd_twd':
+        aliases = {'NTD/USD','TWD/USD','USD/TWD','USD/NTD','NTDUSD','TWDUSD','USDTWD','USDNTD',
+                   '新臺幣/美元','新台幣/美元','新臺幣對美元','新台幣對美元','新臺幣兌美元','新台幣兌美元'}
+        for row in rows:
+            for k,v in list(row.items()):
+                normalized = re.sub(r'[\s_\ufeff]+','',str(k)).upper()
+                if normalized in aliases and number(v) and 15 < number(v) < 80:
+                    row.setdefault('NTD/USD',v)
+    routes = {
+        'twse_stocks': ('https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={date}&type=ALLBUT0999&response=json', extract_twse_stocks),
+        'twse_index': ('https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={date}&response=json', extract_twse_index),
+    }
+    if name not in routes: return src, rows
+    expected = report_date_candidates(ref_date)[0]
+    day = expected.isoformat()
+    endpoint, extract = routes[name]
+    def matches(candidate):
+        parsed = extract(candidate,ref_date)
+        if name == 'twse_stocks':
+            return len(parsed)==len(TARGETS) and all(x['date']==day for x in parsed.values())
+        return bool(parsed and parsed['date']==day)
+    if matches(rows): return src, rows
+    attempts = []
+    for endpoint_url in (endpoint,endpoint.replace('/rwd/zh/afterTrading/','/exchangeReport/')):
+        target=endpoint_url.format(date=expected.strftime('%Y%m%d'))
+        alt, candidate=_v04_source_result(name,target,ref_date,loader)
+        if matches(candidate):
+            alt['prior_openapi']=src; alt['prior_attempts']=attempts
+            alt['source_date']=day; alt['status']='ok'
+            return alt,candidate
+        attempts.append({'url':target,'status':alt.get('status'),'source_date':alt.get('source_date'),
+                         'issue':alt.get('issue','expected_date_or_target_rows_not_found')})
+    src['fallback_attempts']=attempts
+    return src,rows
+
+
+def fetch_cbc_rate(ref_date, loader=http_get):
+    src, value=_v04_cbc_rate(ref_date,loader)
+    expected=report_date_candidates(ref_date)[0].isoformat()
+    if value and value.get('date')==expected: return src,value
+    url='https://www.cbc.gov.tw/tw/lp-645-1-1-60.html'
+    backup={'url':url,'retrieved_at':now_tw().isoformat(),'status':'error'}
+    try:
+        body,mime,http_status=loader(url)
+        backup.update(http_status=http_status,sha256=hashlib.sha256(body).hexdigest())
+        confirmed=False; found=[]
+        for row in _html_rows(body):
+            if len(row)>=2 and 'NTD/USD' in row[1].replace(' ',''):
+                confirmed=True
+            if not confirmed or len(row)!=2: continue
+            day=parse_date(row[0]); rate=number(row[1])
+            if day and is_recent(day,ref_date) and rate and 15<rate<80:
+                found.append({'date':day,'usd_twd_close':rate,'unit':'TWD/USD','source':'cbc_usd_twd','url':url,'verified':True})
+        if found:
+            candidate=max(found,key=lambda x:x['date'])
+            backup.update(status='ok',source_date=candidate['date'],prior_api=src)
+            if not value or candidate['date']>=value['date']: return backup,candidate
+        backup['issue']='official_html_current_rate_not_found'
+    except Exception as exc:
+        backup['issue']=str(exc)[:250]
+    src['fallback']=backup
+    return src,value
+
+
+def collect(ref_date=None,loader=http_get):
+    result=_v04_collect(ref_date,loader)
+    ref_date=ref_date or now_tw().date()
+    expected=report_date_candidates(ref_date)[0].isoformat()
+    market=result['market']; metrics=result['metrics']; gaps=result['data_gaps']
+    result['schema_version']='0.5'
+    result['expected_taiwan_weekday']=expected
+    metrics['taiwan_prices_ok']=sum(x.get('date')==expected for x in market['taiwan_prices'].values())
+    metrics['etf_formal_nav_ok']=sum(x.get('date')==expected for x in market['etf_formal_nav'].values())
+    for source in ('taifex_futures','taifex_put_call','taifex_institutional','cbc_usd_twd'):
+        d=result['sources'].get(source,{}).get('source_date')
+        if d!=expected: gaps.append(f'{source}: date {d}, expected weekday {expected}; verify actual exchange holiday/session')
+    for field,metric in [('put_call','put_call_ratios_verified'),('taifex_foreign_tx_oi','taifex_foreign_oi_verified'),('usd_twd_cbc','cbc_usd_twd_verified')]:
+        if (market.get(field) or {}).get('date')!=expected: metrics[metric]=False
+    for code in TARGETS:
+        if market['taiwan_prices'].get(code,{}).get('date')!=expected:
+            gaps.append(f'{code}: expected date {expected} close not verified')
+    if metrics['etf_formal_nav_ok']!=len(ETF_CODES):
+        gaps.append(f'Expected-date formal NAV matched {metrics["etf_formal_nav_ok"]}/{len(ETF_CODES)}')
+    ny=now_tw().astimezone(ZoneInfo('America/New_York'))
+    for name,q in market.get('us_secondary_quotes',{}).items():
+        q['retrieved_at_taipei']=result['sources'].get('us_'+name,{}).get('retrieved_at')
+        # Daily bar timestamps often indicate session opening, not the quote time.
+        if q['date']==ny.date().isoformat() and ny.time()<dt.time(16):
+            if 'close' in q: q['intraday_price']=q.pop('close')
+            q['quote_status']='intraday_not_final'; q['verified_final_close']=False
+        else:
+            q['quote_status']='daily_close_candidate_secondary'; q['verified_final_close']=False
+    return result
+# === end v0.5 dated fallback and session QA ===
+
 
 if __name__=='__main__':
     sys.exit(main())

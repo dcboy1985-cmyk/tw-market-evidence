@@ -1,0 +1,787 @@
+{
+  "data_gaps": [
+    "twse_index: data date 2026-12-02, expected weekday 2026-12-03 (market holiday must be checked before deciding stale)",
+    "taifex_futures: date 2026-12-02, expected weekday 2026-12-03; verify actual exchange holiday/session",
+    "taifex_put_call: date 2026-12-02, expected weekday 2026-12-03; verify actual exchange holiday/session",
+    "taifex_institutional: date 2026-12-02, expected weekday 2026-12-03; verify actual exchange holiday/session"
+  ],
+  "etf_reference_urls": {
+    "0056": "https://www.yuantaetfs.com/tradeInfo/comparison/0056/realtime",
+    "00878": "https://www.cathaysite.com.tw/ETF/estimate?ETFTypeId=01&keyword=",
+    "00918": "https://www.uobam.com.tw/fund/etf/estimate",
+    "00922": "https://www.cathaysite.com.tw/ETF/estimate?ETFTypeId=01&keyword=",
+    "00929": "https://www.fhtrust.com.tw/ETF/etf_data_value"
+  },
+  "expected_taiwan_weekday": "2026-12-03",
+  "generated_at_taipei": "2026-12-03T23:36:17.165930+08:00",
+  "market": {
+    "etf_formal_nav": {
+      "0056": {
+        "close_price_twd": 48.99,
+        "currency": "TWD",
+        "date": "2026-12-03",
+        "formal_nav_twd": 49.04,
+        "premium_discount_pct": -0.10196,
+        "source": "sitca_formal_nav",
+        "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+        "verified": true
+      },
+      "00878": {
+        "close_price_twd": 29.77,
+        "currency": "TWD",
+        "date": "2026-12-03",
+        "formal_nav_twd": 29.74,
+        "premium_discount_pct": 0.10087,
+        "source": "sitca_formal_nav",
+        "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+        "verified": true
+      },
+      "00918": {
+        "close_price_twd": 30.66,
+        "currency": "TWD",
+        "date": "2026-12-03",
+        "formal_nav_twd": 30.66,
+        "premium_discount_pct": 0.0,
+        "source": "sitca_formal_nav",
+        "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+        "verified": true
+      },
+      "00922": {
+        "close_price_twd": 35.9,
+        "currency": "TWD",
+        "date": "2026-12-03",
+        "formal_nav_twd": 35.95,
+        "premium_discount_pct": -0.13908,
+        "source": "sitca_formal_nav",
+        "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+        "verified": true
+      },
+      "00929": {
+        "close_price_twd": 23.86,
+        "currency": "TWD",
+        "date": "2026-12-03",
+        "formal_nav_twd": 23.87,
+        "premium_discount_pct": -0.04189,
+        "source": "sitca_formal_nav",
+        "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+        "verified": true
+      }
+    },
+    "etf_mis_indicative": {
+      "0056": {
+        "display_price_twd": 48.99,
+        "indicative_nav_twd": 49.04,
+        "indicative_premium_computed_pct": -0.102,
+        "indicative_premium_published_pct": -0.1,
+        "issues": [],
+        "market_display_date": "2026-12-03",
+        "previous_formal_nav_date_proven": false,
+        "previous_trading_day_formal_nav_twd": 48.08,
+        "price_reference_time": "13:31:00",
+        "same_day_formal_nav_twd": null,
+        "same_day_formal_nav_verified": false,
+        "source": "twse_mis_etf"
+      },
+      "00878": {
+        "display_price_twd": 29.77,
+        "indicative_nav_twd": 29.74,
+        "indicative_premium_computed_pct": 0.1009,
+        "indicative_premium_published_pct": 0.1,
+        "issues": [],
+        "market_display_date": "2026-12-03",
+        "previous_formal_nav_date_proven": false,
+        "previous_trading_day_formal_nav_twd": 29.53,
+        "price_reference_time": "16:59:58",
+        "same_day_formal_nav_twd": null,
+        "same_day_formal_nav_verified": false,
+        "source": "twse_mis_etf"
+      },
+      "00918": {
+        "display_price_twd": 30.66,
+        "indicative_nav_twd": 30.66,
+        "indicative_premium_computed_pct": 0.0,
+        "indicative_premium_published_pct": 0.0,
+        "issues": [],
+        "market_display_date": "2026-12-03",
+        "previous_formal_nav_date_proven": false,
+        "previous_trading_day_formal_nav_twd": 30.37,
+        "price_reference_time": "16:59:52",
+        "same_day_formal_nav_twd": null,
+        "same_day_formal_nav_verified": false,
+        "source": "twse_mis_etf"
+      },
+      "00922": {
+        "display_price_twd": 35.9,
+        "indicative_nav_twd": 35.94,
+        "indicative_premium_computed_pct": -0.1113,
+        "indicative_premium_published_pct": -0.11,
+        "issues": [],
+        "market_display_date": "2026-12-03",
+        "previous_formal_nav_date_proven": false,
+        "previous_trading_day_formal_nav_twd": 35.26,
+        "price_reference_time": "16:59:58",
+        "same_day_formal_nav_twd": null,
+        "same_day_formal_nav_verified": false,
+        "source": "twse_mis_etf"
+      },
+      "00929": {
+        "display_price_twd": 23.86,
+        "indicative_nav_twd": 23.87,
+        "indicative_premium_computed_pct": -0.0419,
+        "indicative_premium_published_pct": -0.04,
+        "issues": [],
+        "market_display_date": "2026-12-03",
+        "previous_formal_nav_date_proven": false,
+        "previous_trading_day_formal_nav_twd": 23.34,
+        "price_reference_time": "16:59:53",
+        "same_day_formal_nav_twd": null,
+        "same_day_formal_nav_verified": false,
+        "source": "twse_mis_etf"
+      }
+    },
+    "futures_tx": [
+      {
+        "close": 41159.0,
+        "contract": "TX",
+        "contract_month": "202612",
+        "date": "2026-12-02",
+        "high": 42541.0,
+        "low": 41004.0,
+        "open": 42200.0,
+        "session": "一般",
+        "session_class": "day",
+        "session_end_verified": false,
+        "source": "taifex_futures",
+        "unit": "index_points",
+        "verified": true
+      },
+      {
+        "close": 42279.0,
+        "contract": "TX",
+        "contract_month": "202612",
+        "date": "2026-12-02",
+        "high": 42281.0,
+        "low": 41373.0,
+        "open": 41538.0,
+        "session": "盤後",
+        "session_class": "night",
+        "session_end_verified": false,
+        "source": "taifex_futures",
+        "unit": "index_points",
+        "verified": true
+      }
+    ],
+    "put_call": {
+      "date": "2026-12-02",
+      "fully_verified": true,
+      "open_interest_call": 85931.0,
+      "open_interest_computed_ratio_pct": 57.1086,
+      "open_interest_published_ratio_pct": 57.11,
+      "open_interest_put": 49074.0,
+      "open_interest_verified_ratio_pct": 57.11,
+      "schema_keys": [
+        "Date",
+        "PutVolume",
+        "CallVolume",
+        "PutCallVolumeRatio%",
+        "PutOI",
+        "CallOI",
+        "PutCallOIRatio%"
+      ],
+      "source": "taifex_put_call",
+      "unit": "percent",
+      "verified_date_only": false,
+      "volume_call": 379895.0,
+      "volume_computed_ratio_pct": 97.3174,
+      "volume_published_ratio_pct": 97.32,
+      "volume_put": 369704.0,
+      "volume_verified_ratio_pct": 97.32
+    },
+    "taiex": {
+      "change_points": -288.03,
+      "date": "2026-12-02",
+      "source": "twse_index",
+      "taiex": 41252.01,
+      "trade_value_twd": 1022452984539.0,
+      "verified": true
+    },
+    "taifex_foreign_tx_oi": {
+      "contract": "臺股期貨",
+      "date": "2026-12-02",
+      "investor": "外資及陸資",
+      "oi_long_contracts": 7260.0,
+      "oi_net_contracts": -108075.0,
+      "oi_short_contracts": 115335.0,
+      "source": "taifex_institutional",
+      "unit": "contracts",
+      "verified": true
+    },
+    "taiwan_prices": {
+      "0056": {
+        "close": 48.99,
+        "date": "2026-12-03",
+        "price_unit": "TWD/share",
+        "source": "twse_stocks",
+        "verified": true,
+        "volume_shares": 21722454.0,
+        "volume_unit": "shares"
+      },
+      "00701": {
+        "close": 38.88,
+        "date": "2026-12-03",
+        "price_unit": "TWD/share",
+        "source": "twse_stocks",
+        "verified": true,
+        "volume_shares": 674021.0,
+        "volume_unit": "shares"
+      },
+      "00878": {
+        "close": 29.77,
+        "date": "2026-12-03",
+        "price_unit": "TWD/share",
+        "source": "twse_stocks",
+        "verified": true,
+        "volume_shares": 30793052.0,
+        "volume_unit": "shares"
+      },
+      "00918": {
+        "close": 30.66,
+        "date": "2026-12-03",
+        "price_unit": "TWD/share",
+        "source": "twse_stocks",
+        "verified": true,
+        "volume_shares": 36159132.0,
+        "volume_unit": "shares"
+      },
+      "00922": {
+        "close": 35.9,
+        "date": "2026-12-03",
+        "price_unit": "TWD/share",
+        "source": "twse_stocks",
+        "verified": true,
+        "volume_shares": 3935593.0,
+        "volume_unit": "shares"
+      },
+      "00929": {
+        "close": 23.86,
+        "date": "2026-12-03",
+        "price_unit": "TWD/share",
+        "source": "twse_stocks",
+        "verified": true,
+        "volume_shares": 18640182.0,
+        "volume_unit": "shares"
+      },
+      "2330": {
+        "close": 2315.0,
+        "date": "2026-12-03",
+        "price_unit": "TWD/share",
+        "source": "twse_stocks",
+        "verified": true,
+        "volume_shares": 25137280.0,
+        "volume_unit": "shares"
+      },
+      "3481": {
+        "close": 37.0,
+        "date": "2026-12-03",
+        "price_unit": "TWD/share",
+        "source": "twse_stocks",
+        "verified": true,
+        "volume_shares": 79943908.0,
+        "volume_unit": "shares"
+      }
+    },
+    "twse_institutional_by_ticker": {
+      "0056": {
+        "date": "2026-12-03",
+        "issues": [],
+        "source": "twse_institutional",
+        "unit": "shares",
+        "values": {
+          "all_three_total": 354360.0,
+          "dealer_hedging": -2338240.0,
+          "dealer_proprietary": 324000.0,
+          "dealer_total": -2014240.0,
+          "foreign_dealers": 0.0,
+          "foreign_excluding_foreign_dealers": 2368600.0,
+          "trust": 0.0
+        },
+        "verified": true
+      },
+      "00701": {
+        "date": "2026-12-03",
+        "issues": [],
+        "source": "twse_institutional",
+        "unit": "shares",
+        "values": {
+          "all_three_total": -315227.0,
+          "dealer_hedging": -312247.0,
+          "dealer_proprietary": 0.0,
+          "dealer_total": -312247.0,
+          "foreign_dealers": 0.0,
+          "foreign_excluding_foreign_dealers": -2980.0,
+          "trust": 0.0
+        },
+        "verified": true
+      },
+      "00878": {
+        "date": "2026-12-03",
+        "issues": [],
+        "source": "twse_institutional",
+        "unit": "shares",
+        "values": {
+          "all_three_total": -8984175.0,
+          "dealer_hedging": -13495166.0,
+          "dealer_proprietary": 344000.0,
+          "dealer_total": -13151166.0,
+          "foreign_dealers": 0.0,
+          "foreign_excluding_foreign_dealers": 4166991.0,
+          "trust": 0.0
+        },
+        "verified": true
+      },
+      "00918": {
+        "date": "2026-12-03",
+        "issues": [],
+        "source": "twse_institutional",
+        "unit": "shares",
+        "values": {
+          "all_three_total": -21991729.0,
+          "dealer_hedging": -15412924.0,
+          "dealer_proprietary": 13000.0,
+          "dealer_total": -15399924.0,
+          "foreign_dealers": 0.0,
+          "foreign_excluding_foreign_dealers": -6591805.0,
+          "trust": 0.0
+        },
+        "verified": true
+      },
+      "00922": {
+        "date": "2026-12-03",
+        "issues": [],
+        "source": "twse_institutional",
+        "unit": "shares",
+        "values": {
+          "all_three_total": 495742.0,
+          "dealer_hedging": -17720.0,
+          "dealer_proprietary": 4462.0,
+          "dealer_total": -13258.0,
+          "foreign_dealers": 0.0,
+          "foreign_excluding_foreign_dealers": 509000.0,
+          "trust": 0.0
+        },
+        "verified": true
+      },
+      "00929": {
+        "date": "2026-12-03",
+        "issues": [],
+        "source": "twse_institutional",
+        "unit": "shares",
+        "values": {
+          "all_three_total": -2298740.0,
+          "dealer_hedging": -3471316.0,
+          "dealer_proprietary": -49000.0,
+          "dealer_total": -3520316.0,
+          "foreign_dealers": 0.0,
+          "foreign_excluding_foreign_dealers": 1221576.0,
+          "trust": 0.0
+        },
+        "verified": true
+      },
+      "2330": {
+        "date": "2026-12-03",
+        "issues": [],
+        "source": "twse_institutional",
+        "unit": "shares",
+        "values": {
+          "all_three_total": -1041311.0,
+          "dealer_hedging": 17750.0,
+          "dealer_proprietary": 41000.0,
+          "dealer_total": 58750.0,
+          "foreign_dealers": 0.0,
+          "foreign_excluding_foreign_dealers": -655827.0,
+          "trust": -444234.0
+        },
+        "verified": true
+      },
+      "3481": {
+        "date": "2026-12-03",
+        "issues": [],
+        "source": "twse_institutional",
+        "unit": "shares",
+        "values": {
+          "all_three_total": 12447912.0,
+          "dealer_hedging": 723161.0,
+          "dealer_proprietary": 2456000.0,
+          "dealer_total": 3179161.0,
+          "foreign_dealers": 0.0,
+          "foreign_excluding_foreign_dealers": 9298751.0,
+          "trust": -30000.0
+        },
+        "verified": true
+      }
+    },
+    "us_secondary_quotes": {
+      "dow": {
+        "currency": "USD_or_index_points",
+        "daily_bar_date_basis": "america_new_york_exchange_date",
+        "date": "2026-12-03",
+        "intraday_price": 51005.44921875,
+        "quote_status": "intraday_not_final",
+        "raw_timestamp": 1796308200,
+        "retrieved_at_taipei": "2026-12-03T23:36:35.257418+08:00",
+        "source": "Yahoo Finance secondary, undocumented API",
+        "verified_date_and_value": true,
+        "verified_final_close": false
+      },
+      "ewt": {
+        "currency": "USD_or_index_points",
+        "daily_bar_date_basis": "america_new_york_exchange_date",
+        "date": "2026-12-03",
+        "intraday_price": 92.98999786376953,
+        "quote_status": "intraday_not_final",
+        "raw_timestamp": 1796308200,
+        "retrieved_at_taipei": "2026-12-03T23:36:36.781949+08:00",
+        "source": "Yahoo Finance secondary, undocumented API",
+        "verified_date_and_value": true,
+        "verified_final_close": false
+      },
+      "nasdaq": {
+        "currency": "USD_or_index_points",
+        "daily_bar_date_basis": "america_new_york_exchange_date",
+        "date": "2026-12-03",
+        "intraday_price": 24676.361328125,
+        "quote_status": "intraday_not_final",
+        "raw_timestamp": 1796308200,
+        "retrieved_at_taipei": "2026-12-03T23:36:34.989197+08:00",
+        "source": "Yahoo Finance secondary, undocumented API",
+        "verified_date_and_value": true,
+        "verified_final_close": false
+      },
+      "nasdaq100": {
+        "currency": "USD_or_index_points",
+        "daily_bar_date_basis": "america_new_york_exchange_date",
+        "date": "2026-12-03",
+        "intraday_price": 27500.650390625,
+        "quote_status": "intraday_not_final",
+        "raw_timestamp": 1796308200,
+        "retrieved_at_taipei": "2026-12-03T23:36:35.524616+08:00",
+        "source": "Yahoo Finance secondary, undocumented API",
+        "verified_date_and_value": true,
+        "verified_final_close": false
+      },
+      "nvidia": {
+        "currency": "USD_or_index_points",
+        "daily_bar_date_basis": "america_new_york_exchange_date",
+        "date": "2026-12-03",
+        "intraday_price": 148.77999877929688,
+        "quote_status": "intraday_not_final",
+        "raw_timestamp": 1796308200,
+        "retrieved_at_taipei": "2026-12-03T23:36:36.452982+08:00",
+        "source": "Yahoo Finance secondary, undocumented API",
+        "verified_date_and_value": true,
+        "verified_final_close": false
+      },
+      "sox": {
+        "currency": "USD_or_index_points",
+        "daily_bar_date_basis": "america_new_york_exchange_date",
+        "date": "2026-12-03",
+        "intraday_price": 9869.2841796875,
+        "quote_status": "intraday_not_final",
+        "raw_timestamp": 1796308200,
+        "retrieved_at_taipei": "2026-12-03T23:36:35.799248+08:00",
+        "source": "Yahoo Finance secondary, undocumented API",
+        "verified_date_and_value": true,
+        "verified_final_close": false
+      },
+      "sp500": {
+        "currency": "USD_or_index_points",
+        "daily_bar_date_basis": "america_new_york_exchange_date",
+        "date": "2026-12-03",
+        "intraday_price": 7378.259765625,
+        "quote_status": "intraday_not_final",
+        "raw_timestamp": 1796308200,
+        "retrieved_at_taipei": "2026-12-03T23:36:34.722383+08:00",
+        "source": "Yahoo Finance secondary, undocumented API",
+        "verified_date_and_value": true,
+        "verified_final_close": false
+      },
+      "tsm_adr": {
+        "currency": "USD_or_index_points",
+        "daily_bar_date_basis": "america_new_york_exchange_date",
+        "date": "2026-12-03",
+        "intraday_price": 376.20001220703125,
+        "quote_status": "intraday_not_final",
+        "raw_timestamp": 1796308200,
+        "retrieved_at_taipei": "2026-12-03T23:36:36.117040+08:00",
+        "source": "Yahoo Finance secondary, undocumented API",
+        "verified_date_and_value": true,
+        "verified_final_close": false
+      }
+    },
+    "usd_twd_cbc": {
+      "date": "2026-12-03",
+      "source": "cbc_usd_twd",
+      "unit": "TWD/USD",
+      "usd_twd_close": 32.946,
+      "verified": true
+    }
+  },
+  "metrics": {
+    "cbc_usd_twd_verified": true,
+    "etf_formal_nav_ok": 5,
+    "etf_formal_nav_target": 5,
+    "etf_indicative_rows_ok": 5,
+    "put_call_ratios_verified": false,
+    "sources_ok": 19,
+    "sources_total": 19,
+    "taifex_foreign_oi_verified": false,
+    "taiwan_prices_ok": 8,
+    "taiwan_prices_target": 8,
+    "twse_institutional_tickers_verified": 8,
+    "us_quotes_stale_or_unsynchronized": 0
+  },
+  "privacy": "public_market_data_only_no_personal_portfolio",
+  "readiness": "partial",
+  "reference_date_taipei": "2026-12-03",
+  "schema_version": "0.5",
+  "sources": {
+    "cbc_usd_twd": {
+      "bytes": 191425,
+      "content_type": "application/json; charset=utf-8",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:33.286129+08:00",
+      "row_count": 4701,
+      "sha256": "684b4909a19d6c854498f332539209e384b38b07e934f4dfa06816308d673e3b",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "url": "https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day"
+    },
+    "sitca_formal_nav": {
+      "bytes": 623798,
+      "content_type": "application/octet-stream",
+      "http_status": 200,
+      "matched_formal_nav_count": 5,
+      "parse_issues": [],
+      "retrieved_at": "2026-12-03T23:36:28.895313+08:00",
+      "row_count": 4504,
+      "sha256": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv"
+    },
+    "taifex_futures": {
+      "bytes": 842204,
+      "content_type": "application/octet-stream",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:25.200315+08:00",
+      "row_count": 2234,
+      "sha256": "7c5fbf92a1d16ede50e1d6d315b8d88098ab19172238de81467ef525f2b5252f",
+      "source_date": "2026-12-02",
+      "status": "ok",
+      "url": "https://openapi.taifex.com.tw/v1/DailyMarketReportFut"
+    },
+    "taifex_institutional": {
+      "bytes": 33971,
+      "content_type": "application/octet-stream",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:25.866423+08:00",
+      "row_count": 66,
+      "sha256": "3b8e4d458219ea10a731e781cd59661fdd9fd23dffdd009920ce4416c3906379",
+      "source_date": "2026-12-02",
+      "status": "ok",
+      "url": "https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate"
+    },
+    "taifex_put_call": {
+      "bytes": 3540,
+      "content_type": "application/octet-stream",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:25.572944+08:00",
+      "row_count": 23,
+      "sha256": "fc6102fd7bd29f26dc6fc6f7e258342d9058ad81f40a58e83da37da5747f8348",
+      "source_date": "2026-12-02",
+      "status": "ok",
+      "url": "https://openapi.taifex.com.tw/v1/PutCallRatio"
+    },
+    "tpex_stocks": {
+      "bytes": 360191,
+      "content_type": "application/json",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:26.194003+08:00",
+      "row_count": 1023,
+      "sha256": "4c930eaf1373777e6084fda7d81596177efdd93fc62e5a07f96d8c0ac28fc7b3",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes"
+    },
+    "twse_index": {
+      "bytes": 279,
+      "content_type": "application/json",
+      "fallback_attempts": [
+        {
+          "issue": "expected_date_or_target_rows_not_found",
+          "source_date": "2026-12-03",
+          "status": "ok",
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261203&response=json"
+        },
+        {
+          "issue": "expected_date_or_target_rows_not_found",
+          "source_date": "2026-12-03",
+          "status": "ok",
+          "url": "https://www.twse.com.tw/exchangeReport/FMTQIK?date=20261203&response=json"
+        }
+      ],
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:20.592665+08:00",
+      "row_count": 2,
+      "sha256": "81fc7afbb2e602c1676c1e8b4d1dded83db6d9ff50b68ff95b31b77ff0f5dfa4",
+      "source_date": "2026-12-02",
+      "status": "ok",
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK"
+    },
+    "twse_institutional": {
+      "bytes": 194310,
+      "content_type": "application/json;charset=UTF-8",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:22.775231+08:00",
+      "row_count": 1349,
+      "sha256": "9314baa16d613438b15e00ebff3a751d1fbe5182ed1031f6db8cb0d59f10c409",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20261203&selectType=ALLBUT0999&response=json"
+    },
+    "twse_margin": {
+      "bytes": 130063,
+      "content_type": "application/json;charset=UTF-8",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:24.030155+08:00",
+      "row_count": 1318,
+      "sha256": "f468f6ad90f731fea7d1af3803e8b1dddaf8a2eb92cb7da118e4a65a97db878c",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261203&selectType=ALL&response=json"
+    },
+    "twse_mis_etf": {
+      "content_type": "text/plain; charset=utf-8",
+      "http_status": 200,
+      "latest_display_date": "2026-12-03",
+      "matched_codes": 5,
+      "retrieved_at": "2026-12-03T23:36:27.456012+08:00",
+      "row_count": 363,
+      "sha256": "f894d6d08089067d774955c195ee16b91277bff9e32c84127dbed31c8bc86fe0",
+      "status": "ok",
+      "trust_level": "TWSE_MIS_issuer_supplied_indicative",
+      "url": "https://mis.twse.com.tw/stock/data/all_etf.txt"
+    },
+    "twse_stocks": {
+      "bytes": 247289,
+      "content_type": "application/json;charset=UTF-8",
+      "http_status": 200,
+      "prior_attempts": [],
+      "prior_openapi": {
+        "bytes": 322826,
+        "content_type": "application/json",
+        "http_status": 200,
+        "retrieved_at": "2026-12-03T23:36:17.165958+08:00",
+        "row_count": 1396,
+        "sha256": "20fb93931bb67b22e55df173e1310d6faa0fbaa130dacc68c0c70391d8582f4e",
+        "source_date": "2026-12-02",
+        "status": "ok",
+        "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"
+      },
+      "retrieved_at": "2026-12-03T23:36:18.877462+08:00",
+      "row_count": 1683,
+      "sha256": "e85d45630c0aaf181943b91a8048fcf58c5c0babfce346b34fa8b1d5d43bb9e4",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=ALLBUT0999&response=json"
+    },
+    "us_dow": {
+      "content_type": "application/json;charset=utf-8",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:35.257418+08:00",
+      "row_count": 4,
+      "sha256": "e7de8a0a68e6a79f20c9e2c2928a332764483dbe1199f464c88d95acd472d1ec",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "trust_level": "secondary_unofficial",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&range=7d"
+    },
+    "us_ewt": {
+      "content_type": "application/json;charset=utf-8",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:36.781949+08:00",
+      "row_count": 4,
+      "sha256": "11516e6c0236647e8f2921b9f0a1e4406ce298ce24712be09e5658ed4403b0e4",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "trust_level": "secondary_unofficial",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWT?interval=1d&range=7d"
+    },
+    "us_nasdaq": {
+      "content_type": "application/json;charset=utf-8",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:34.989197+08:00",
+      "row_count": 4,
+      "sha256": "7e59c295b0ee162c5f26453a6560210849bee66543e8b45fb2dea26909ab3b0b",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "trust_level": "secondary_unofficial",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=7d"
+    },
+    "us_nasdaq100": {
+      "content_type": "application/json;charset=utf-8",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:35.524616+08:00",
+      "row_count": 4,
+      "sha256": "ad77ffc41d77b6822a276e4b8ba53e0b38b85feddf8619fd4ec3b542c1ea5619",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "trust_level": "secondary_unofficial",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?interval=1d&range=7d"
+    },
+    "us_nvidia": {
+      "content_type": "application/json;charset=utf-8",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:36.452982+08:00",
+      "row_count": 4,
+      "sha256": "ae9c43aff0b816ba6c7096d4ef9126242785ad9f6119d10d0e7e777b7713e1f1",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "trust_level": "secondary_unofficial",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&range=7d"
+    },
+    "us_sox": {
+      "content_type": "application/json;charset=utf-8",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:35.799248+08:00",
+      "row_count": 4,
+      "sha256": "2d76cbc2f9f86498a8d30b6a0f7ff5ec6d4600720e89249eedd1c3ed59f35e67",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "trust_level": "secondary_unofficial",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?interval=1d&range=7d"
+    },
+    "us_sp500": {
+      "content_type": "application/json;charset=utf-8",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:34.722383+08:00",
+      "row_count": 4,
+      "sha256": "16b2ebfa19da875e7d3e40ec32d661f63afeb99e7378e7b13e3d8ef6ab995d49",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "trust_level": "secondary_unofficial",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d"
+    },
+    "us_tsm_adr": {
+      "content_type": "application/json;charset=utf-8",
+      "http_status": 200,
+      "retrieved_at": "2026-12-03T23:36:36.117040+08:00",
+      "row_count": 4,
+      "sha256": "d84e12e2925eb52c7a183a5b6e45dc6d853b098229f768c7c62bed2d7adfcea4",
+      "source_date": "2026-12-03",
+      "status": "ok",
+      "trust_level": "secondary_unofficial",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?interval=1d&range=7d"
+    }
+  }
+}

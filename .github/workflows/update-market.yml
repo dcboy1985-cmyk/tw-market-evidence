@@ -1,10 +1,11 @@
-name: Taiwan market evidence collector - dated QA
+name: Taiwan market evidence collector - dated QA v0.5
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-market.yml']
   schedule:
-    # Asia/Taipei times; two premarket slots avoid a single missed cron.
-    # GitHub may delay/drop scheduled events; no absolute guarantee.
     - cron: '23 6 * * 1-5'
       timezone: Asia/Taipei
     - cron: '7 7 * * 1-5'
@@ -26,69 +27,70 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Download project
-        uses: actions/checkout@v4
-      - name: Install Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Apply v0.5 repair to existing collector
+        run: |
+          python - <<'PY'
+          BLOCK = '# === v0.5 dated fallback and session QA ===\n# This block augments v0.4 without replacing its established parsers.\n_v04_source_result = source_result\n_v04_cbc_rate = fetch_cbc_rate\n_v04_collect = collect\n\n\ndef _html_rows(body):\n    from html.parser import HTMLParser\n    class TableRows(HTMLParser):\n        def __init__(self):\n            super().__init__(convert_charrefs=True)\n            self.rows = []; self.row = None; self.cell = None\n        def handle_starttag(self, tag, attrs):\n            if tag == \'tr\': self.row = []\n            elif tag in (\'td\', \'th\') and self.row is not None: self.cell = []\n        def handle_data(self, data):\n            if self.cell is not None: self.cell.append(data)\n        def handle_endtag(self, tag):\n            if tag in (\'td\', \'th\') and self.cell is not None and self.row is not None:\n                self.row.append(\'\'.join(self.cell).strip()); self.cell = None\n            elif tag == \'tr\' and self.row is not None:\n                self.rows.append(self.row); self.row = None; self.cell = None\n    parser = TableRows()\n    parser.feed(body.decode(\'utf-8-sig\'))\n    return parser.rows\n\n\ndef source_result(name, url, ref_date, loader=http_get):\n    src, rows = _v04_source_result(name, url, ref_date, loader)\n    # CBC schema aliases must have explicitly identified currency direction.\n    if name == \'cbc_usd_twd\':\n        aliases = {\'NTD/USD\',\'TWD/USD\',\'USD/TWD\',\'USD/NTD\',\'NTDUSD\',\'TWDUSD\',\'USDTWD\',\'USDNTD\',\n                   \'新臺幣/美元\',\'新台幣/美元\',\'新臺幣對美元\',\'新台幣對美元\',\'新臺幣兌美元\',\'新台幣兌美元\'}\n        for row in rows:\n            for k,v in list(row.items()):\n                normalized = re.sub(r\'[\\s_\\ufeff]+\',\'\',str(k)).upper()\n                if normalized in aliases and number(v) and 15 < number(v) < 80:\n                    row.setdefault(\'NTD/USD\',v)\n    routes = {\n        \'twse_stocks\': (\'https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={date}&type=ALLBUT0999&response=json\', extract_twse_stocks),\n        \'twse_index\': (\'https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={date}&response=json\', extract_twse_index),\n    }\n    if name not in routes: return src, rows\n    expected = report_date_candidates(ref_date)[0]\n    day = expected.isoformat()\n    endpoint, extract = routes[name]\n    def matches(candidate):\n        parsed = extract(candidate,ref_date)\n        if name == \'twse_stocks\':\n            return len(parsed)==len(TARGETS) and all(x[\'date\']==day for x in parsed.values())\n        return bool(parsed and parsed[\'date\']==day)\n    if matches(rows): return src, rows\n    attempts = []\n    for endpoint_url in (endpoint,endpoint.replace(\'/rwd/zh/afterTrading/\',\'/exchangeReport/\')):\n        target=endpoint_url.format(date=expected.strftime(\'%Y%m%d\'))\n        alt, candidate=_v04_source_result(name,target,ref_date,loader)\n        if matches(candidate):\n            alt[\'prior_openapi\']=src; alt[\'prior_attempts\']=attempts\n            alt[\'source_date\']=day; alt[\'status\']=\'ok\'\n            return alt,candidate\n        attempts.append({\'url\':target,\'status\':alt.get(\'status\'),\'source_date\':alt.get(\'source_date\'),\n                         \'issue\':alt.get(\'issue\',\'expected_date_or_target_rows_not_found\')})\n    src[\'fallback_attempts\']=attempts\n    return src,rows\n\n\ndef fetch_cbc_rate(ref_date, loader=http_get):\n    src, value=_v04_cbc_rate(ref_date,loader)\n    expected=report_date_candidates(ref_date)[0].isoformat()\n    if value and value.get(\'date\')==expected: return src,value\n    url=\'https://www.cbc.gov.tw/tw/lp-645-1-1-60.html\'\n    backup={\'url\':url,\'retrieved_at\':now_tw().isoformat(),\'status\':\'error\'}\n    try:\n        body,mime,http_status=loader(url)\n        backup.update(http_status=http_status,sha256=hashlib.sha256(body).hexdigest())\n        confirmed=False; found=[]\n        for row in _html_rows(body):\n            if len(row)>=2 and \'NTD/USD\' in row[1].replace(\' \',\'\'):\n                confirmed=True\n            if not confirmed or len(row)!=2: continue\n            day=parse_date(row[0]); rate=number(row[1])\n            if day and is_recent(day,ref_date) and rate and 15<rate<80:\n                found.append({\'date\':day,\'usd_twd_close\':rate,\'unit\':\'TWD/USD\',\'source\':\'cbc_usd_twd\',\'url\':url,\'verified\':True})\n        if found:\n            candidate=max(found,key=lambda x:x[\'date\'])\n            backup.update(status=\'ok\',source_date=candidate[\'date\'],prior_api=src)\n            if not value or candidate[\'date\']>=value[\'date\']: return backup,candidate\n        backup[\'issue\']=\'official_html_current_rate_not_found\'\n    except Exception as exc:\n        backup[\'issue\']=str(exc)[:250]\n    src[\'fallback\']=backup\n    return src,value\n\n\ndef collect(ref_date=None,loader=http_get):\n    result=_v04_collect(ref_date,loader)\n    ref_date=ref_date or now_tw().date()\n    expected=report_date_candidates(ref_date)[0].isoformat()\n    market=result[\'market\']; metrics=result[\'metrics\']; gaps=result[\'data_gaps\']\n    result[\'schema_version\']=\'0.5\'\n    result[\'expected_taiwan_weekday\']=expected\n    metrics[\'taiwan_prices_ok\']=sum(x.get(\'date\')==expected for x in market[\'taiwan_prices\'].values())\n    metrics[\'etf_formal_nav_ok\']=sum(x.get(\'date\')==expected for x in market[\'etf_formal_nav\'].values())\n    for source in (\'taifex_futures\',\'taifex_put_call\',\'taifex_institutional\',\'cbc_usd_twd\'):\n        d=result[\'sources\'].get(source,{}).get(\'source_date\')\n        if d!=expected: gaps.append(f\'{source}: date {d}, expected weekday {expected}; verify actual exchange holiday/session\')\n    for field,metric in [(\'put_call\',\'put_call_ratios_verified\'),(\'taifex_foreign_tx_oi\',\'taifex_foreign_oi_verified\'),(\'usd_twd_cbc\',\'cbc_usd_twd_verified\')]:\n        if (market.get(field) or {}).get(\'date\')!=expected: metrics[metric]=False\n    for code in TARGETS:\n        if market[\'taiwan_prices\'].get(code,{}).get(\'date\')!=expected:\n            gaps.append(f\'{code}: expected date {expected} close not verified\')\n    if metrics[\'etf_formal_nav_ok\']!=len(ETF_CODES):\n        gaps.append(f\'Expected-date formal NAV matched {metrics["etf_formal_nav_ok"]}/{len(ETF_CODES)}\')\n    ny=now_tw().astimezone(ZoneInfo(\'America/New_York\'))\n    for name,q in market.get(\'us_secondary_quotes\',{}).items():\n        q[\'retrieved_at_taipei\']=result[\'sources\'].get(\'us_\'+name,{}).get(\'retrieved_at\')\n        # Daily bar timestamps often indicate session opening, not the quote time.\n        if q[\'date\']==ny.date().isoformat() and ny.time()<dt.time(16):\n            if \'close\' in q: q[\'intraday_price\']=q.pop(\'close\')\n            q[\'quote_status\']=\'intraday_not_final\'; q[\'verified_final_close\']=False\n        else:\n            q[\'quote_status\']=\'daily_close_candidate_secondary\'; q[\'verified_final_close\']=False\n    return result\n# === end v0.5 dated fallback and session QA ===\n'
+          from pathlib import Path
+          import hashlib
+          p=Path('collector.py')
+          s=p.read_text(encoding='utf-8')
+          marker='# === v0.5 dated fallback and session QA ==='
+          if marker not in s:
+              if "'schema_version': '0.4'" not in s: raise SystemExit('Unsupported collector version: do not overwrite newer code')
+              def replace_once(a,b):
+                  global s
+                  if s.count(a)!=1: raise SystemExit('Unexpected collector layout: '+a[:90])
+                  s=s.replace(a,b,1)
+              replace_once("if __name__=='__main__':", BLOCK+'\n\n'+"if __name__=='__main__':")
+              replace_once('        lines.append(f\'- {code}：{x["close"]}，資料日 {x["date"]}，{x["source"]}（非官方，需交叉驗證）\')','        lines.append(f\'- {code}：{x.get("intraday_price", x.get("close"))}，資料日 {x["date"]}，{x.get("quote_status", "daily_close_candidate_secondary")}，{x["source"]}（非官方，需交叉驗證）\')')
+              replace_once('{ENDPOINTS["twse_index"]}','{s["sources"]["twse_index"]["url"]}')
+              replace_once('{ENDPOINTS["twse_stocks"]}','{s["sources"]["twse_stocks"]["url"]}')
+              compile(s,str(p),'exec')
+              p.write_text(s,encoding='utf-8')
+          else:
+              compile(s,str(p),'exec')
+          print('v0.5 patch present; Python syntax verified')
+          PY
       - name: Validate collector offline
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -m py_compile collector.py
+          python -m unittest discover -s tests -v
+          python - <<'PY'
+          import collector as c
+          from datetime import date
+          import json
+          assert c._html_rows(b'<table><tr><th>Date</th><th>NTD/USD</th></tr><tr><td>2026/12/03</td><td>32.946</td></tr></table>')[-1]==['2026/12/03','32.946']
+          d=date(2026,12,3)
+          c.now_tw=lambda: c.dt.datetime(2026,12,3,23,17,tzinfo=c.TZ)
+          def fake(url):
+              if 'openapi.twse' in url:
+                  rows=[{'Date':'20261202','Code':k,'ClosingPrice':'30','TradeVolume':'1000'} for k in c.TARGETS]
+                  return json.dumps(rows).encode(),'application/json',200
+              if 'MI_INDEX' in url:
+                  obj={'stat':'OK','date':'20261203','tables':[{'fields':['證券代號','收盤價','成交股數'],'data':[[k,'31','2000'] for k in c.TARGETS]}]}
+                  return json.dumps(obj,ensure_ascii=False).encode(),'application/json',200
+              raise ValueError(url)
+          src,rows=c.source_result('twse_stocks',c.ENDPOINTS['twse_stocks'],d,fake)
+          assert src['source_date']=='2026-12-03' and len(c.extract_twse_stocks(rows,d))==len(c.TARGETS)
+          print('v0.5 dated TWSE fallback and CBC HTML row tests passed')
+          PY
+      - name: Record original snapshot hash
+        id: prior
+        run: |
+          python - <<'PY'
+          import os, hashlib
+          from pathlib import Path
+          p=Path('data/latest.json')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('sha='+ (hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else 'missing')+'\n')
+          PY
       - name: Collect live market data
         id: collect
         continue-on-error: true
         run: python collector.py --out data
-      - name: Audit completeness and show truthful result
-        if: always()
-        shell: bash
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          p = Path('data/latest.json')
-          if not p.is_file():
-              print('::error::Collector did not produce data/latest.json')
-              raise SystemExit(2)
-          d = json.loads(p.read_text(encoding='utf-8'))
-          m = d.get('metrics', {})
-          gaps = d.get('data_gaps', [])
-          summary = [
-              f"## Data QA: {d.get('readiness', 'unknown')}",
-              f"- Generated: {d.get('generated_at_taipei')}",
-              f"- Source responses: {m.get('sources_ok')}/{m.get('sources_total')} (NOT P0 acceptance)",
-              f"- Formally verified same-date ETF NAV: {m.get('etf_formal_nav_ok')}/5",
-              f"- USD/TWD central bank verified: {m.get('cbc_usd_twd_verified')}",
-              f"- Date/gap checks: {len(gaps)} outstanding",
-          ]
-          summary += [f"  - {gap}" for gap in gaps[:20]]
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
-              f.write('\n'.join(summary) + '\n')
-          if gaps:
-              print(f'::warning::Incomplete market evidence: {len(gaps)} gaps. Green CI is NOT a P0 data-quality pass.')
-          PY
-      - name: Save snapshot as downloadable artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: market-evidence-${{ github.run_number }}
-          path: |
-            data/latest.json
-            data/latest.md
-          if-no-files-found: warn
-          retention-days: 30
-      - name: Commit public evidence with retry
-        if: always()
-        shell: bash
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A data
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Refresh verified public-market evidence and gaps'
-          for i in 1 2 3; do
-            git pull --rebase origin main
-            if git push origin HEAD:main; then exit 0; fi
-            sleep 3
-          done
-          echo '::error::Snapshot push failed after three attempts.'
-          exit 1
+      - name: Verify fresh snapshot and summarize gaps

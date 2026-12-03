@@ -94,3 +94,60 @@ jobs:
         continue-on-error: true
         run: python collector.py --out data
       - name: Verify fresh snapshot and summarize gaps
+        id: audit
+        if: always() && steps.prior.outcome == 'success'
+        env:
+          PRIOR_HASH: ${{ steps.prior.outputs.sha }}
+        run: |
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          from datetime import datetime,timezone
+          p=Path('data/latest.json')
+          if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest()==os.environ['PRIOR_HASH']:
+              raise SystemExit('ERROR: collector did not generate a new snapshot; old data cannot pass')
+          d=json.loads(p.read_text(encoding='utf-8'))
+          stamp=datetime.fromisoformat(d['generated_at_taipei'])
+          age=(datetime.now(timezone.utc)-stamp).total_seconds()
+          if not -5<=age<=1800 or d.get('schema_version')!='0.5':
+              raise SystemExit('ERROR: snapshot generation time or schema mismatch')
+          m=d.get('metrics',{}); gaps=d.get('data_gaps',[])
+          lines=['## Fresh snapshot verified; NOT full P0 acceptance',f"- Generated: {stamp}",f"- Expected weekday: {d.get('expected_taiwan_weekday')}",f"- Same-date TWSE targets: {m.get('taiwan_prices_ok')}/8",f"- Same-date formal NAV: {m.get('etf_formal_nav_ok')}/5",f"- CBC same-date: {m.get('cbc_usd_twd_verified')}",f"- Known gaps: {len(gaps)}"]
+          lines += ['  - '+str(x) for x in gaps]
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('\n'.join(lines)+'\n')
+          if gaps: print('::warning::Partial evidence; see gap summary')
+          PY
+      - name: Save new snapshot artifact
+        if: always() && steps.audit.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-evidence-${{ github.run_number }}
+          path: |
+            data/latest.json
+            data/latest.md
+          if-no-files-found: error
+          retention-days: 30
+      - name: Commit repaired collector and fresh evidence
+        if: always() && steps.audit.outcome == 'success'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add collector.py data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh dated public-market evidence (v0.5)'
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 3
+          done
+          exit 1
+      - name: Signal incomplete critical market coverage
+        if: always() && steps.audit.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('data/latest.json',encoding='utf-8'))
+          m=d['metrics']
+          if d['data_gaps'] or m.get('taiwan_prices_ok')!=8 or m.get('etf_formal_nav_ok')!=5 or not m.get('cbc_usd_twd_verified'):
+              raise SystemExit('PARTIAL: fresh evidence saved, but P0 data gaps remain; inspect summary')
+          print('Collected critical fields passed; other P0 research still required')
+          PY

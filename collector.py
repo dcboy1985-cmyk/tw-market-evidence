@@ -21,6 +21,11 @@ TZ = ZoneInfo('Asia/Taipei')
 TARGETS = ('00922', '00918', '00878', '0056', '00929', '3481', '00701', '2330')
 ETF_CODES = ('00922', '00918', '00878', '0056', '00929')
 ETF_MIS_URL = 'https://mis.twse.com.tw/stock/data/all_etf.txt'
+# 金管會證期局政府開放資料集11109，每日基金正式淨值，投信投顧公會CSV。
+SITCA_NAV_URLS = ('https://www.sitca.org.tw/MemberK0000/F/03/nav.csv',
+                  'https://members.sitca.org.tw/OPF/K0000/files/F/03/nav.csv')
+# 中央銀行政府開放資料集7232，銀行間美元兌新台幣日收盤。
+CBC_USD_TWD_URL = 'https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day'
 # 這些網址已核對服務名稱／端點；是否於實際部署主機可用，仍須第一次線上實跑。
 ENDPOINTS = {
     'twse_stocks': 'https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL',
@@ -35,7 +40,7 @@ ENDPOINTS = {
 }
 US_SYMBOLS = {'sp500': '^GSPC', 'nasdaq': '^IXIC', 'dow': '^DJI', 'nasdaq100': '^NDX',
               'sox': '^SOX', 'tsm_adr': 'TSM', 'nvidia': 'NVDA', 'ewt': 'EWT'}
-HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; TWMarketEvidence/0.3; research-only)',
+HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; TWMarketEvidence/0.4; research-only)',
            'Accept': 'application/json,text/csv,text/plain;q=0.9,*/*;q=0.6'}
 
 
@@ -129,7 +134,7 @@ def decode_records(body: bytes, content_type: str = '') -> list[dict]:
                 raise ValueError('official_report_status_' + str(data['stat'])[:80])
             date_hint = parse_date(data.get('date') or data.get('Date'))
             records = None
-            for key in ('data', 'Data', 'records', 'results'):
+            for key in ('data', 'Data', 'records', 'results', 'DataSet'):
                 candidate = data.get(key)
                 if isinstance(candidate, list):
                     fields = data.get('fields') or data.get('Fields') or data.get('columns')
@@ -437,6 +442,78 @@ def fetch_mis_etf_indicative(ref_date, loader=http_get):
         return result,{}
 
 
+def fetch_formal_nav(ref_date, tw_close_prices, loader=http_get):
+    """Official SITCA-hosted daily NAV CSV (FSC open dataset 11109).
+
+    Only match exact ETF certificate code, actual data date, TWD currency and
+    same-date verified TWSE closing price. Do NOT substitute MIS iNAV or
+    previous-day NAV. Unknown schema/duplicate conflicts stay unverified.
+    """
+    last_src = {'status':'error','issue':'no_formal_nav_endpoint_checked'}
+    rows = []
+    for url in SITCA_NAV_URLS:
+        src, records = source_result('sitca_formal_nav', url, ref_date, loader)
+        if src['status'] == 'ok':
+            last_src, rows = src, records
+            break
+        last_src = src
+    found = {}
+    problems = []
+    for row in rows:
+        code = str(getval(row, ('受益憑證代號', '受益憑證證券代號', '證券代號')) or '').strip()
+        if code not in ETF_CODES:
+            continue
+        day = date_from_row(row)
+        curr = str(getval(row, ('幣別', '基金幣別', 'Currency')) or '').strip().upper()
+        nav = number(getval(row, ('基金淨值', '每單位淨值', '每受益權單位淨值', 'NAV')))
+        if curr not in ('TWD','NTD','新台幣','新臺幣'):
+            problems.append(code + ': currency_not_proven_twd')
+            continue
+        if nav is None or nav <= 0 or day is None:
+            problems.append(code + ': invalid_nav_or_missing_date')
+            continue
+        stock = tw_close_prices.get(code)
+        if not stock or stock.get('date') != day:
+            problems.append(code + ': formal_nav_not_same_day_as_close')
+            continue
+        val = {'date': day, 'close_price_twd': stock['close'],
+               'formal_nav_twd': nav, 'premium_discount_pct': validate_etf_premium(
+                   day, stock['close'], day, nav, 'formal'),
+               'currency': 'TWD', 'source': 'sitca_formal_nav',
+               'url':last_src['url'], 'verified':True}
+        if code in found and found[code]['formal_nav_twd'] != nav:
+            problems.append(code + ': duplicate_conflicting_formal_nav')
+            found.pop(code, None)
+        elif code not in found:
+            found[code] = val
+    last_src['matched_formal_nav_count'] = len(found)
+    last_src['parse_issues'] = problems[:20]
+    return last_src, found
+
+
+def fetch_cbc_rate(ref_date, loader=http_get):
+    """Central Bank of Taiwan bank-interbank USD/TWD historical rate.
+
+    The endpoint may be nested JSON rather than root-row JSON; classify that as
+    schema-not-verified instead of guessing its values.
+    """
+    src, rows = source_result('cbc_usd_twd', CBC_USD_TWD_URL, ref_date, loader)
+    if src.get('status') != 'ok':
+        return src, None
+    values = []
+    for row in rows:
+        day = date_from_row(row)
+        val = number(getval(row, ('NTD/USD','新臺幣/美元','新台幣/美元','匯率','匯價')))
+        if day and is_recent(day,ref_date) and val and 15 < val < 80:
+            values.append({'date':day,'usd_twd_close':val,'unit':'TWD/USD',
+                           'source':'cbc_usd_twd','verified':True})
+    if not values:
+        src['status']='unverified_schema'
+        src['issue']='cbc_data_fields_not_validated'
+        return src, None
+    return src, max(values,key=lambda x:x['date'])
+
+
 def fetch_stooq(symbol, ref_date, loader=http_get):
     # Stooq 為免費次級行情，不冒充官方。指定有限日期區間，並防止讀到過時行情。
     from urllib.parse import quote
@@ -488,19 +565,30 @@ def fetch_yahoo_chart(symbol, ref_date, loader=http_get):
         ny = ZoneInfo('America/New_York')
         valid=[]
         for ts,px in zip(timestamps,prices):
-            date=dt.datetime.fromtimestamp(int(ts),ny).date().isoformat()
+            instant=dt.datetime.fromtimestamp(int(ts),dt.timezone.utc)
+            ny_time=instant.astimezone(ny)
+            # Some unofficial daily chart APIs label US equity daily candles
+            # at 00:00 UTC, which renders as PREVIOUS DAY in New York. Use
+            # the UTC calendar date only for such midnight-stamped candles;
+            # otherwise use local exchange date. Preserve the method.
+            if instant.hour==0 and instant.minute==0 and instant.second==0:
+                date=instant.date().isoformat()
+                date_basis='utc_midnight_daily_candle_label'
+            else:
+                date=ny_time.date().isoformat()
+                date_basis='america_new_york_exchange_date'
             price=number(px)
             if price is not None and price>0 and is_recent(date,ref_date,5):
-                valid.append((date,price))
+                valid.append((date,price,date_basis,int(ts)))
         if not valid:
             src['status']='unverified_date'
             src['issue']='no_recent_daily_close'
             return src,None
-        date,close=max(valid)
+        date,close,date_basis,raw_ts=max(valid)
         src.update(status='ok',source_date=date,row_count=len(valid))
         return src,{'date':date,'close':close,'currency':'USD_or_index_points',
                     'source':'Yahoo Finance secondary, undocumented API',
-                    'verified_date_and_value':True}
+                    'verified_date_and_value':True, 'daily_bar_date_basis':date_basis, 'raw_timestamp':raw_ts}
     except Exception as exc:
         src['issue'] = str(exc)[:250]
         return src,None
@@ -550,6 +638,18 @@ def _text_markdown(snapshot: dict) -> str:
             fmt=lambda a: ('未核實' if v.get(a) is None else f'{v[a]:,.0f}')
             lines.append(f'| {code} | {x["date"]} | {fmt("foreign_excluding_foreign_dealers")} | {fmt("trust")} | {fmt("dealer_total")} | {fmt("dealer_proprietary")} | {fmt("dealer_hedging")} | {"通過" if x["verified"] else ",".join(x["issues"])} |')
         lines.append('單位為「股」，**不是億元**；不能用收盤價乘淨股數冒充三大法人當日買賣超金額。')
+    formal=s['market'].get('etf_formal_nav') or {}
+    lines += ['', '## 五檔ETF正式NAV與同日收盤折溢價（政府公開資料）', '']
+    if formal:
+        lines += ['| ETF | NAV日期 | 收盤價 | 正式淨值 | 正式折溢價 | 原始網址 |',
+                  '|---|---|---:|---:|---:|---|']
+        for code,x in sorted(formal.items()):
+            lines.append(f'| {code} | {x["date"]} | {x["close_price_twd"]:.3f} | {x["formal_nav_twd"]:.4f} | {x["premium_discount_pct"]:+.3f}% | {x["url"]} |')
+    else:
+        lines.append('目前沒有任何與收盤價同日、幣別及基金代碼經核對的正式NAV；不可用iNAV替代。')
+    rate=s['market'].get('usd_twd_cbc')
+    if rate:
+        lines += ['', f'央行銀行間USD/TWD收盤：{rate["usd_twd_close"]:.3f}（{rate["date"]}）']
     mis=s['market'].get('etf_mis_indicative') or {}
     lines += ['', '## 五ETF證交所MIS估計淨值（與正式NAV不同）','']
     if mis:
@@ -565,7 +665,7 @@ def _text_markdown(snapshot: dict) -> str:
         lines += ['', '## 前次已驗證資料（歷史備援，不得當最新）', '',
                   f'前次時間：{s["historical_fallback_not_current"]["previous_snapshot_generated_at"]}',
                   '前次欄位保留於latest.json的historical_fallback_not_current；**不計入當次覆蓋率**。', '']
-    lines += ['', '## ETF正式NAV及折溢價', '', '本版已加入交易所MIS的**盤中估計淨值與上一營業日NAV**辨識；**同日正式NAV解析器仍待完成，正式NAV為0/5，不計算正式收盤折溢價**。以下僅為官網人工覆核入口。', '']
+    lines += ['', '## ETF原始參考入口', '', '正式NAV以本次實際查核結果為準；下列僅供人工核對，不是當日淨值證據。', '']
     for code, link in s['etf_reference_urls'].items():
         lines.append(f'- {code}: {link}')
     lines += ['', '## 未完成及來源錯誤（保留錯誤證據）', '']
@@ -602,14 +702,14 @@ def report_date_candidates(ref_date):
 def collect(ref_date=None, loader=http_get):
     ref_date = ref_date or now_tw().date()
     data = {
-        'schema_version': '0.3', 'generated_at_taipei': now_tw().isoformat(),
+        'schema_version': '0.4', 'generated_at_taipei': now_tw().isoformat(),
         'reference_date_taipei': ref_date.isoformat(), 'readiness': 'partial',
         'privacy': 'public_market_data_only_no_personal_portfolio',
         'sources': {},
         'market': {'taiex': None, 'taiwan_prices': {}, 'futures_tx': [],
                    'put_call': None, 'us_secondary_quotes': {},
                    'twse_institutional_by_ticker': {}, 'taifex_foreign_tx_oi': None,
-                   'etf_mis_indicative': {}},
+                   'etf_mis_indicative': {}, 'etf_formal_nav': {}, 'usd_twd_cbc': None},
         'etf_reference_urls': {
             '00922': 'https://www.cathaysite.com.tw/ETF/estimate?ETFTypeId=01&keyword=',
             '00878': 'https://www.cathaysite.com.tw/ETF/estimate?ETFTypeId=01&keyword=',
@@ -617,7 +717,7 @@ def collect(ref_date=None, loader=http_get):
             '0056': 'https://www.yuantaetfs.com/tradeInfo/comparison/0056/realtime',
             '00929': 'https://www.fhtrust.com.tw/ETF/etf_data_value',
         },
-        'data_gaps': ['ETF正式NAV 0/5：MIS估值f不是正式NAV，前日NAV h沒有對應資料日；仍需投信/MOPS同日結算NAV，故不填假值'],
+        'data_gaps': [],
     }
     rows_by_source = {}
     for name, url in ENDPOINTS.items():
@@ -653,6 +753,18 @@ def collect(ref_date=None, loader=http_get):
     etf_src,etf_rows=fetch_mis_etf_indicative(ref_date,loader)
     data['sources']['twse_mis_etf'] = etf_src
     data['market']['etf_mis_indicative'] = etf_rows
+    formal_src,formal_rows=fetch_formal_nav(ref_date, data['market']['taiwan_prices'], loader)
+    data['sources']['sitca_formal_nav'] = formal_src
+    data['market']['etf_formal_nav'] = formal_rows
+    if len(formal_rows)<len(ETF_CODES):
+        missing=[code for code in ETF_CODES if code not in formal_rows]
+        data['data_gaps'].append('正式ETF NAV僅 ' + str(len(formal_rows)) + '/5：缺 ' + ', '.join(missing) +
+                                 '；SITCA來源 ' + formal_src.get('status','unknown'))
+    cbc_src,cbc_rate=fetch_cbc_rate(ref_date,loader)
+    data['sources']['cbc_usd_twd']=cbc_src
+    data['market']['usd_twd_cbc']=cbc_rate
+    if not cbc_rate:
+        data['data_gaps'].append('央行USD/TWD正式收盤未核實：' + cbc_src.get('issue','invalid_schema'))
     if etf_src['status']!='ok':
         data['data_gaps'].append('ETF盤中估計淨值資料：MIS '+etf_src.get('issue','incomplete'))
     if data['market']['put_call'] is None or not data['market']['put_call']['fully_verified']:
@@ -692,6 +804,17 @@ def collect(ref_date=None, loader=http_get):
     for item in required:
         if data['sources'][item]['status'] != 'ok':
             data['data_gaps'].append(f'{item}: {data["sources"][item].get("issue") or "not verified"}')
+    # A 7-day source recency check is only 'not impossibly old', NOT proof
+    # that the latest COMPLETED trading day was obtained. Explicitly surface
+    # an expected-weekday mismatch, while allowing for official market holidays
+    # (which must be investigated independently).
+    expected_day=report_date_candidates(ref_date)[0].isoformat()
+    for name in ('twse_index', 'twse_stocks', 'twse_institutional', 'twse_margin', 'tpex_stocks'):
+        row=data['sources'].get(name, {})
+        if row.get('status')=='ok' and row.get('source_date')!=expected_day:
+            data['data_gaps'].append(name + ': data date ' + str(row.get('source_date')) +
+                                     ', expected weekday ' + expected_day +
+                                     ' (market holiday must be checked before deciding stale)')
     for code in TARGETS:
         if code not in data['market']['taiwan_prices']:
             data['data_gaps'].append(f'{code}: 尚未核實最近正式台股收盤')
@@ -702,14 +825,15 @@ def collect(ref_date=None, loader=http_get):
         'sources_total': len(data['sources']),
         'taiwan_prices_ok': len(data['market']['taiwan_prices']),
         'taiwan_prices_target': len(TARGETS),
-        'etf_formal_nav_ok': 0, 'etf_formal_nav_target': len(ETF_CODES),
+        'etf_formal_nav_ok': len(data['market']['etf_formal_nav']), 'etf_formal_nav_target': len(ETF_CODES),
         'etf_indicative_rows_ok': len(data['market']['etf_mis_indicative']),
         'twse_institutional_tickers_verified': sum(1 for x in data['market']['twse_institutional_by_ticker'].values() if x['verified']),
         'put_call_ratios_verified': bool(data['market']['put_call'] and data['market']['put_call']['fully_verified']),
         'taifex_foreign_oi_verified': bool(data['market']['taifex_foreign_tx_oi']),
+        'cbc_usd_twd_verified': bool(data['market'].get('usd_twd_cbc')),
         'us_quotes_stale_or_unsynchronized': sum(1 for x in data['market']['us_secondary_quotes'].values() if x.get('not_synchronized_with_index_close')),
     }
-    # 只有資料完整時才可稱ready；目前正式NAV尚未驗證，故固定partial。
+    # P0仍需廣度、櫃買指數、夜盤結束證據、總法人金額等；不可僅因17/17來源通過就稱fully ready。
     return data
 
 

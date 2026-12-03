@@ -1,12 +1,12 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-03T23:36:17.165930+08:00
+產生時間（台北）：2026-12-03T23:48:59.065056+08:00
 資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
 ## 正式已核實的欄位（以實際資料日期為準）
 
-- 加權指數：41,252.01，資料日 2026-12-02；來源：https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK
+- 加權指數：42,043.09，資料日 2026-12-03；來源：https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261203&response=json
 - 0056：收盤 48.99 TWD，資料日 2026-12-03；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=ALLBUT0999&response=json
 - 00701：收盤 38.88 TWD，資料日 2026-12-03；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=ALLBUT0999&response=json
 - 00878：收盤 29.77 TWD，資料日 2026-12-03；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=ALLBUT0999&response=json
@@ -15,25 +15,24 @@
 - 00929：收盤 23.86 TWD，資料日 2026-12-03；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=ALLBUT0999&response=json
 - 2330：收盤 2,315.00 TWD，資料日 2026-12-03；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=ALLBUT0999&response=json
 - 3481：收盤 37.00 TWD，資料日 2026-12-03；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=ALLBUT0999&response=json
-- 台指期 一般 202612：開42200.0／高42541.0／低41004.0／收41159.0，資料歸屬日 2026-12-02（夜盤結束時刻未獨立證實）；來源：https://openapi.taifex.com.tw/v1/DailyMarketReportFut
-- 台指期 盤後 202612：開41538.0／高42281.0／低41373.0／收42279.0，資料歸屬日 2026-12-02（夜盤結束時刻未獨立證實）；來源：https://openapi.taifex.com.tw/v1/DailyMarketReportFut
-- dow：51005.44921875，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- ewt：92.98999786376953，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq：24676.361328125，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq100：27500.650390625，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nvidia：148.77999877929688，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sox：9869.2841796875，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sp500：7378.259765625，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- tsm_adr：376.20001220703125，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- 台指期 一般 202612：開41242.0／高42295.0／低41130.0／收41999.0，資料歸屬日 2026-12-03（夜盤結束時刻未獨立證實）；來源：https://www.taifex.com.tw/cht/3/futDailyMarketReport
+- dow：50953.30859375，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- ewt：92.91999816894531，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq：24669.771484375，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq100：27486.09765625，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nvidia：148.5800018310547，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sox：9889.4736328125，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sp500：7371.39013671875，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- tsm_adr：376.635009765625，資料日 2026-12-03，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 
 ## 期交所Put/Call比率（成交量與未平倉量分開）
 
-- 成交量P/C：97.32%；計算值 97.32%；日期2026-12-02；來源 https://openapi.taifex.com.tw/v1/PutCallRatio
-- 未平倉量P/C：57.11%；計算值 57.11%；日期2026-12-02；來源 https://openapi.taifex.com.tw/v1/PutCallRatio
+- 成交量P/C：120.91%；計算值 120.91%；日期2026-12-03；來源 https://www.taifex.com.tw/cht/3/pcRatio
+- 未平倉量P/C：71.83%；計算值 71.83%；日期2026-12-03；來源 https://www.taifex.com.tw/cht/3/pcRatio
 
 ## 台指期外資及陸資未平倉（口數）
 
-- 2026-12-02 外資台股期貨淨未平倉：-108,075口（多 7,260，空 115,335），來源 https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate；不能等同單月口數或現貨買賣超。
+- 2026-12-03 外資台股期貨淨未平倉：-106,688口（多 7,650，空 114,338），來源 https://www.taifex.com.tw/cht/3/futContractsDate；不能等同單月口數或現貨買賣超。
 
 ## 關注股票與ETF T86 法人逐檔買賣超
 
@@ -90,12 +89,12 @@
 | 來源 | 狀態 | 原始資料日期 | 筆數 | 網址 |
 |---|---|---|---:|---|
 | twse_stocks | ok | 2026-12-03 | 1683 | https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=ALLBUT0999&response=json |
-| twse_index | ok | 2026-12-02 | 2 | https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK |
+| twse_index | ok | 2026-12-03 | 3 | https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261203&response=json |
 | twse_institutional | ok | 2026-12-03 | 1349 | https://www.twse.com.tw/rwd/zh/fund/T86?date=20261203&selectType=ALLBUT0999&response=json |
 | twse_margin | ok | 2026-12-03 | 1318 | https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261203&selectType=ALL&response=json |
-| taifex_futures | ok | 2026-12-02 | 2234 | https://openapi.taifex.com.tw/v1/DailyMarketReportFut |
-| taifex_put_call | ok | 2026-12-02 | 23 | https://openapi.taifex.com.tw/v1/PutCallRatio |
-| taifex_institutional | ok | 2026-12-02 | 66 | https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate |
+| taifex_futures | ok | 2026-12-03 | 6 | https://www.taifex.com.tw/cht/3/futDailyMarketReport |
+| taifex_put_call | ok | 2026-12-03 | 1 | https://www.taifex.com.tw/cht/3/pcRatio |
+| taifex_institutional | ok | 2026-12-03 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate |
 | tpex_stocks | ok | 2026-12-03 | 1023 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
 | twse_mis_etf | ok | 未證實 | 363 | https://mis.twse.com.tw/stock/data/all_etf.txt |
 | sitca_formal_nav | ok | 2026-12-03 | 4504 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |

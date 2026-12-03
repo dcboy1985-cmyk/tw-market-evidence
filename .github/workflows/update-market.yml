@@ -1,4 +1,4 @@
-name: Taiwan market evidence collector - dated QA v0.5
+name: Taiwan market evidence collector - dated QA v0.6
 
 on:
   workflow_dispatch:
@@ -56,6 +56,23 @@ jobs:
               compile(s,str(p),'exec')
           print('v0.5 patch present; Python syntax verified')
           PY
+      - name: Apply v0.6 public data fallbacks
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('collector.py')
+          s=p.read_text(encoding='utf-8')
+          marker='# === v0.6 verified-page fallbacks and public evidence ==='
+          block="# === v0.6 verified-page fallbacks and public evidence ===\n_v05_extract_index = extract_twse_index\n_v05_source = source_result\n_v05_collect = collect\n\n\ndef extract_twse_index(rows, ref_date):\n    # Official FMTQIK historical table uses this full Chinese header.\n    fixed=[]\n    for row in rows:\n        r=dict(row)\n        if '發行量加權股價指數' in r:\n            r.setdefault('TAIEX',r['發行量加權股價指數'])\n        fixed.append(r)\n    return _v05_extract_index(fixed,ref_date)\n\n\ndef _v06_taifex_rows(name, body, expected):\n    # Parse actual page dates; never infer the date from requested parameters.\n    from html import unescape\n    raw=body.decode('utf-8-sig')\n    plain=unescape(re.sub(r'<[^>]*>', ' ',raw))\n    plain=re.sub(r'\\s+',' ',plain)\n    rows=_html_rows(body)\n    header_text=re.sub(r'\\s+','',plain)\n    if name=='taifex_put_call':\n        if not all(x in header_text for x in ('賣權成交量','買權成交量','賣權未平倉量','買權未平倉量')): return []\n        return [dict(zip(('Date','PutVolume','CallVolume','PutCallVolumeRatio%','PutOI','CallOI','PutCallOIRatio%'),r)) for r in rows if len(r)==7 and parse_date(r[0])==expected]\n    if name=='taifex_futures':\n        # This route is day session only. Retain separate original night evidence.\n        labels=re.findall(r'(\\d{4}/\\d{1,2}/\\d{1,2})\\s+08:45\\s*[~～]\\s*13:45\\s*一般交易時段行情表',plain)\n        if expected not in [parse_date(x) for x in labels]: return []\n        if not all(x in header_text for x in ('開盤價','最高價','最低價','最後成交價','結算價')): return []\n        result=[]\n        for r in rows:\n            if len(r)!=17 or r[0]!='TX' or not re.fullmatch(r'\\d{6}',r[1]): continue\n            result.append({'Date':expected,'Contract':'TX','ContractMonth':r[1],'Open':r[2],'High':r[3],'Low':r[4],'Last':r[5],'TradingSession':'一般','SettlementPrice':r[11],'TotalVolume':r[10],'OpenInterest':r[12]})\n        return result\n    if name=='taifex_institutional':\n        labels=re.findall(r'日期\\s*[:：]?\\s*(\\d{4}/\\d{1,2}/\\d{1,2})',plain)\n        if expected not in [parse_date(x) for x in labels] or '未平倉餘額' not in plain or '多空淨額' not in plain: return []\n        active=False; result=[]\n        for r in rows:\n            if len(r)==15 and r[0].isdigit():\n                active=r[1] in ('臺股期貨','台股期貨'); r=r[2:]\n            if active and len(r)==13 and r[0] in ('外資','外資及陸資'):\n                result.append({'Date':expected,'ContractCode':'臺股期貨','Item':'外資及陸資','OpenInterest(Long)':r[7],'OpenInterest(Short)':r[9],'OpenInterest(Net)':r[11]})\n                break\n        return result\n    return []\n\n\ndef source_result(name,url,ref_date,loader=http_get):\n    src,rows=_v05_source(name,url,ref_date,loader)\n    routes={'taifex_futures':('futDailyMarketReport',extract_futures),\n            'taifex_put_call':('pcRatio',summarize_pcr),\n            'taifex_institutional':('futContractsDate',extract_taifex_tx_oi)}\n    if name not in routes: return src,rows\n    expected=report_date_candidates(ref_date)[0].isoformat()\n    route,extract=routes[name]\n    def valid(candidate):\n        v=extract(candidate,ref_date)\n        if name=='taifex_futures': return any(x['date']==expected and x['session_class']=='day' for x in v)\n        return bool(v and v['date']==expected and (name!='taifex_put_call' or v['fully_verified']))\n    if valid(rows): return src,rows\n    from urllib.parse import urlencode\n    d=expected.replace('-','/')\n    params={'queryStartDate':d,'queryEndDate':d} if name=='taifex_put_call' else {'queryDate':d}\n    if name=='taifex_futures': params.update(commodity_id='TX',MarketCode='0')\n    base='https://www.taifex.com.tw/cht/3/'+route\n    attempts=[]\n    for link in (base,base+'?'+urlencode(params)):\n        meta={'url':link,'retrieved_at':now_tw().isoformat(),'status':'error'}\n        try:\n            body,mime,status=loader(link)\n            meta.update(http_status=status,sha256=hashlib.sha256(body).hexdigest())\n            candidate=_v06_taifex_rows(name,body,expected)\n            if valid(candidate):\n                meta.update(status='ok',source_date=expected,row_count=len(candidate),prior_openapi=src,prior_attempts=attempts)\n                if name=='taifex_futures':\n                    # Preserve only night rows with the same official trading date.\n                    nights=[r for r in rows if date_from_row(r)==expected and '盤後' in str(getval(r,('TradingSession','交易時段','Session')) or '')]\n                    candidate+=nights\n                return meta,candidate\n            meta['issue']='actual_date_or_validated_schema_not_found'\n        except Exception as exc: meta['issue']=str(exc)[:250]\n        attempts.append(meta)\n    src['v06_fallback_attempts']=attempts\n    return src,rows\n\n\n# Public ALL-MARKET feeds, deliberately no user's 103 codes, holdings or balances.\n_PUBLIC_FEEDS={\n 'listed_mops':'https://mopsfin.twse.com.tw/opendata/t187ap04_L.csv',\n 'otc_mops':'https://mopsfin.twse.com.tw/opendata/t187ap04_O.csv',\n 'emerging_mops_candidate':'https://mopsfin.twse.com.tw/opendata/t187ap04_R.csv',\n 'listed_altered':'https://openapi.twse.com.tw/v1/exchangeReport/TWT85U',\n 'listed_suspended':'https://openapi.twse.com.tw/v1/exchangeReport/TWTAWU',\n 'otc_altered':'https://www.tpex.org.tw/web/stock/aftertrading/cmode/chtm_result.php?l=zh-tw&o=data',\n 'emerging_quotes':'https://www.tpex.org.tw/web/emergingstock/lateststats/new_dl.php',\n 'listed_roster':'https://mopsfin.twse.com.tw/opendata/t187ap03_L.csv',\n 'otc_roster':'https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O',\n 'emerging_roster':'https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_R',\n 'otc_quotes':'https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes',\n 'listed_quotes':'https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={date}&type=ALLBUT0999&response=json',\n}\n\n\ndef _public_feed(name,url,ref_date,loader):\n    # Keep all rows as evidence, including announcements with older event dates;\n    # a successful fetch does not establish complete coverage or absence of risk.\n    meta,rows=_v04_source_result(name,url,ref_date,loader)\n    if rows:\n        meta['rows_received']=len(rows)\n        meta['status']='received_not_coverage_verified'\n        meta['rows']=rows\n    return meta\n\n\ndef collect(ref_date=None,loader=http_get):\n    result=_v05_collect(ref_date,loader)\n    ref_date=ref_date or now_tw().date()\n    result['schema_version']='0.6'\n    if now_tw().time()>=dt.time(16):\n        day=result['expected_taiwan_weekday']\n        # Full market evidence only; actual private-list intersection stays in ChatGPT.\n        from concurrent.futures import ThreadPoolExecutor\n        def one(item):\n            key,url=item\n            return key,_public_feed(key,url.format(date=day.replace('-','')),ref_date,loader)\n        with ThreadPoolExecutor(max_workers=4) as ex:\n            feeds=dict(ex.map(one,_PUBLIC_FEEDS.items()))\n        result['public_risk_feeds']=feeds\n        result['public_risk_note']='Raw public feeds; no private holding data. No 103-stock coverage or absence of risk is claimed. Verify announcement dates and missing market-specific feeds in report.'\n        result['metrics']['public_risk_feeds_received']=sum('rows' in x for x in feeds.values())\n        result['metrics']['public_risk_feeds_target']=len(feeds)\n    return result\n# === end v0.6 ===\n\n_v05_save=save\n\ndef save(snapshot,directory):\n    # Avoid bloating latest.json with all-market rows. Keep independent dated files.\n    feeds=snapshot.get('public_risk_feeds')\n    if feeds:\n        root=Path(directory)/'public_risk'; root.mkdir(parents=True,exist_ok=True)\n        day=snapshot['reference_date_taipei']\n        history=root/'history'/day; history.mkdir(parents=True,exist_ok=True)\n        for name,item in feeds.items():\n            if 'rows' not in item: continue\n            payload={'generated_at_taipei':snapshot['generated_at_taipei'],'feed':name,**item}\n            text=json.dumps(payload,ensure_ascii=False,indent=2)+'\\n'\n            target=root/(name+'.json'); target.write_text(text,encoding='utf-8')\n            (history/(name+'.json')).write_text(text,encoding='utf-8')\n            item.pop('rows')\n            item['repository_path']='data/public_risk/'+name+'.json'\n            item['dated_repository_path']='data/public_risk/history/'+day+'/'+name+'.json'\n    return _v05_save(snapshot,directory)\n"
+          anchor="if __name__=='__main__':"
+          if marker not in s:
+              if s.count(anchor)!=1 or '# === v0.5 dated fallback and session QA ===' not in s: raise SystemExit('Unexpected collector layout')
+              s=s.replace(anchor,block+'\n\n'+anchor,1)
+              for key in ('taifex_futures','taifex_put_call','taifex_institutional'):
+                  s=s.replace('{ENDPOINTS["'+key+'"]}', '{s["sources"]["'+key+'"]["url"]}')
+          compile(s,str(p),'exec')
+          p.write_text(s,encoding='utf-8')
+          PY
       - name: Validate collector offline
         run: |
           python -m py_compile collector.py
@@ -78,6 +95,12 @@ jobs:
           src,rows=c.source_result('twse_stocks',c.ENDPOINTS['twse_stocks'],d,fake)
           assert src['source_date']=='2026-12-03' and len(c.extract_twse_stocks(rows,d))==len(c.TARGETS)
           print('v0.5 dated TWSE fallback and CBC HTML row tests passed')
+          assert c.extract_twse_index([{'日期':'115/12/03','發行量加權股價指數':'42,043.09','成交金額':'1000','漲跌點數':'791.08'}],d)['taiex']==42043.09
+          h='<table><tr><th>賣權成交量</th><th>買權成交量</th><th>賣權未平倉量</th><th>買權未平倉量</th></tr><tr><td>2026/12/3</td><td>163922</td><td>135571</td><td>120.91</td><td>80475</td><td>112034</td><td>71.83</td></tr></table>'.encode()
+          pcr=c.summarize_pcr(c._v06_taifex_rows('taifex_put_call',h,'2026-12-03'),d)
+          assert pcr['fully_verified'] and pcr['open_interest_verified_ratio_pct']==71.83
+          assert not c._v06_taifex_rows('taifex_put_call',h,'2026-12-04')
+          print('v0.6 index and P/C fixtures passed')
           PY
       - name: Record original snapshot hash
         id: prior
@@ -109,7 +132,7 @@ jobs:
           d=json.loads(p.read_text(encoding='utf-8'))
           stamp=datetime.fromisoformat(d['generated_at_taipei'])
           age=(datetime.now(timezone.utc)-stamp).total_seconds()
-          if not -5<=age<=1800 or d.get('schema_version')!='0.5':
+          if not -5<=age<=1800 or d.get('schema_version')!='0.6':
               raise SystemExit('ERROR: snapshot generation time or schema mismatch')
           m=d.get('metrics',{}); gaps=d.get('data_gaps',[])
           lines=['## Fresh snapshot verified; NOT full P0 acceptance',f"- Generated: {stamp}",f"- Expected weekday: {d.get('expected_taiwan_weekday')}",f"- Same-date TWSE targets: {m.get('taiwan_prices_ok')}/8",f"- Same-date formal NAV: {m.get('etf_formal_nav_ok')}/5",f"- CBC same-date: {m.get('cbc_usd_twd_verified')}",f"- Known gaps: {len(gaps)}"]
@@ -134,7 +157,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add collector.py data
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Refresh dated public-market evidence (v0.5)'
+          git commit -m 'Refresh dated public-market evidence (v0.6)'
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             sleep 3

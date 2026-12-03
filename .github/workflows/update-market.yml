@@ -1,11 +1,18 @@
-name: Taiwan public market evidence collector
+name: Taiwan market evidence collector - dated QA
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 22 * * 0-4'
-    - cron: '0 8 * * 1-5'
-    - cron: '30 14 * * 1-5'
+    # Asia/Taipei times; two premarket slots avoid a single missed cron.
+    # GitHub may delay/drop scheduled events; no absolute guarantee.
+    - cron: '23 6 * * 1-5'
+      timezone: Asia/Taipei
+    - cron: '7 7 * * 1-5'
+      timezone: Asia/Taipei
+    - cron: '17 16 * * 1-5'
+      timezone: Asia/Taipei
+    - cron: '37 22 * * 1-5'
+      timezone: Asia/Taipei
 
 permissions:
   contents: write
@@ -17,31 +24,71 @@ concurrency:
 jobs:
   gather:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
-
+    timeout-minutes: 25
     steps:
       - name: Download project
         uses: actions/checkout@v4
-
       - name: Install Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Check program
+      - name: Validate collector offline
         run: python -m unittest discover -s tests -v
-
-      - name: Collect market data
+      - name: Collect live market data
+        id: collect
         continue-on-error: true
         run: python collector.py --out data
-
-      - name: Save reports
+      - name: Audit completeness and show truthful result
         if: always()
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path('data/latest.json')
+          if not p.is_file():
+              print('::error::Collector did not produce data/latest.json')
+              raise SystemExit(2)
+          d = json.loads(p.read_text(encoding='utf-8'))
+          m = d.get('metrics', {})
+          gaps = d.get('data_gaps', [])
+          summary = [
+              f"## Data QA: {d.get('readiness', 'unknown')}",
+              f"- Generated: {d.get('generated_at_taipei')}",
+              f"- Source responses: {m.get('sources_ok')}/{m.get('sources_total')} (NOT P0 acceptance)",
+              f"- Formally verified same-date ETF NAV: {m.get('etf_formal_nav_ok')}/5",
+              f"- USD/TWD central bank verified: {m.get('cbc_usd_twd_verified')}",
+              f"- Date/gap checks: {len(gaps)} outstanding",
+          ]
+          summary += [f"  - {gap}" for gap in gaps[:20]]
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write('\n'.join(summary) + '\n')
+          if gaps:
+              print(f'::warning::Incomplete market evidence: {len(gaps)} gaps. Green CI is NOT a P0 data-quality pass.')
+          PY
+      - name: Save snapshot as downloadable artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-evidence-${{ github.run_number }}
+          path: |
+            data/latest.json
+            data/latest.md
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Commit public evidence with retry
+        if: always()
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A data
-          if ! git diff --cached --quiet; then
-            git commit -m "Update market evidence"
-            git push
-          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh verified public-market evidence and gaps'
+          for i in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          echo '::error::Snapshot push failed after three attempts.'
+          exit 1

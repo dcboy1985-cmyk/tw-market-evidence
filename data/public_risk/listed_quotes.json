@@ -1,8 +1,8 @@
 {
-  "generated_at_taipei": "2026-12-04T19:06:28.064812+08:00",
+  "generated_at_taipei": "2026-12-04T19:29:57.581262+08:00",
   "feed": "listed_quotes",
   "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261204&type=ALLBUT0999&response=json",
-  "retrieved_at": "2026-12-04T19:07:15.855260+08:00",
+  "retrieved_at": "2026-12-04T19:30:30.396678+08:00",
   "status": "received_not_coverage_verified",
   "http_status": 200,
   "content_type": "application/json;charset=UTF-8",

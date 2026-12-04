@@ -1,8 +1,8 @@
 {
-  "generated_at_taipei": "2026-12-04T19:06:28.064812+08:00",
+  "generated_at_taipei": "2026-12-04T19:29:57.581262+08:00",
   "feed": "listed_suspended",
   "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWTAWU",
-  "retrieved_at": "2026-12-04T19:07:12.771727+08:00",
+  "retrieved_at": "2026-12-04T19:30:26.495301+08:00",
   "status": "received_not_coverage_verified",
   "http_status": 200,
   "content_type": "application/json",

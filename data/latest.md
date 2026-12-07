@@ -1,7 +1,7 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-07T11:36:49.770873+08:00
-資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
+產生時間（台北）：2026-12-07T12:10:53.619350+08:00
+資料完整性：**partial**；來源基本日期/連線檢查 17/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
 ## 正式已核實的欄位（以實際資料日期為準）
@@ -33,7 +33,7 @@
 
 ## 台指期外資及陸資未平倉（口數）
 
-- 2026-12-04 外資台股期貨淨未平倉：-103,586口（多 7,311，空 110,897），來源 https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate；不能等同單月口數或現貨買賣超。
+- 2026-12-04 外資台股期貨淨未平倉：-103,586口（多 7,311，空 110,897），來源 https://www.taifex.com.tw/cht/3/futContractsDate；不能等同單月口數或現貨買賣超。
 
 ## 關注股票與ETF T86 法人逐檔買賣超
 
@@ -51,26 +51,13 @@
 
 ## 五檔ETF正式NAV與同日收盤折溢價（政府公開資料）
 
-| ETF | NAV日期 | 收盤價 | 正式淨值 | 正式折溢價 | 原始網址 |
-|---|---|---:|---:|---:|---|
-| 0056 | 2026-12-04 | 48.220 | 48.1000 | +0.249% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
-| 00878 | 2026-12-04 | 29.260 | 29.1200 | +0.481% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
-| 00918 | 2026-12-04 | 30.310 | 30.1600 | +0.497% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
-| 00922 | 2026-12-04 | 34.860 | 34.9700 | -0.315% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
-| 00929 | 2026-12-04 | 23.410 | 23.3200 | +0.386% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
+目前沒有任何與收盤價同日、幣別及基金代碼經核對的正式NAV；不可用iNAV替代。
 
 央行銀行間USD/TWD收盤：32.981（2026-12-04）
 
 ## 五ETF證交所MIS估計淨值（與正式NAV不同）
 
-| ETF | 顯示日期/時間 | 市價/揭露價 | 盤中估計淨值 | 估計折溢價 | 前一營業日NAV數值（日期未證明） | 同日正式NAV |
-|---|---|---:|---:|---:|---:|---|
-| 0056 | 2026-12-07 11:36:30 | 46.390 | 46.290 | 0.216% | 48.100 | **仍缺** |
-| 00878 | 2026-12-07 11:36:33 | 28.440 | 28.320 | 0.424% | 29.120 | **仍缺** |
-| 00918 | 2026-12-07 11:36:47 | 29.290 | 29.170 | 0.411% | 30.160 | **仍缺** |
-| 00922 | 2026-12-07 11:36:33 | 33.480 | 33.510 | -0.089% | 34.970 | **仍缺** |
-| 00929 | 2026-12-07 11:36:39 | 22.630 | 22.570 | 0.266% | 23.320 | **仍缺** |
-來源：https://mis.twse.com.tw/stock/data/all_etf.txt。欄位 f 是**估計淨值**；h 是**上一營業日淨值**，並非該顯示日期的正式NAV。
+MIS估計淨值來源本次未取得；正式NAV仍缺。
 
 ## ETF原始參考入口
 
@@ -84,6 +71,8 @@
 
 ## 未完成及來源錯誤（保留錯誤證據）
 
+- twse_mis_etf: error，URLError: <urlopen error [Errno 104] Connection reset by peer>；https://mis.twse.com.tw/stock/data/all_etf.txt
+- sitca_formal_nav: error，URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>；https://members.sitca.org.tw/OPF/K0000/files/F/03/nav.csv
 
 ## 來源驗收清單
 
@@ -95,10 +84,10 @@
 | twse_margin | ok | 2026-12-04 | 1318 | https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261204&selectType=ALL&response=json |
 | taifex_futures | ok | 2026-12-04 | 2215 | https://openapi.taifex.com.tw/v1/DailyMarketReportFut |
 | taifex_put_call | ok | 2026-12-04 | 23 | https://openapi.taifex.com.tw/v1/PutCallRatio |
-| taifex_institutional | ok | 2026-12-04 | 66 | https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate |
+| taifex_institutional | ok | 2026-12-04 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate |
 | tpex_stocks | ok | 2026-12-04 | 1023 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
-| twse_mis_etf | ok | 未證實 | 372 | https://mis.twse.com.tw/stock/data/all_etf.txt |
-| sitca_formal_nav | ok | 2026-12-04 | 4504 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
+| twse_mis_etf | error | 未證實 | 0 | https://mis.twse.com.tw/stock/data/all_etf.txt |
+| sitca_formal_nav | error | 未證實 | 0 | https://members.sitca.org.tw/OPF/K0000/files/F/03/nav.csv |
 | cbc_usd_twd | ok | 2026-12-04 | 4702 | https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day |
 | us_sp500 | ok | 2026-12-04 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |
 | us_nasdaq | ok | 2026-12-04 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=7d |

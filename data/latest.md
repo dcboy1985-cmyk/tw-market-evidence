@@ -1,7 +1,7 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-08T05:53:34.003709+08:00
-資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
+產生時間（台北）：2026-12-08T11:44:22.901135+08:00
+資料完整性：**partial**；來源基本日期/連線檢查 18/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
 ## 正式已核實的欄位（以實際資料日期為準）
@@ -15,7 +15,8 @@
 - 00929：收盤 22.53 TWD，資料日 2026-12-07；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
 - 2330：收盤 2,140.00 TWD，資料日 2026-12-07；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
 - 3481：收盤 32.90 TWD，資料日 2026-12-07；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
-- 台指期 一般 202612：開40223.0／高40508.0／低38847.0／收38887.0，資料歸屬日 2026-12-07（夜盤結束時刻未獨立證實）；來源：https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryDate=2026%2F12%2F07&commodity_id=TX&MarketCode=0
+- 台指期 一般 202612：開40223.0／高40508.0／低38847.0／收38887.0，資料歸屬日 2026-12-07（夜盤結束時刻未獨立證實）；來源：https://openapi.taifex.com.tw/v1/DailyMarketReportFut
+- 台指期 盤後 202612：開40734.0／高41176.0／低40368.0／收40698.0，資料歸屬日 2026-12-07（夜盤結束時刻未獨立證實）；來源：https://openapi.taifex.com.tw/v1/DailyMarketReportFut
 - dow：50420.609375，資料日 2026-12-07，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 - ewt：84.87000274658203，資料日 2026-12-07，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 - nasdaq：23826.03515625，資料日 2026-12-07，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
@@ -27,12 +28,12 @@
 
 ## 期交所Put/Call比率（成交量與未平倉量分開）
 
-- 成交量P/C：79.43%；計算值 79.43%；日期2026-12-07；來源 https://www.taifex.com.tw/cht/3/pcRatio
-- 未平倉量P/C：54.86%；計算值 54.86%；日期2026-12-07；來源 https://www.taifex.com.tw/cht/3/pcRatio
+- 成交量P/C：79.43%；計算值 79.43%；日期2026-12-07；來源 https://openapi.taifex.com.tw/v1/PutCallRatio
+- 未平倉量P/C：54.86%；計算值 54.86%；日期2026-12-07；來源 https://openapi.taifex.com.tw/v1/PutCallRatio
 
 ## 台指期外資及陸資未平倉（口數）
 
-- 2026-12-07 外資台股期貨淨未平倉：-96,978口（多 9,745，空 106,723），來源 https://www.taifex.com.tw/cht/3/futContractsDate；不能等同單月口數或現貨買賣超。
+- 2026-12-07 外資台股期貨淨未平倉：-96,978口（多 9,745，空 106,723），來源 https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate；不能等同單月口數或現貨買賣超。
 
 ## 關注股票與ETF T86 法人逐檔買賣超
 
@@ -62,14 +63,7 @@
 
 ## 五ETF證交所MIS估計淨值（與正式NAV不同）
 
-| ETF | 顯示日期/時間 | 市價/揭露價 | 盤中估計淨值 | 估計折溢價 | 前一營業日NAV數值（日期未證明） | 同日正式NAV |
-|---|---|---:|---:|---:|---:|---|
-| 0056 | 2026-12-07 13:30:30 | 46.570 | 46.270 | 0.648% | 48.100 | **仍缺** |
-| 00878 | 2026-12-07 16:59:57 | 28.380 | 28.300 | 0.283% | 29.120 | **仍缺** |
-| 00918 | 2026-12-07 16:59:56 | 29.290 | 29.200 | 0.308% | 30.160 | **仍缺** |
-| 00922 | 2026-12-07 16:59:58 | 33.150 | 33.130 | 0.060% | 34.970 | **仍缺** |
-| 00929 | 2026-12-07 16:59:51 | 22.530 | 22.470 | 0.267% | 23.320 | **仍缺** |
-來源：https://mis.twse.com.tw/stock/data/all_etf.txt。欄位 f 是**估計淨值**；h 是**上一營業日淨值**，並非該顯示日期的正式NAV。
+MIS估計淨值來源本次未取得；正式NAV仍缺。
 
 ## ETF原始參考入口
 
@@ -83,6 +77,7 @@
 
 ## 未完成及來源錯誤（保留錯誤證據）
 
+- twse_mis_etf: error，URLError: <urlopen error [Errno 104] Connection reset by peer>；https://mis.twse.com.tw/stock/data/all_etf.txt
 
 ## 來源驗收清單
 
@@ -92,13 +87,13 @@
 | twse_index | ok | 2026-12-07 | 5 | https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK |
 | twse_institutional | ok | 2026-12-07 | 1346 | https://www.twse.com.tw/rwd/zh/fund/T86?date=20261207&selectType=ALLBUT0999&response=json |
 | twse_margin | ok | 2026-12-07 | 1318 | https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261207&selectType=ALL&response=json |
-| taifex_futures | ok | 2026-12-07 | 6 | https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryDate=2026%2F12%2F07&commodity_id=TX&MarketCode=0 |
-| taifex_put_call | ok | 2026-12-07 | 1 | https://www.taifex.com.tw/cht/3/pcRatio |
-| taifex_institutional | ok | 2026-12-07 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate |
+| taifex_futures | ok | 2026-12-07 | 2269 | https://openapi.taifex.com.tw/v1/DailyMarketReportFut |
+| taifex_put_call | ok | 2026-12-07 | 21 | https://openapi.taifex.com.tw/v1/PutCallRatio |
+| taifex_institutional | ok | 2026-12-07 | 66 | https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate |
 | tpex_stocks | ok | 2026-12-07 | 1023 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
-| twse_mis_etf | ok | 未證實 | 374 | https://mis.twse.com.tw/stock/data/all_etf.txt |
+| twse_mis_etf | error | 未證實 | 0 | https://mis.twse.com.tw/stock/data/all_etf.txt |
 | sitca_formal_nav | ok | 2026-12-07 | 4504 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
-| cbc_usd_twd | ok | 2026-12-07 | 4703 | https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day |
+| cbc_usd_twd | ok | 2026-12-07 | 0 | https://www.cbc.gov.tw/tw/lp-645-1-1-60.html |
 | us_sp500 | ok | 2026-12-07 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |
 | us_nasdaq | ok | 2026-12-07 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=7d |
 | us_dow | ok | 2026-12-07 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&range=7d |

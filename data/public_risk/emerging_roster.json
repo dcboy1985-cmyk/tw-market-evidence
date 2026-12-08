@@ -1,19 +1,19 @@
 {
-  "generated_at_taipei": "2026-12-04T19:29:57.581262+08:00",
+  "generated_at_taipei": "2026-12-08T16:07:53.002650+08:00",
   "feed": "emerging_roster",
   "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_R",
-  "retrieved_at": "2026-12-04T19:30:27.891807+08:00",
+  "retrieved_at": "2026-12-08T16:08:55.281629+08:00",
   "status": "received_not_coverage_verified",
   "http_status": 200,
   "content_type": "application/json",
-  "bytes": 456127,
-  "sha256": "cee1429753f296194ae7b34b5c58778aa3c429105df7a197ce06420ad680bbc4",
+  "bytes": 456112,
+  "sha256": "dd9045ca335417f98724ae5e20132194b95b5d7616ef8e309b833d02e3f3165d",
   "row_count": 378,
-  "source_date": "2026-12-04",
+  "source_date": "2026-12-07",
   "rows_received": 378,
   "rows": [
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "1260",
       "CompanyName": "富味鄉食品股份有限公司",
       "CompanyAbbreviation": "富味鄉",
@@ -47,7 +47,7 @@
       "IssueShares": "102098182"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "1269",
       "CompanyName": "乾杯股份有限公司",
       "CompanyAbbreviation": "乾杯",
@@ -81,7 +81,7 @@
       "IssueShares": "20882482"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "1271",
       "CompanyName": "晨暉生物科技股份有限公司",
       "CompanyAbbreviation": "晨暉生技",
@@ -90,7 +90,7 @@
       "Address": "1 F., No. 356, Gongjian Rd., Xizhi Dist.New Taipei City, Taiwan (R.O.C.)",
       "UnifiedBusinessNo.": "28708250",
       "Chairman": "盛保熙",
-      "GeneralManager": "執行長：陳培志",
+      "GeneralManager": "潘佳岳",
       "Spokesman": "潘佳岳",
       "TitleOfSpokesman": "總經理",
       "DeputySpokesperson": "柯伯翰",
@@ -115,7 +115,7 @@
       "IssueShares": "77089066"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "1293",
       "CompanyName": "利統股份有限公司",
       "CompanyAbbreviation": "利統",
@@ -149,7 +149,7 @@
       "IssueShares": "17094112"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "1343",
       "CompanyName": "旭東環保科技股份有限公司",
       "CompanyAbbreviation": "旭東環保",
@@ -183,7 +183,7 @@
       "IssueShares": "40513874"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "1480",
       "CompanyName": "東盟開發實業股份有限公司",
       "CompanyAbbreviation": "東盟開發",
@@ -217,7 +217,7 @@
       "IssueShares": "416085217"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "1594",
       "CompanyName": "日高工程實業股份有限公司",
       "CompanyAbbreviation": "日高",
@@ -251,7 +251,7 @@
       "IssueShares": "33220000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "2071",
       "CompanyName": "震南鐵線股份有限公司",
       "CompanyAbbreviation": "震南鐵",
@@ -285,7 +285,7 @@
       "IssueShares": "69046000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "2245",
       "CompanyName": "詠勝昌股份有限公司",
       "CompanyAbbreviation": "詠勝昌*",
@@ -319,7 +319,7 @@
       "IssueShares": "35640000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "2252",
       "CompanyName": "為昇科科技股份有限公司",
       "CompanyAbbreviation": "為昇科",
@@ -353,7 +353,7 @@
       "IssueShares": "106617500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "2255",
       "CompanyName": "凱銳光電股份有限公司",
       "CompanyAbbreviation": "凱銳光電",
@@ -387,7 +387,7 @@
       "IssueShares": "60932500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "2256",
       "CompanyName": "歐特明電子股份有限公司",
       "CompanyAbbreviation": "歐特明",
@@ -421,7 +421,7 @@
       "IssueShares": "42524000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "2644",
       "CompanyName": "中信造船股份有限公司",
       "CompanyAbbreviation": "中信造船",
@@ -455,7 +455,7 @@
       "IssueShares": "82951696"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "2741",
       "CompanyName": "人杰老四川餐飲管理顧問(股)公司",
       "CompanyAbbreviation": "老四川",
@@ -489,7 +489,7 @@
       "IssueShares": "22588281"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "2758",
       "CompanyName": "路易莎職人咖啡股份有限公司",
       "CompanyAbbreviation": "路易莎咖啡",
@@ -523,7 +523,7 @@
       "IssueShares": "20486121"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "2761",
       "CompanyName": "橘焱胡同國際股份有限公司",
       "CompanyAbbreviation": "橘焱胡同",
@@ -557,7 +557,7 @@
       "IssueShares": "17336626"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "2940",
       "CompanyName": "歐都納股份有限公司",
       "CompanyAbbreviation": "歐都納",
@@ -591,7 +591,7 @@
       "IssueShares": "25184269"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "2942",
       "CompanyName": "京站實業股份有限公司",
       "CompanyAbbreviation": "京站",
@@ -625,7 +625,7 @@
       "IssueShares": "60000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "3097",
       "CompanyName": "拍檔科技股份有限公司",
       "CompanyAbbreviation": "拍檔",
@@ -659,7 +659,7 @@
       "IssueShares": "75085605"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "3117",
       "CompanyName": "年程科技股份有限公司",
       "CompanyAbbreviation": "年程",
@@ -693,7 +693,7 @@
       "IssueShares": "18300000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "3184",
       "CompanyName": "微邦科技股份有限公司",
       "CompanyAbbreviation": "微邦",
@@ -727,7 +727,7 @@
       "IssueShares": "63074477"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "3194",
       "CompanyName": "圓方科技股份有限公司",
       "CompanyAbbreviation": "圓方科技",
@@ -761,7 +761,7 @@
       "IssueShares": "13915000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "3473",
       "CompanyName": "智通聯網科技股份有限公司",
       "CompanyAbbreviation": "智通聯網",
@@ -795,7 +795,7 @@
       "IssueShares": "23491475"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "3585",
       "CompanyName": "聯致科技股份有限公司",
       "CompanyAbbreviation": "聯致",
@@ -829,7 +829,7 @@
       "IssueShares": "111678624"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "3595",
       "CompanyName": "山太士股份有限公司",
       "CompanyAbbreviation": "山太士",
@@ -863,7 +863,7 @@
       "IssueShares": "40695938"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "3603",
       "CompanyName": "建祥國際股份有限公司",
       "CompanyAbbreviation": "建祥國際",
@@ -897,7 +897,7 @@
       "IssueShares": "24844264"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "3633",
       "CompanyName": "云光科技股份有限公司",
       "CompanyAbbreviation": "云光",
@@ -931,7 +931,7 @@
       "IssueShares": "34023643"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "3644",
       "CompanyName": "凌嘉科技股份有限公司",
       "CompanyAbbreviation": "凌嘉科",
@@ -965,7 +965,7 @@
       "IssueShares": "83300000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "3678",
       "CompanyName": "聯享光電股份有限公司",
       "CompanyAbbreviation": "聯享",
@@ -999,7 +999,7 @@
       "IssueShares": "26422000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4115",
       "CompanyName": "善德生化科技股份有限公司",
       "CompanyAbbreviation": "善德生技",
@@ -1033,7 +1033,7 @@
       "IssueShares": "60000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4117",
       "CompanyName": "普生股份有限公司",
       "CompanyAbbreviation": "普生",
@@ -1067,7 +1067,7 @@
       "IssueShares": "70824370"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4170",
       "CompanyName": "鑫品生醫科技股份有限公司",
       "CompanyAbbreviation": "鑫品生醫",
@@ -1101,7 +1101,7 @@
       "IssueShares": "43771370"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4172",
       "CompanyName": "因華生技製藥股份有限公司",
       "CompanyAbbreviation": "因華",
@@ -1135,7 +1135,7 @@
       "IssueShares": "119575500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4186",
       "CompanyName": "台灣尖端先進生技醫藥(股)公司",
       "CompanyAbbreviation": "尖端醫",
@@ -1169,7 +1169,7 @@
       "IssueShares": "90000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4194",
       "CompanyName": "禾伸堂生技股份有限公司",
       "CompanyAbbreviation": "禾生技",
@@ -1203,7 +1203,7 @@
       "IssueShares": "145974400"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4197",
       "CompanyName": "暐世生物科技股份有限公司",
       "CompanyAbbreviation": "暐世",
@@ -1237,7 +1237,7 @@
       "IssueShares": "30180925"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4431",
       "CompanyName": "敏成健康科技股份有限公司",
       "CompanyAbbreviation": "敏成健康",
@@ -1271,7 +1271,7 @@
       "IssueShares": "36535514"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4537",
       "CompanyName": "旭東機械工業股份有限公司",
       "CompanyAbbreviation": "旭東",
@@ -1305,7 +1305,7 @@
       "IssueShares": "78840000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4544",
       "CompanyName": "春日機械工業股份有限公司",
       "CompanyAbbreviation": "春日",
@@ -1339,7 +1339,7 @@
       "IssueShares": "60290048"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4548",
       "CompanyName": "名超企業股份有限公司",
       "CompanyAbbreviation": "名超",
@@ -1347,7 +1347,7 @@
       "SecuritiesIndustryCode": "24",
       "Address": "No.51 , Houzhuang  St.Bade  District  ,Taoyuan City ,  TAIWAN",
       "UnifiedBusinessNo.": "20819325",
-      "Chairman": "羅遠瑋",
+      "Chairman": "暫缺",
       "GeneralManager": "黃美麗",
       "Spokesman": "江宏文",
       "TitleOfSpokesman": "副總",
@@ -1373,7 +1373,7 @@
       "IssueShares": "44250000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4553",
       "CompanyName": "盛復工業股份有限公司",
       "CompanyAbbreviation": "盛復",
@@ -1407,7 +1407,7 @@
       "IssueShares": "33020000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4559",
       "CompanyName": "久裕興業科技股份有限公司",
       "CompanyAbbreviation": "久裕興",
@@ -1441,7 +1441,7 @@
       "IssueShares": "60000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4565",
       "CompanyName": "宏偉電機工業股份有限公司",
       "CompanyAbbreviation": "宏偉",
@@ -1475,7 +1475,7 @@
       "IssueShares": "61740000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4570",
       "CompanyName": "傑生工業股份有限公司",
       "CompanyAbbreviation": "傑生",
@@ -1509,7 +1509,7 @@
       "IssueShares": "44000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4573",
       "CompanyName": "高明鐵企業股份有限公司",
       "CompanyAbbreviation": "高明鐵",
@@ -1543,7 +1543,7 @@
       "IssueShares": "45696580"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4575",
       "CompanyName": "銓寶工業股份有限公司",
       "CompanyAbbreviation": "銓寶",
@@ -1577,7 +1577,7 @@
       "IssueShares": "38668500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4587",
       "CompanyName": "寶元數控股份有限公司",
       "CompanyAbbreviation": "寶元數控",
@@ -1611,7 +1611,7 @@
       "IssueShares": "33000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4589",
       "CompanyName": "碩陽電機股份有限公司",
       "CompanyAbbreviation": "碩陽電機",
@@ -1645,7 +1645,7 @@
       "IssueShares": "26039050"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4724",
       "CompanyName": "宣捷幹細胞生技股份有限公司",
       "CompanyAbbreviation": "宣捷幹細胞",
@@ -1679,7 +1679,7 @@
       "IssueShares": "95976406"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4732",
       "CompanyName": "彥臣生技藥品股份有限公司",
       "CompanyAbbreviation": "彥臣",
@@ -1713,7 +1713,7 @@
       "IssueShares": "49643500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4738",
       "CompanyName": "大同精密化學股份有限公司",
       "CompanyAbbreviation": "大同精化",
@@ -1747,7 +1747,7 @@
       "IssueShares": "17443164"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4765",
       "CompanyName": "磐采股份有限公司",
       "CompanyAbbreviation": "磐采",
@@ -1781,7 +1781,7 @@
       "IssueShares": "32133494"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4925",
       "CompanyName": "智微科技股份有限公司",
       "CompanyAbbreviation": "智微",
@@ -1815,7 +1815,7 @@
       "IssueShares": "87055350"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "4980",
       "CompanyName": "佐臻股份有限公司",
       "CompanyAbbreviation": "佐臻",
@@ -1849,7 +1849,7 @@
       "IssueShares": "45204109"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "5235",
       "CompanyName": "金運科技股份有限公司",
       "CompanyAbbreviation": "金運",
@@ -1883,7 +1883,7 @@
       "IssueShares": "66000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "5240",
       "CompanyName": "建騰創達科技股份有限公司",
       "CompanyAbbreviation": "建騰",
@@ -1917,7 +1917,7 @@
       "IssueShares": "26581685"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "5246",
       "CompanyName": "勵威電子股份有限公司",
       "CompanyAbbreviation": "勵威",
@@ -1951,7 +1951,7 @@
       "IssueShares": "52473842"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "5248",
       "CompanyName": "景傳光電股份有限公司",
       "CompanyAbbreviation": "景傳",
@@ -1985,7 +1985,7 @@
       "IssueShares": "24500000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "5254",
       "CompanyName": "欣訊科技股份有限公司",
       "CompanyAbbreviation": "欣訊科技",
@@ -2019,7 +2019,7 @@
       "IssueShares": "22606786"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "5262",
       "CompanyName": "立達國際電子股份有限公司",
       "CompanyAbbreviation": "立達",
@@ -2053,7 +2053,7 @@
       "IssueShares": "52698582"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "5267",
       "CompanyName": "龍翩真空科技股份有限公司",
       "CompanyAbbreviation": "龍翩",
@@ -2087,7 +2087,7 @@
       "IssueShares": "25300000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "5271",
       "CompanyName": "紘通企業股份有限公司",
       "CompanyAbbreviation": "紘通",
@@ -2121,7 +2121,7 @@
       "IssueShares": "42526169"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "5297",
       "CompanyName": "廣化科技股份有限公司",
       "CompanyAbbreviation": "廣化",
@@ -2155,7 +2155,7 @@
       "IssueShares": "37652490"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "5859",
       "CompanyName": "遠雄人壽保險事業股份有限公司",
       "CompanyAbbreviation": "遠壽",
@@ -2189,7 +2189,7 @@
       "IssueShares": "1450277500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "5863",
       "CompanyName": "瑞興商業銀行股份有限公司",
       "CompanyAbbreviation": "瑞興銀",
@@ -2223,7 +2223,7 @@
       "IssueShares": "326606165"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6027",
       "CompanyName": "德信綜合證券(股)公司",
       "CompanyAbbreviation": "德信",
@@ -2257,7 +2257,7 @@
       "IssueShares": "163506084"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6035",
       "CompanyName": "悠遊卡股份有限公司",
       "CompanyAbbreviation": "悠遊卡",
@@ -2291,7 +2291,7 @@
       "IssueShares": "71439500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6407",
       "CompanyName": "相互股份有限公司",
       "CompanyAbbreviation": "相互",
@@ -2325,7 +2325,7 @@
       "IssueShares": "75130500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6428",
       "CompanyName": "台灣淘米科技股份有限公司",
       "CompanyAbbreviation": "台灣淘米",
@@ -2359,7 +2359,7 @@
       "IssueShares": "17682456"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6434",
       "CompanyName": "達輝光電股份有限公司",
       "CompanyAbbreviation": "達輝光電",
@@ -2393,7 +2393,7 @@
       "IssueShares": "463602000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6473",
       "CompanyName": "美賣科技股份有限公司",
       "CompanyAbbreviation": "美賣*",
@@ -2427,7 +2427,7 @@
       "IssueShares": "60000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6475",
       "CompanyName": "智賦科技股份有限公司",
       "CompanyAbbreviation": "智賦科",
@@ -2461,7 +2461,7 @@
       "IssueShares": "36000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6483",
       "CompanyName": "原創生醫股份有限公司",
       "CompanyAbbreviation": "原創生醫",
@@ -2495,7 +2495,7 @@
       "IssueShares": "66808000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6493",
       "CompanyName": "雷虎生技股份有限公司",
       "CompanyAbbreviation": "雷虎生",
@@ -2529,7 +2529,7 @@
       "IssueShares": "30050000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6518",
       "CompanyName": "康科特股份有限公司",
       "CompanyAbbreviation": "康科特",
@@ -2563,7 +2563,7 @@
       "IssueShares": "33333334"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6536",
       "CompanyName": "碩豐數位科技股份有限公司",
       "CompanyAbbreviation": "碩豐",
@@ -2597,7 +2597,7 @@
       "IssueShares": "12305200"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6539",
       "CompanyName": "麗彤生醫科技股份有限公司",
       "CompanyAbbreviation": "麗彤",
@@ -2631,7 +2631,7 @@
       "IssueShares": "24349415"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6543",
       "CompanyName": "普惠醫工股份有限公司",
       "CompanyAbbreviation": "普惠醫工",
@@ -2665,7 +2665,7 @@
       "IssueShares": "63530341"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6549",
       "CompanyName": "景凱生物科技股份有限公司",
       "CompanyAbbreviation": "景凱",
@@ -2699,7 +2699,7 @@
       "IssueShares": "80122000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6555",
       "CompanyName": "榮炭科技股份有限公司",
       "CompanyAbbreviation": "榮炭",
@@ -2733,7 +2733,7 @@
       "IssueShares": "119229800"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6559",
       "CompanyName": "研晶光電股份有限公司",
       "CompanyAbbreviation": "研晶",
@@ -2767,7 +2767,7 @@
       "IssueShares": "23188647"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6563",
       "CompanyName": "映智科技股份有限公司",
       "CompanyAbbreviation": "映智",
@@ -2801,7 +2801,7 @@
       "IssueShares": "29742800"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6564",
       "CompanyName": "安特羅生物科技股份有限公司",
       "CompanyAbbreviation": "安特羅",
@@ -2835,7 +2835,7 @@
       "IssueShares": "72134000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6565",
       "CompanyName": "物聯智慧股份有限公司",
       "CompanyAbbreviation": "物聯",
@@ -2869,7 +2869,7 @@
       "IssueShares": "27143870"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6572",
       "CompanyName": "博錸生技股份有限公司",
       "CompanyAbbreviation": "博錸",
@@ -2903,7 +2903,7 @@
       "IssueShares": "103649510"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6580",
       "CompanyName": "台睿生物科技股份有限公司",
       "CompanyAbbreviation": "台睿",
@@ -2937,7 +2937,7 @@
       "IssueShares": "112119908"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6583",
       "CompanyName": "友松娛樂股份有限公司",
       "CompanyAbbreviation": "友松",
@@ -2971,7 +2971,7 @@
       "IssueShares": "15947000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6586",
       "CompanyName": "醣基生醫股份有限公司",
       "CompanyAbbreviation": "醣基",
@@ -3005,7 +3005,7 @@
       "IssueShares": "214010500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6595",
       "CompanyName": "光禹國際數位娛樂開發(股)公司",
       "CompanyAbbreviation": "光禹國際",
@@ -3039,7 +3039,7 @@
       "IssueShares": "49857888"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6599",
       "CompanyName": "普達系統股份有限公司",
       "CompanyAbbreviation": "普達系統",
@@ -3073,7 +3073,7 @@
       "IssueShares": "21000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6610",
       "CompanyName": "安成生物科技股份有限公司",
       "CompanyAbbreviation": "安成生技",
@@ -3107,7 +3107,7 @@
       "IssueShares": "223579395"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6621",
       "CompanyName": "華宇藥品股份有限公司",
       "CompanyAbbreviation": "華宇藥",
@@ -3141,7 +3141,7 @@
       "IssueShares": "35501000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6622",
       "CompanyName": "百聿數碼創意股份有限公司",
       "CompanyAbbreviation": "百聿數碼",
@@ -3175,7 +3175,7 @@
       "IssueShares": "35300950"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6623",
       "CompanyName": "施吉生技應材股份有限公司",
       "CompanyAbbreviation": "施吉生技",
@@ -3209,7 +3209,7 @@
       "IssueShares": "26804756"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6634",
       "CompanyName": "欣耀生醫股份有限公司",
       "CompanyAbbreviation": "欣耀",
@@ -3243,7 +3243,7 @@
       "IssueShares": "71285250"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6638",
       "CompanyName": "沅聖科技股份有限公司",
       "CompanyAbbreviation": "沅聖",
@@ -3277,7 +3277,7 @@
       "IssueShares": "30000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6639",
       "CompanyName": "源大環能股份有限公司",
       "CompanyAbbreviation": "源大環能",
@@ -3311,7 +3311,7 @@
       "IssueShares": "57645009"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6648",
       "CompanyName": "斯其大科技股份有限公司",
       "CompanyAbbreviation": "斯其大",
@@ -3345,7 +3345,7 @@
       "IssueShares": "57500000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6650",
       "CompanyName": "帝圖科技文化股份有限公司",
       "CompanyAbbreviation": "帝圖",
@@ -3379,7 +3379,7 @@
       "IssueShares": "31090063"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6659",
       "CompanyName": "天明製藥股份有限公司",
       "CompanyAbbreviation": "天明製藥",
@@ -3413,7 +3413,7 @@
       "IssueShares": "85883009"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6660",
       "CompanyName": "厚美德生物科技股份有限公司",
       "CompanyAbbreviation": "厚美德",
@@ -3447,7 +3447,7 @@
       "IssueShares": "42627034"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6665",
       "CompanyName": "康聯生醫科技股份有限公司",
       "CompanyAbbreviation": "康聯生醫",
@@ -3481,7 +3481,7 @@
       "IssueShares": "45350133"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6673",
       "CompanyName": "和詮科技股份有限公司",
       "CompanyAbbreviation": "和詮",
@@ -3515,7 +3515,7 @@
       "IssueShares": "26659600"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6676",
       "CompanyName": "祥翊製藥股份有限公司",
       "CompanyAbbreviation": "祥翊",
@@ -3549,7 +3549,7 @@
       "IssueShares": "169679000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6677",
       "CompanyName": "瑩碩生技醫藥股份有限公司",
       "CompanyAbbreviation": "瑩碩生技",
@@ -3583,7 +3583,7 @@
       "IssueShares": "56038950"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6682",
       "CompanyName": "華旭先進股份有限公司",
       "CompanyAbbreviation": "華旭先進",
@@ -3617,7 +3617,7 @@
       "IssueShares": "152105902"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6696",
       "CompanyName": "仁新醫藥股份有限公司",
       "CompanyAbbreviation": "仁新*",
@@ -3651,7 +3651,7 @@
       "IssueShares": "835060000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6704",
       "CompanyName": "國璽幹細胞應用技術股份有限公司",
       "CompanyAbbreviation": "國璽幹細胞",
@@ -3685,7 +3685,7 @@
       "IssueShares": "105949316"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6705",
       "CompanyName": "振躍精密滑軌股份有限公司",
       "CompanyAbbreviation": "振躍精密",
@@ -3719,7 +3719,7 @@
       "IssueShares": "18004688"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6707",
       "CompanyName": "富基電通股份有限公司",
       "CompanyAbbreviation": "富基電通",
@@ -3753,7 +3753,7 @@
       "IssueShares": "69965359"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6709",
       "CompanyName": "昱厚生技股份有限公司",
       "CompanyAbbreviation": "昱厚生技",
@@ -3787,7 +3787,7 @@
       "IssueShares": "69380000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6723",
       "CompanyName": "傑智環境科技股份有限公司",
       "CompanyAbbreviation": "傑智環境",
@@ -3821,7 +3821,7 @@
       "IssueShares": "30039000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6729",
       "CompanyName": "機光科技股份有限公司",
       "CompanyAbbreviation": "機光科技",
@@ -3855,7 +3855,7 @@
       "IssueShares": "27661278"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6734",
       "CompanyName": "安盛生科股份有限公司",
       "CompanyAbbreviation": "安盛生",
@@ -3889,7 +3889,7 @@
       "IssueShares": "50623164"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6737",
       "CompanyName": "秀育企業股份有限公司",
       "CompanyAbbreviation": "秀育",
@@ -3923,7 +3923,7 @@
       "IssueShares": "60050400"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6738",
       "CompanyName": "鼎恒數位科技股份有限公司",
       "CompanyAbbreviation": "鼎恒",
@@ -3957,7 +3957,7 @@
       "IssueShares": "36713899"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6744",
       "CompanyName": "豐技生物科技股份有限公司",
       "CompanyAbbreviation": "豐技生技",
@@ -3991,7 +3991,7 @@
       "IssueShares": "15400000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6748",
       "CompanyName": "亞果生醫股份有限公司",
       "CompanyAbbreviation": "亞果生醫",
@@ -4025,7 +4025,7 @@
       "IssueShares": "71683198"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6750",
       "CompanyName": "泰創工程股份有限公司",
       "CompanyAbbreviation": "泰創工程",
@@ -4059,7 +4059,7 @@
       "IssueShares": "44707000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6755",
       "CompanyName": "連鋐科技股份有限公司",
       "CompanyAbbreviation": "連鋐科技",
@@ -4093,7 +4093,7 @@
       "IssueShares": "39823105"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6758",
       "CompanyName": "冠亞生技股份有限公司",
       "CompanyAbbreviation": "冠亞",
@@ -4127,7 +4127,7 @@
       "IssueShares": "13471040"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6775",
       "CompanyName": "穎台科技股份有限公司",
       "CompanyAbbreviation": "穎台科技",
@@ -4161,7 +4161,7 @@
       "IssueShares": "109500000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6780",
       "CompanyName": "學習王科技股份有限公司",
       "CompanyAbbreviation": "學習王",
@@ -4195,7 +4195,7 @@
       "IssueShares": "16469723"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6784",
       "CompanyName": "天凱科技股份有限公司",
       "CompanyAbbreviation": "天凱科技",
@@ -4229,7 +4229,7 @@
       "IssueShares": "19077000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6786",
       "CompanyName": "芯測科技股份有限公司",
       "CompanyAbbreviation": "芯測",
@@ -4263,7 +4263,7 @@
       "IssueShares": "30837980"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6787",
       "CompanyName": "晶瑞光電股份有限公司",
       "CompanyAbbreviation": "晶瑞光",
@@ -4297,7 +4297,7 @@
       "IssueShares": "81007000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6793",
       "CompanyName": "天力離岸風電科技股份有限公司",
       "CompanyAbbreviation": "天力離岸",
@@ -4331,7 +4331,7 @@
       "IssueShares": "75600000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6797",
       "CompanyName": "台灣圓點奈米技術股份有限公司",
       "CompanyAbbreviation": "圓點奈米",
@@ -4365,7 +4365,7 @@
       "IssueShares": "30732177"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6798",
       "CompanyName": "展逸國際企業股份有限公司",
       "CompanyAbbreviation": "展逸",
@@ -4399,7 +4399,7 @@
       "IssueShares": "19572430"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6808",
       "CompanyName": "三鼎生物科技股份有限公司",
       "CompanyAbbreviation": "三鼎生技",
@@ -4433,7 +4433,7 @@
       "IssueShares": "77840000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6810",
       "CompanyName": "新穎生醫股份有限公司",
       "CompanyAbbreviation": "新穎生醫",
@@ -4467,7 +4467,7 @@
       "IssueShares": "49448500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6812",
       "CompanyName": "梭特科技股份有限公司",
       "CompanyAbbreviation": "梭特",
@@ -4501,7 +4501,7 @@
       "IssueShares": "36583187"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6814",
       "CompanyName": "路迦生醫股份有限公司",
       "CompanyAbbreviation": "路迦生醫",
@@ -4535,7 +4535,7 @@
       "IssueShares": "41874371"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6815",
       "CompanyName": "晶鑽生醫股份有限公司",
       "CompanyAbbreviation": "晶鑽生醫",
@@ -4569,7 +4569,7 @@
       "IssueShares": "39705649"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6816",
       "CompanyName": "捷智商訊科技股份有限公司",
       "CompanyAbbreviation": "捷智商訊",
@@ -4603,7 +4603,7 @@
       "IssueShares": "12180000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6817",
       "CompanyName": "溫士頓醫藥股份有限公司",
       "CompanyAbbreviation": "溫士頓",
@@ -4637,7 +4637,7 @@
       "IssueShares": "18417000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6818",
       "CompanyName": "連騰科技股份有限公司",
       "CompanyAbbreviation": "連騰",
@@ -4671,7 +4671,7 @@
       "IssueShares": "25503000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6819",
       "CompanyName": "眾智光電科技股份有限公司",
       "CompanyAbbreviation": "眾智",
@@ -4705,7 +4705,7 @@
       "IssueShares": "40973733"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6820",
       "CompanyName": "連訊通信股份有限公司",
       "CompanyAbbreviation": "連訊",
@@ -4739,7 +4739,7 @@
       "IssueShares": "22253000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6826",
       "CompanyName": "和淞科技股份有限公司",
       "CompanyAbbreviation": "和淞",
@@ -4773,7 +4773,7 @@
       "IssueShares": "85540000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6827",
       "CompanyName": "巨生生醫股份有限公司",
       "CompanyAbbreviation": "巨生醫",
@@ -4807,7 +4807,7 @@
       "IssueShares": "121293503"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6832",
       "CompanyName": "金鼎聯合科技纖維股份有限公司",
       "CompanyAbbreviation": "金鼎科",
@@ -4841,7 +4841,7 @@
       "IssueShares": "26410655"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6833",
       "CompanyName": "太康精密股份有限公司",
       "CompanyAbbreviation": "太康精密",
@@ -4875,7 +4875,7 @@
       "IssueShares": "57977000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6839",
       "CompanyName": "開陽能源股份有限公司",
       "CompanyAbbreviation": "開陽能源",
@@ -4909,7 +4909,7 @@
       "IssueShares": "82019784"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6842",
       "CompanyName": "瑞宇國際股份有限公司",
       "CompanyAbbreviation": "瑞宇",
@@ -4943,7 +4943,7 @@
       "IssueShares": "24280250"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6847",
       "CompanyName": "普瑞博生技股份有限公司",
       "CompanyAbbreviation": "普瑞博",
@@ -4977,7 +4977,7 @@
       "IssueShares": "17230000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6848",
       "CompanyName": "拉法生醫股份有限公司",
       "CompanyAbbreviation": "拉法醫",
@@ -5011,7 +5011,7 @@
       "IssueShares": "14273160"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6849",
       "CompanyName": "奇鼎科技股份有限公司",
       "CompanyAbbreviation": "奇鼎科技",
@@ -5045,7 +5045,7 @@
       "IssueShares": "41918262"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6850",
       "CompanyName": "光鼎生物科技股份有限公司",
       "CompanyAbbreviation": "光鼎生技",
@@ -5079,7 +5079,7 @@
       "IssueShares": "33088660"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6857",
       "CompanyName": "宏碁智醫股份有限公司",
       "CompanyAbbreviation": "宏碁智醫",
@@ -5113,7 +5113,7 @@
       "IssueShares": "15226000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6858",
       "CompanyName": "愛比科技股份有限公司",
       "CompanyAbbreviation": "愛比科技",
@@ -5147,7 +5147,7 @@
       "IssueShares": "27220475"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6864",
       "CompanyName": "元樟生物科技股份有限公司",
       "CompanyAbbreviation": "元樟生技",
@@ -5181,7 +5181,7 @@
       "IssueShares": "37874750"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6867",
       "CompanyName": "坦德科技股份有限公司",
       "CompanyAbbreviation": "坦德科技",
@@ -5215,7 +5215,7 @@
       "IssueShares": "24500000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6868",
       "CompanyName": "采威國際資訊股份有限公司",
       "CompanyAbbreviation": "采威國際",
@@ -5249,7 +5249,7 @@
       "IssueShares": "25043350"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6876",
       "CompanyName": "朗齊生物醫學股份有限公司",
       "CompanyAbbreviation": "朗齊生醫*",
@@ -5283,7 +5283,7 @@
       "IssueShares": "70528543"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6878",
       "CompanyName": "歐付寶電子支付股份有限公司",
       "CompanyAbbreviation": "歐付寶",
@@ -5317,7 +5317,7 @@
       "IssueShares": "72640800"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6879",
       "CompanyName": "大江基因醫學股份有限公司",
       "CompanyAbbreviation": "大江基因",
@@ -5351,7 +5351,7 @@
       "IssueShares": "26458520"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6882",
       "CompanyName": "甲尚股份有限公司",
       "CompanyAbbreviation": "甲尚",
@@ -5385,7 +5385,7 @@
       "IssueShares": "23199065"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6886",
       "CompanyName": "遠東生物科技股份有限公司",
       "CompanyAbbreviation": "遠東生技",
@@ -5419,7 +5419,7 @@
       "IssueShares": "34991000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6891",
       "CompanyName": "樂迦再生科技股份有限公司",
       "CompanyAbbreviation": "樂迦再生",
@@ -5453,7 +5453,7 @@
       "IssueShares": "200642250"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6892",
       "CompanyName": "台寶生醫股份有限公司",
       "CompanyAbbreviation": "台寶生醫",
@@ -5487,7 +5487,7 @@
       "IssueShares": "94015228"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6911",
       "CompanyName": "群運環保股份有限公司",
       "CompanyAbbreviation": "群運",
@@ -5521,7 +5521,7 @@
       "IssueShares": "22000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6912",
       "CompanyName": "益鈞環保科技股份有限公司",
       "CompanyAbbreviation": "益鈞環科*",
@@ -5555,7 +5555,7 @@
       "IssueShares": "165000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6915",
       "CompanyName": "美強光學股份有限公司",
       "CompanyAbbreviation": "美強光",
@@ -5589,7 +5589,7 @@
       "IssueShares": "35300000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6917",
       "CompanyName": "竟天生物科技股份有限公司",
       "CompanyAbbreviation": "竟天",
@@ -5623,7 +5623,7 @@
       "IssueShares": "61272000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6920",
       "CompanyName": "恆勁科技股份有限公司",
       "CompanyAbbreviation": "恆勁科技",
@@ -5657,7 +5657,7 @@
       "IssueShares": "207219019"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6926",
       "CompanyName": "聖安生醫股份有限公司",
       "CompanyAbbreviation": "聖安生醫",
@@ -5691,7 +5691,7 @@
       "IssueShares": "49800000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6927",
       "CompanyName": "聯合聚晶股份有限公司",
       "CompanyAbbreviation": "聯合聚晶",
@@ -5725,7 +5725,7 @@
       "IssueShares": "38236125"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6930",
       "CompanyName": "盛新材料科技股份有限公司",
       "CompanyAbbreviation": "盛新",
@@ -5759,7 +5759,7 @@
       "IssueShares": "90000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6932",
       "CompanyName": "水星生醫股份有限公司",
       "CompanyAbbreviation": "水星生醫*",
@@ -5793,7 +5793,7 @@
       "IssueShares": "433512807"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6935",
       "CompanyName": "王子製藥股份有限公司",
       "CompanyAbbreviation": "王子製藥",
@@ -5827,7 +5827,7 @@
       "IssueShares": "47410000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6939",
       "CompanyName": "啟弘生物科技股份有限公司",
       "CompanyAbbreviation": "啟弘生技",
@@ -5861,7 +5861,7 @@
       "IssueShares": "35384161"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6940",
       "CompanyName": "格斯科技股份有限公司",
       "CompanyAbbreviation": "格斯科技*",
@@ -5895,7 +5895,7 @@
       "IssueShares": "320512950"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6946",
       "CompanyName": "三地能源股份有限公司",
       "CompanyAbbreviation": "三地能源",
@@ -5929,7 +5929,7 @@
       "IssueShares": "353800000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6950",
       "CompanyName": "科科科技股份有限公司",
       "CompanyAbbreviation": "科科科技-KY",
@@ -5963,7 +5963,7 @@
       "IssueShares": "172925867"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6959",
       "CompanyName": "兆捷科技國際股份有限公司",
       "CompanyAbbreviation": "兆捷科技",
@@ -5997,7 +5997,7 @@
       "IssueShares": "39167400"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6963",
       "CompanyName": "品元實業股份有限公司",
       "CompanyAbbreviation": "品元",
@@ -6031,7 +6031,7 @@
       "IssueShares": "17249723"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6972",
       "CompanyName": "博瑞達應用材料股份有限公司",
       "CompanyAbbreviation": "博瑞達應材",
@@ -6065,7 +6065,7 @@
       "IssueShares": "22934686"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6973",
       "CompanyName": "永立榮生醫股份有限公司",
       "CompanyAbbreviation": "永立榮",
@@ -6099,7 +6099,7 @@
       "IssueShares": "40803000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6976",
       "CompanyName": "英屬開曼群島商育世博(股)公司",
       "CompanyAbbreviation": "育世博-KY",
@@ -6133,7 +6133,7 @@
       "IssueShares": "583241144"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6977",
       "CompanyName": "聯純科技股份有限公司",
       "CompanyAbbreviation": "聯純",
@@ -6167,7 +6167,7 @@
       "IssueShares": "16793800"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6979",
       "CompanyName": "勝釩科技股份有限公司",
       "CompanyAbbreviation": "勝釩",
@@ -6201,7 +6201,7 @@
       "IssueShares": "12000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6980",
       "CompanyName": "鐳洋科技股份有限公司",
       "CompanyAbbreviation": "鐳洋科技",
@@ -6235,7 +6235,7 @@
       "IssueShares": "33000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6984",
       "CompanyName": "交流資服股份有限公司",
       "CompanyAbbreviation": "ACpay",
@@ -6269,7 +6269,7 @@
       "IssueShares": "19239373"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6987",
       "CompanyName": "寶晶能源股份有限公司",
       "CompanyAbbreviation": "寶晶能源*",
@@ -6303,7 +6303,7 @@
       "IssueShares": "224467500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6990",
       "CompanyName": "華鉬實業股份有限公司",
       "CompanyAbbreviation": "華鉬",
@@ -6337,7 +6337,7 @@
       "IssueShares": "64453948"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6992",
       "CompanyName": "萬勝發科技股份有限公司",
       "CompanyAbbreviation": "萬勝發科技",
@@ -6371,7 +6371,7 @@
       "IssueShares": "25699000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6995",
       "CompanyName": "野獸國股份有限公司",
       "CompanyAbbreviation": "野獸國",
@@ -6405,7 +6405,7 @@
       "IssueShares": "27000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "6999",
       "CompanyName": "瀚醫生技股份有限公司",
       "CompanyAbbreviation": "瀚醫生技",
@@ -6439,7 +6439,7 @@
       "IssueShares": "23115833"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7415",
       "CompanyName": "元澄半導體科技股份有限公司",
       "CompanyAbbreviation": "元澄半導體",
@@ -6456,7 +6456,7 @@
       "DateOfIncorporation": "20201209",
       "DateOfListing": "20260617",
       "ParValueOfCommonStock": "新台幣                 10.0000元",
-      "Paidin.Capital.NTDollars": "300000000",
+      "Paidin.Capital.NTDollars": "302000000",
       "PrivateStock.shares": "0",
       "PreferredStock.shares": "0",
       "PreparationOfFinancialReportType": "2",
@@ -6470,10 +6470,10 @@
       "Fax": "07-269-2856",
       "EmailAddress": "IR@best-oeic.com",
       "WebAddress": "https://best-oeic.com",
-      "IssueShares": "30000000"
+      "IssueShares": "30200000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7418",
       "CompanyName": "香繼光股份有限公司",
       "CompanyAbbreviation": "香繼光",
@@ -6507,7 +6507,7 @@
       "IssueShares": "27554307"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7419",
       "CompanyName": "達勝科技股份有限公司",
       "CompanyAbbreviation": "達勝",
@@ -6541,7 +6541,7 @@
       "IssueShares": "45000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7422",
       "CompanyName": "鴻林堂生物科技股份有限公司",
       "CompanyAbbreviation": "鴻林堂",
@@ -6575,7 +6575,7 @@
       "IssueShares": "23272000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7427",
       "CompanyName": "華上生技醫藥股份有限公司",
       "CompanyAbbreviation": "華上生醫",
@@ -6609,7 +6609,7 @@
       "IssueShares": "54026235"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7443",
       "CompanyName": "凡事康流體科技股份有限公司",
       "CompanyAbbreviation": "凡事康",
@@ -6643,7 +6643,7 @@
       "IssueShares": "22000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7455",
       "CompanyName": "樺緯物聯股份有限公司",
       "CompanyAbbreviation": "樺緯物聯",
@@ -6677,7 +6677,7 @@
       "IssueShares": "25500000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7507",
       "CompanyName": "環拓科技股份有限公司",
       "CompanyAbbreviation": "環拓科技",
@@ -6711,7 +6711,7 @@
       "IssueShares": "102099974"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7516",
       "CompanyName": "清淨海生技股份有限公司",
       "CompanyAbbreviation": "清淨海",
@@ -6745,7 +6745,7 @@
       "IssueShares": "19308928"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7530",
       "CompanyName": "鋒魁科技股份有限公司",
       "CompanyAbbreviation": "鋒魁科技",
@@ -6779,7 +6779,7 @@
       "IssueShares": "46500000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7551",
       "CompanyName": "知識科技股份有限公司",
       "CompanyAbbreviation": "知識科技",
@@ -6813,7 +6813,7 @@
       "IssueShares": "12100000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7558",
       "CompanyName": "群利科技股份有限公司",
       "CompanyAbbreviation": "群利科技",
@@ -6847,7 +6847,7 @@
       "IssueShares": "18620757"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7561",
       "CompanyName": "光晟生物科技股份有限公司",
       "CompanyAbbreviation": "光晟生技",
@@ -6881,7 +6881,7 @@
       "IssueShares": "30085262"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7562",
       "CompanyName": "博來科技股份有限公司",
       "CompanyAbbreviation": "博來科技",
@@ -6915,7 +6915,7 @@
       "IssueShares": "23228010"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7566",
       "CompanyName": "亞果遊艇開發股份有限公司",
       "CompanyAbbreviation": "亞果遊艇",
@@ -6949,7 +6949,7 @@
       "IssueShares": "159772647"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7578",
       "CompanyName": "利百景股份有限公司",
       "CompanyAbbreviation": "利百景",
@@ -6983,7 +6983,7 @@
       "IssueShares": "60073371"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7583",
       "CompanyName": "國際海洋股份有限公司",
       "CompanyAbbreviation": "國際海洋",
@@ -7017,7 +7017,7 @@
       "IssueShares": "24574812"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7590",
       "CompanyName": "怡和國際股份有限公司",
       "CompanyAbbreviation": "怡和國際",
@@ -7051,7 +7051,7 @@
       "IssueShares": "125068109"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7595",
       "CompanyName": "世基生物醫學股份有限公司",
       "CompanyAbbreviation": "世基生醫",
@@ -7085,7 +7085,7 @@
       "IssueShares": "50465000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7607",
       "CompanyName": "通用幹細胞股份有限公司",
       "CompanyAbbreviation": "通用幹細胞*",
@@ -7119,7 +7119,7 @@
       "IssueShares": "36653000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7669",
       "CompanyName": "碩正科技股份有限公司",
       "CompanyAbbreviation": "碩正科技",
@@ -7153,7 +7153,7 @@
       "IssueShares": "22000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7686",
       "CompanyName": "捷立康生物科技股份有限公司",
       "CompanyAbbreviation": "捷立康",
@@ -7187,7 +7187,7 @@
       "IssueShares": "50110000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7702",
       "CompanyName": "前端離岸風電設備製造（股）公司",
       "CompanyAbbreviation": "前端風電",
@@ -7221,7 +7221,7 @@
       "IssueShares": "66000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7706",
       "CompanyName": "宏碁創達股份有限公司",
       "CompanyAbbreviation": "宏碁創達",
@@ -7255,7 +7255,7 @@
       "IssueShares": "10000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7707",
       "CompanyName": "益芯科技股份有限公司",
       "CompanyAbbreviation": "益芯科",
@@ -7289,7 +7289,7 @@
       "IssueShares": "45700000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7719",
       "CompanyName": "碳基科技股份有限公司",
       "CompanyAbbreviation": "碳基",
@@ -7323,7 +7323,7 @@
       "IssueShares": "36000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7724",
       "CompanyName": "諾亞克科技股份有限公司",
       "CompanyAbbreviation": "諾亞克",
@@ -7357,7 +7357,7 @@
       "IssueShares": "35380831"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7725",
       "CompanyName": "列特博生技股份有限公司",
       "CompanyAbbreviation": "列特博",
@@ -7391,7 +7391,7 @@
       "IssueShares": "48326633"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7726",
       "CompanyName": "暄達醫學科技股份有限公司",
       "CompanyAbbreviation": "暄達",
@@ -7425,7 +7425,7 @@
       "IssueShares": "20304000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7729",
       "CompanyName": "仲恩生醫科技股份有限公司",
       "CompanyAbbreviation": "仲恩生醫",
@@ -7459,7 +7459,7 @@
       "IssueShares": "80682241"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7731",
       "CompanyName": "火星生技股份有限公司",
       "CompanyAbbreviation": "火星生技*",
@@ -7493,7 +7493,7 @@
       "IssueShares": "521980572"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7735",
       "CompanyName": "台灣智慧雲端服務股份有限公司",
       "CompanyAbbreviation": "台智雲",
@@ -7527,7 +7527,7 @@
       "IssueShares": "43331000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7737",
       "CompanyName": "凱鈿行動科技股份有限公司",
       "CompanyAbbreviation": "凱鈿",
@@ -7561,7 +7561,7 @@
       "IssueShares": "29758785"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7742",
       "CompanyName": "天弘化學股份有限公司",
       "CompanyAbbreviation": "天弘化",
@@ -7595,7 +7595,7 @@
       "IssueShares": "66561000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7745",
       "CompanyName": "紅陽科技股份有限公司",
       "CompanyAbbreviation": "紅陽",
@@ -7629,7 +7629,7 @@
       "IssueShares": "17950000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7748",
       "CompanyName": "鑫囍創業股份有限公司",
       "CompanyAbbreviation": "鑫囍創業",
@@ -7663,7 +7663,7 @@
       "IssueShares": "14500000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7752",
       "CompanyName": "世紀樺欣風能股份有限公司",
       "CompanyAbbreviation": "世紀樺欣",
@@ -7697,7 +7697,7 @@
       "IssueShares": "200000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7754",
       "CompanyName": "安基生技新藥股份有限公司",
       "CompanyAbbreviation": "安基生技",
@@ -7714,7 +7714,7 @@
       "DateOfIncorporation": "20141215",
       "DateOfListing": "20240625",
       "ParValueOfCommonStock": "新台幣                 10.0000元",
-      "Paidin.Capital.NTDollars": "1011305390",
+      "Paidin.Capital.NTDollars": "1014892890",
       "PrivateStock.shares": "0",
       "PreferredStock.shares": "0",
       "PreparationOfFinancialReportType": "2",
@@ -7728,10 +7728,10 @@
       "Fax": "(02)2365-8022",
       "EmailAddress": "ir@ajpharm.com",
       "WebAddress": "http://www.ajpharm.com",
-      "IssueShares": "101130539"
+      "IssueShares": "101489289"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7756",
       "CompanyName": "多那之國際股份有限公司",
       "CompanyAbbreviation": "多那之",
@@ -7765,7 +7765,7 @@
       "IssueShares": "21283000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7758",
       "CompanyName": "睿騰能源股份有限公司",
       "CompanyAbbreviation": "睿騰能源",
@@ -7799,7 +7799,7 @@
       "IssueShares": "16100000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7759",
       "CompanyName": "視航生物醫學股份有限公司",
       "CompanyAbbreviation": "視航生醫",
@@ -7833,7 +7833,7 @@
       "IssueShares": "70342159"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7761",
       "CompanyName": "三大未來科技股份有限公司",
       "CompanyAbbreviation": "三大未來",
@@ -7867,7 +7867,7 @@
       "IssueShares": "28900000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7762",
       "CompanyName": "吉晟生技股份有限公司",
       "CompanyAbbreviation": "吉晟生",
@@ -7901,7 +7901,7 @@
       "IssueShares": "58091334"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7763",
       "CompanyName": "崇舜股份有限公司",
       "CompanyAbbreviation": "崇舜",
@@ -7935,7 +7935,7 @@
       "IssueShares": "60014349"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7764",
       "CompanyName": "聖州企業股份有限公司",
       "CompanyAbbreviation": "聖州",
@@ -7969,7 +7969,7 @@
       "IssueShares": "60000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7771",
       "CompanyName": "綠基企業股份有限公司",
       "CompanyAbbreviation": "綠基",
@@ -8003,7 +8003,7 @@
       "IssueShares": "20012727"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7773",
       "CompanyName": "富禾生醫股份有限公司",
       "CompanyAbbreviation": "富禾生醫",
@@ -8037,7 +8037,7 @@
       "IssueShares": "39911209"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7776",
       "CompanyName": "奧孟亞股份有限公司",
       "CompanyAbbreviation": "奧孟亞",
@@ -8071,7 +8071,7 @@
       "IssueShares": "49101520"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7779",
       "CompanyName": "鍇睿國際數位股份有限公司",
       "CompanyAbbreviation": "鍇睿國際",
@@ -8105,7 +8105,7 @@
       "IssueShares": "16105000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7781",
       "CompanyName": "昕力資訊股份有限公司",
       "CompanyAbbreviation": "昕力資*",
@@ -8139,7 +8139,7 @@
       "IssueShares": "649680860"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7783",
       "CompanyName": "佳運重機械工程股份有限公司",
       "CompanyAbbreviation": "佳運",
@@ -8173,7 +8173,7 @@
       "IssueShares": "62444800"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7784",
       "CompanyName": "安邦生技股份有限公司",
       "CompanyAbbreviation": "安邦生技*",
@@ -8207,7 +8207,7 @@
       "IssueShares": "187601488"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7785",
       "CompanyName": "北祥科技服務股份有限公司",
       "CompanyAbbreviation": "北祥科服",
@@ -8241,7 +8241,7 @@
       "IssueShares": "33339369"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7789",
       "CompanyName": "開展餐飲股份有限公司",
       "CompanyAbbreviation": "開展",
@@ -8275,7 +8275,7 @@
       "IssueShares": "21183629"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7790",
       "CompanyName": "思必瑞特生技股份有限公司",
       "CompanyAbbreviation": "思必瑞特",
@@ -8309,7 +8309,7 @@
       "IssueShares": "18584668"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7796",
       "CompanyName": "擷發科技股份有限公司",
       "CompanyAbbreviation": "擷發科",
@@ -8343,7 +8343,7 @@
       "IssueShares": "22963000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7797",
       "CompanyName": "饗樂餐飲實業股份有限公司",
       "CompanyAbbreviation": "Q Burger",
@@ -8377,7 +8377,7 @@
       "IssueShares": "22245000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7798",
       "CompanyName": "將捷股份有限公司",
       "CompanyAbbreviation": "將捷",
@@ -8411,7 +8411,7 @@
       "IssueShares": "354126400"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7801",
       "CompanyName": "華芸科技股份有限公司",
       "CompanyAbbreviation": "華芸科技",
@@ -8445,7 +8445,7 @@
       "IssueShares": "18300000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7808",
       "CompanyName": "訊聯細胞智藥股份有限公司",
       "CompanyAbbreviation": "訊聯智藥",
@@ -8479,7 +8479,7 @@
       "IssueShares": "70000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7813",
       "CompanyName": "宇辰系統科技股份有限公司",
       "CompanyAbbreviation": "宇辰系統",
@@ -8513,7 +8513,7 @@
       "IssueShares": "19195900"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7815",
       "CompanyName": "新特系統股份有限公司",
       "CompanyAbbreviation": "新特",
@@ -8547,7 +8547,7 @@
       "IssueShares": "32975631"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7816",
       "CompanyName": "來穎科技股份有限公司",
       "CompanyAbbreviation": "來穎",
@@ -8581,7 +8581,7 @@
       "IssueShares": "29278211"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7824",
       "CompanyName": "智寶國際開發股份有限公司",
       "CompanyAbbreviation": "智寶",
@@ -8615,7 +8615,7 @@
       "IssueShares": "31337145"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7826",
       "CompanyName": "極風雲創股份有限公司",
       "CompanyAbbreviation": "極風雲創",
@@ -8649,7 +8649,7 @@
       "IssueShares": "12000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7829",
       "CompanyName": "英屬開曼群島商思捷優達(股)公司",
       "CompanyAbbreviation": "思捷優達-KY",
@@ -8683,7 +8683,7 @@
       "IssueShares": "99388160"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7831",
       "CompanyName": "捷博股份有限公司",
       "CompanyAbbreviation": "捷博",
@@ -8717,7 +8717,7 @@
       "IssueShares": "13401228"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7832",
       "CompanyName": "智新生技股份有限公司",
       "CompanyAbbreviation": "智新生技*",
@@ -8751,7 +8751,7 @@
       "IssueShares": "580000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7833",
       "CompanyName": "綠岩能源股份有限公司",
       "CompanyAbbreviation": "綠岩能源",
@@ -8785,7 +8785,7 @@
       "IssueShares": "43011024"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7836",
       "CompanyName": "智生活科技股份有限公司",
       "CompanyAbbreviation": "智生活",
@@ -8819,7 +8819,7 @@
       "IssueShares": "49500000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7837",
       "CompanyName": "啟新生物科技股份有限公司",
       "CompanyAbbreviation": "啟新生",
@@ -8853,7 +8853,7 @@
       "IssueShares": "22800254"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7840",
       "CompanyName": "祥圃實業股份有限公司",
       "CompanyAbbreviation": "祥圃",
@@ -8887,7 +8887,7 @@
       "IssueShares": "34000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7841",
       "CompanyName": "經貿聯網科技股份有限公司",
       "CompanyAbbreviation": "經貿聯網",
@@ -8921,7 +8921,7 @@
       "IssueShares": "24200432"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7843",
       "CompanyName": "英柏得科技股份有限公司",
       "CompanyAbbreviation": "英柏得",
@@ -8955,7 +8955,7 @@
       "IssueShares": "33440000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7846",
       "CompanyName": "德揚科技股份有限公司",
       "CompanyAbbreviation": "德揚",
@@ -8989,7 +8989,7 @@
       "IssueShares": "34411652"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7847",
       "CompanyName": "豊漁股份有限公司",
       "CompanyAbbreviation": "豊漁",
@@ -9023,7 +9023,7 @@
       "IssueShares": "29000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7849",
       "CompanyName": "旭誼工程股份有限公司",
       "CompanyAbbreviation": "旭誼",
@@ -9057,7 +9057,7 @@
       "IssueShares": "11892342"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7850",
       "CompanyName": "寶泰生醫股份有限公司",
       "CompanyAbbreviation": "寶泰生醫",
@@ -9091,7 +9091,7 @@
       "IssueShares": "97658750"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7851",
       "CompanyName": "英屬開曼群島商慧康生活科技(股)",
       "CompanyAbbreviation": "慧康生技*-KY",
@@ -9125,7 +9125,7 @@
       "IssueShares": "67691145"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7853",
       "CompanyName": "政美應用股份有限公司",
       "CompanyAbbreviation": "政美應用",
@@ -9159,7 +9159,7 @@
       "IssueShares": "48243500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7854",
       "CompanyName": "佐茂股份有限公司",
       "CompanyAbbreviation": "佐茂",
@@ -9193,7 +9193,7 @@
       "IssueShares": "40300000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7857",
       "CompanyName": "合水先進環境技術股份有限公司",
       "CompanyAbbreviation": "合水先進",
@@ -9227,7 +9227,7 @@
       "IssueShares": "69004879"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7858",
       "CompanyName": "芝普企業股份有限公司",
       "CompanyAbbreviation": "芝普",
@@ -9261,7 +9261,7 @@
       "IssueShares": "22237007"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7859",
       "CompanyName": "翰可能源股份有限公司",
       "CompanyAbbreviation": "翰可能源",
@@ -9295,7 +9295,7 @@
       "IssueShares": "36200000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7860",
       "CompanyName": "得生製藥股份有限公司",
       "CompanyAbbreviation": "得生製藥",
@@ -9329,7 +9329,7 @@
       "IssueShares": "32000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7861",
       "CompanyName": "貝爾威勒電子股份有限公司",
       "CompanyAbbreviation": "貝爾威勒",
@@ -9363,7 +9363,7 @@
       "IssueShares": "64600000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7862",
       "CompanyName": "聚泰環保材料科技股份有限公司",
       "CompanyAbbreviation": "聚泰",
@@ -9397,7 +9397,7 @@
       "IssueShares": "40000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7863",
       "CompanyName": "中科國際物流股份有限公司",
       "CompanyAbbreviation": "中科物流",
@@ -9431,7 +9431,7 @@
       "IssueShares": "30000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7865",
       "CompanyName": "金聯成資源科技股份有限公司",
       "CompanyAbbreviation": "金聯成",
@@ -9465,7 +9465,7 @@
       "IssueShares": "25124000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7866",
       "CompanyName": "丹立電子股份有限公司",
       "CompanyAbbreviation": "丹立",
@@ -9499,7 +9499,7 @@
       "IssueShares": "43171213"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7868",
       "CompanyName": "聖育科技股份有限公司",
       "CompanyAbbreviation": "聖育",
@@ -9533,7 +9533,7 @@
       "IssueShares": "22239646"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7870",
       "CompanyName": "聯剛科技股份有限公司",
       "CompanyAbbreviation": "聯剛科技",
@@ -9567,7 +9567,7 @@
       "IssueShares": "18400000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7871",
       "CompanyName": "安立璽榮醫藥股份有限公司",
       "CompanyAbbreviation": "安立璽榮-KY",
@@ -9601,7 +9601,7 @@
       "IssueShares": "134278194"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7872",
       "CompanyName": "登豐微電子股份有限公司",
       "CompanyAbbreviation": "登豐",
@@ -9635,7 +9635,7 @@
       "IssueShares": "30000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7873",
       "CompanyName": "瑞峰半導體股份有限公司",
       "CompanyAbbreviation": "瑞峰",
@@ -9669,7 +9669,7 @@
       "IssueShares": "149884000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7875",
       "CompanyName": "安圖斯科技股份有限公司",
       "CompanyAbbreviation": "安圖斯",
@@ -9703,7 +9703,7 @@
       "IssueShares": "20000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7876",
       "CompanyName": "鼎晉生技股份有限公司",
       "CompanyAbbreviation": "鼎晉生技",
@@ -9737,7 +9737,7 @@
       "IssueShares": "122261750"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7877",
       "CompanyName": "海利普電子科技股份有限公司",
       "CompanyAbbreviation": "海利普",
@@ -9771,7 +9771,7 @@
       "IssueShares": "38856685"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7878",
       "CompanyName": "藥祇生醫股份有限公司",
       "CompanyAbbreviation": "藥祇",
@@ -9805,7 +9805,7 @@
       "IssueShares": "56136580"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7879",
       "CompanyName": "益材科技股份有限公司",
       "CompanyAbbreviation": "益材科技",
@@ -9839,7 +9839,7 @@
       "IssueShares": "40000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7880",
       "CompanyName": "聖凰科技股份有限公司",
       "CompanyAbbreviation": "聖凰",
@@ -9873,7 +9873,7 @@
       "IssueShares": "26500000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7881",
       "CompanyName": "科明儀器股份有限公司",
       "CompanyAbbreviation": "科明",
@@ -9907,7 +9907,7 @@
       "IssueShares": "27000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7882",
       "CompanyName": "倍利生技創業投資股份有限公司",
       "CompanyAbbreviation": "倍利創投",
@@ -9941,7 +9941,7 @@
       "IssueShares": "212467107"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7883",
       "CompanyName": "饗賓餐旅事業股份有限公司",
       "CompanyAbbreviation": "饗賓",
@@ -9975,7 +9975,7 @@
       "IssueShares": "60976000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7885",
       "CompanyName": "宏羚股份有限公司",
       "CompanyAbbreviation": "宏羚",
@@ -10009,7 +10009,7 @@
       "IssueShares": "29200000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7886",
       "CompanyName": "科建國際實業股份有限公司",
       "CompanyAbbreviation": "科建",
@@ -10043,7 +10043,7 @@
       "IssueShares": "24978000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7887",
       "CompanyName": "宇川精密材料科技股份有限公司",
       "CompanyAbbreviation": "宇川精材",
@@ -10077,7 +10077,7 @@
       "IssueShares": "81720000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7888",
       "CompanyName": "麗寶新藥生物科技股份有限公司",
       "CompanyAbbreviation": "麗寶新藥",
@@ -10111,7 +10111,7 @@
       "IssueShares": "75235000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7890",
       "CompanyName": "明曜科技股份有限公司",
       "CompanyAbbreviation": "明曜科技",
@@ -10145,7 +10145,7 @@
       "IssueShares": "0"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7891",
       "CompanyName": "博研醫藥開發股份有限公司",
       "CompanyAbbreviation": "博研醫藥",
@@ -10179,7 +10179,7 @@
       "IssueShares": "19430000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7892",
       "CompanyName": "元鈦科技股份有限公司",
       "CompanyAbbreviation": "元鈦科",
@@ -10213,7 +10213,7 @@
       "IssueShares": "60329440"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7893",
       "CompanyName": "睿信電子股份有限公司",
       "CompanyAbbreviation": "睿信",
@@ -10247,7 +10247,7 @@
       "IssueShares": "40799400"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7894",
       "CompanyName": "瀚軒股份有限公司",
       "CompanyAbbreviation": "瀚軒",
@@ -10281,7 +10281,7 @@
       "IssueShares": "24000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7895",
       "CompanyName": "元進莊企業股份有限公司",
       "CompanyAbbreviation": "元進莊",
@@ -10315,7 +10315,7 @@
       "IssueShares": "38790000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7896",
       "CompanyName": "喬越實業股份有限公司",
       "CompanyAbbreviation": "喬越",
@@ -10349,7 +10349,7 @@
       "IssueShares": "27900207"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7897",
       "CompanyName": "禾迅綠電股份有限公司",
       "CompanyAbbreviation": "禾迅綠電",
@@ -10366,7 +10366,7 @@
       "DateOfIncorporation": "20120110",
       "DateOfListing": "20260127",
       "ParValueOfCommonStock": "新台幣                 10.0000元",
-      "Paidin.Capital.NTDollars": "1336169240",
+      "Paidin.Capital.NTDollars": "1358669240",
       "PrivateStock.shares": "0",
       "PreferredStock.shares": "0",
       "PreparationOfFinancialReportType": "1",
@@ -10380,10 +10380,10 @@
       "Fax": "035983550",
       "EmailAddress": "IR@wholesn.com.tw",
       "WebAddress": "https://wholesun.com.tw",
-      "IssueShares": "133616924"
+      "IssueShares": "135866924"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7898",
       "CompanyName": "乾瞻科技股份有限公司",
       "CompanyAbbreviation": "乾瞻",
@@ -10417,7 +10417,7 @@
       "IssueShares": "30038718"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7899",
       "CompanyName": "景美科技股份有限公司",
       "CompanyAbbreviation": "景美",
@@ -10451,7 +10451,7 @@
       "IssueShares": "27792000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7901",
       "CompanyName": "大大寬頻股份有限公司",
       "CompanyAbbreviation": "大大寬頻",
@@ -10485,7 +10485,7 @@
       "IssueShares": "60000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7902",
       "CompanyName": "宇越生醫科技股份有限公司",
       "CompanyAbbreviation": "宇越生醫*",
@@ -10519,7 +10519,7 @@
       "IssueShares": "200605000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7904",
       "CompanyName": "任開數位媒體行銷股份有限公司",
       "CompanyAbbreviation": "任開數位",
@@ -10553,7 +10553,7 @@
       "IssueShares": "15000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7907",
       "CompanyName": "錸恩帕斯科技股份有限公司",
       "CompanyAbbreviation": "錸恩帕斯",
@@ -10587,7 +10587,7 @@
       "IssueShares": "39392970"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7909",
       "CompanyName": "鈺祥企業股份有限公司",
       "CompanyAbbreviation": "鈺祥",
@@ -10621,7 +10621,7 @@
       "IssueShares": "70592650"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7911",
       "CompanyName": "阿波羅電力股份有限公司",
       "CompanyAbbreviation": "阿波羅電力",
@@ -10655,7 +10655,7 @@
       "IssueShares": "60000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7912",
       "CompanyName": "新聿科技股份有限公司",
       "CompanyAbbreviation": "新聿科",
@@ -10689,7 +10689,7 @@
       "IssueShares": "22205000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7913",
       "CompanyName": "通寶半導體設計股份有限公司",
       "CompanyAbbreviation": "通寶半導體",
@@ -10715,7 +10715,7 @@
       "StockTransferAgentAddress": "台北市中正區重慶南路一段2號5樓",
       "AccountingFirm": "勤業眾信聯合會計師事務所",
       "CPA.CharteredPublicAccountant.First": "陳薔旬",
-      "CPA.CharteredPublicAccountant.Second": "梁盛泰",
+      "CPA.CharteredPublicAccountant.Second": "劉振宇",
       "Symbol": "QBit",
       "Fax": "02-2742-5770",
       "EmailAddress": "IR@qbitsemi.com",
@@ -10723,7 +10723,7 @@
       "IssueShares": "45138700"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7914",
       "CompanyName": "碩明綠能股份有限公司",
       "CompanyAbbreviation": "碩明綠能",
@@ -10757,7 +10757,7 @@
       "IssueShares": "52848062"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7915",
       "CompanyName": "廌家科技股份有限公司",
       "CompanyAbbreviation": "廌家",
@@ -10791,7 +10791,7 @@
       "IssueShares": "40100000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7917",
       "CompanyName": "源傑科技股份有限公司",
       "CompanyAbbreviation": "源傑科技",
@@ -10825,7 +10825,7 @@
       "IssueShares": "66902659"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7918",
       "CompanyName": "創鉅先進材料股份有限公司",
       "CompanyAbbreviation": "創鉅材料",
@@ -10859,7 +10859,7 @@
       "IssueShares": "43100000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7919",
       "CompanyName": "禾蒼科技股份有限公司",
       "CompanyAbbreviation": "禾蒼",
@@ -10893,7 +10893,7 @@
       "IssueShares": "12700000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7920",
       "CompanyName": "瀚陽生物科技股份有限公司",
       "CompanyAbbreviation": "瀚陽*",
@@ -10927,7 +10927,7 @@
       "IssueShares": "593987418"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7921",
       "CompanyName": "台普威能源股份有限公司",
       "CompanyAbbreviation": "台普威",
@@ -10961,7 +10961,7 @@
       "IssueShares": "40807000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7922",
       "CompanyName": "源點科技股份有限公司",
       "CompanyAbbreviation": "源點*",
@@ -10995,7 +10995,7 @@
       "IssueShares": "66174991"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7924",
       "CompanyName": "TLC BioSciences Corp.",
       "CompanyAbbreviation": "TLC-KY",
@@ -11029,7 +11029,7 @@
       "IssueShares": "133560687"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7925",
       "CompanyName": "健生實業股份有限公司",
       "CompanyAbbreviation": "健生",
@@ -11063,7 +11063,7 @@
       "IssueShares": "65600000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7926",
       "CompanyName": "中華立鼎光電股份有限公司",
       "CompanyAbbreviation": "中華立鼎",
@@ -11097,7 +11097,7 @@
       "IssueShares": "15001800"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7927",
       "CompanyName": "連距電機股份有限公司",
       "CompanyAbbreviation": "連距電機",
@@ -11131,7 +11131,7 @@
       "IssueShares": "44700000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7928",
       "CompanyName": "合聖科技股份有限公司",
       "CompanyAbbreviation": "合聖科技*",
@@ -11165,7 +11165,7 @@
       "IssueShares": "41529500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7929",
       "CompanyName": "碩通散熱股份有限公司",
       "CompanyAbbreviation": "碩通",
@@ -11199,7 +11199,7 @@
       "IssueShares": "21673000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7930",
       "CompanyName": "威世波股份有限公司",
       "CompanyAbbreviation": "威世波",
@@ -11233,7 +11233,7 @@
       "IssueShares": "33754500"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7931",
       "CompanyName": "續升綠能股份有限公司",
       "CompanyAbbreviation": "續升綠能",
@@ -11267,7 +11267,7 @@
       "IssueShares": "24640550"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7932",
       "CompanyName": "昱鐳應材股份有限公司",
       "CompanyAbbreviation": "昱鐳應材",
@@ -11301,7 +11301,7 @@
       "IssueShares": "50000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7933",
       "CompanyName": "威旭數據科技股份有限公司",
       "CompanyAbbreviation": "威旭",
@@ -11335,7 +11335,7 @@
       "IssueShares": "23563206"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7934",
       "CompanyName": "鋒霈環境科技股份有限公司",
       "CompanyAbbreviation": "鋒霈環境科技",
@@ -11369,7 +11369,7 @@
       "IssueShares": "26029400"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7935",
       "CompanyName": "安富科技股份有限公司",
       "CompanyAbbreviation": "安富",
@@ -11403,7 +11403,7 @@
       "IssueShares": "36999800"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7936",
       "CompanyName": "寰聖國際實業股份有限公司",
       "CompanyAbbreviation": "寰聖",
@@ -11437,7 +11437,7 @@
       "IssueShares": "36038000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7939",
       "CompanyName": "技宸股份有限公司",
       "CompanyAbbreviation": "技宸",
@@ -11471,7 +11471,7 @@
       "IssueShares": "19580000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7942",
       "CompanyName": "東佑達自動化科技股份有限公司",
       "CompanyAbbreviation": "東佑達",
@@ -11505,7 +11505,7 @@
       "IssueShares": "31768415"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7943",
       "CompanyName": "鴻璟科技股份有限公司",
       "CompanyAbbreviation": "鴻璟科技",
@@ -11539,7 +11539,7 @@
       "IssueShares": "30650837"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7944",
       "CompanyName": "睿禾金碳股份有限公司",
       "CompanyAbbreviation": "睿禾金碳",
@@ -11573,7 +11573,7 @@
       "IssueShares": "31584197"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7945",
       "CompanyName": "廣盛科技股份有限公司",
       "CompanyAbbreviation": "廣盛科技",
@@ -11607,7 +11607,7 @@
       "IssueShares": "11543375"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7946",
       "CompanyName": "廣騰再生能源股份有限公司",
       "CompanyAbbreviation": "廣騰",
@@ -11641,7 +11641,7 @@
       "IssueShares": "10000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7947",
       "CompanyName": "補丁科技股份有限公司",
       "CompanyAbbreviation": "補丁科",
@@ -11675,7 +11675,7 @@
       "IssueShares": "60363158"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7949",
       "CompanyName": "耀寬營造股份有限公司",
       "CompanyAbbreviation": "耀寬",
@@ -11709,7 +11709,7 @@
       "IssueShares": "60000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7950",
       "CompanyName": "盛大資訊股份有限公司",
       "CompanyAbbreviation": "盛大資訊",
@@ -11743,7 +11743,7 @@
       "IssueShares": "12900000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7951",
       "CompanyName": "大易橙科技股份有限公司",
       "CompanyAbbreviation": "大易橙",
@@ -11777,7 +11777,7 @@
       "IssueShares": "25924950"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7953",
       "CompanyName": "峻佳室內裝修設計股份有限公司",
       "CompanyAbbreviation": "峻佳裝修",
@@ -11811,7 +11811,7 @@
       "IssueShares": "21200000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7954",
       "CompanyName": "鑫詮科技股份有限公司",
       "CompanyAbbreviation": "鑫詮科技",
@@ -11845,7 +11845,7 @@
       "IssueShares": "21150000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7955",
       "CompanyName": "車麗屋汽車百貨股份有限公司",
       "CompanyAbbreviation": "車麗屋",
@@ -11879,7 +11879,7 @@
       "IssueShares": "21000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7956",
       "CompanyName": "啟賦科技股份有限公司",
       "CompanyAbbreviation": "啟賦",
@@ -11913,7 +11913,7 @@
       "IssueShares": "26680000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7957",
       "CompanyName": "第一傳動科技股份有限公司",
       "CompanyAbbreviation": "第一傳動",
@@ -11947,7 +11947,7 @@
       "IssueShares": "60000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7958",
       "CompanyName": "六俊電機儀具股份有限公司",
       "CompanyAbbreviation": "六俊",
@@ -11981,7 +11981,7 @@
       "IssueShares": "62495423"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7959",
       "CompanyName": "富宸材料國際股份有限公司",
       "CompanyAbbreviation": "富宸材料",
@@ -12015,7 +12015,7 @@
       "IssueShares": "54000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7960",
       "CompanyName": "亞昕科技股份有限公司",
       "CompanyAbbreviation": "亞昕科技",
@@ -12049,7 +12049,7 @@
       "IssueShares": "51342218"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7961",
       "CompanyName": "凱智綠能科技股份有限公司",
       "CompanyAbbreviation": "凱智科技",
@@ -12083,7 +12083,7 @@
       "IssueShares": "16702000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7962",
       "CompanyName": "宇田控制科技股份有限公司",
       "CompanyAbbreviation": "宇田控制",
@@ -12117,7 +12117,7 @@
       "IssueShares": "25300000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7963",
       "CompanyName": "安達康科技股份有限公司",
       "CompanyAbbreviation": "安達康",
@@ -12151,7 +12151,7 @@
       "IssueShares": "24300000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7965",
       "CompanyName": "昆桐科技股份有限公司",
       "CompanyAbbreviation": "昆桐",
@@ -12185,7 +12185,7 @@
       "IssueShares": "39000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7966",
       "CompanyName": "璦司柏電子股份有限公司",
       "CompanyAbbreviation": "璦司柏",
@@ -12219,7 +12219,7 @@
       "IssueShares": "34875908"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7967",
       "CompanyName": "旭電馳科研股份有限公司",
       "CompanyAbbreviation": "旭電馳*",
@@ -12253,7 +12253,7 @@
       "IssueShares": "406000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7968",
       "CompanyName": "圓達科技股份有限公司",
       "CompanyAbbreviation": "圓達科",
@@ -12287,7 +12287,7 @@
       "IssueShares": "22300000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7969",
       "CompanyName": "聚達系統股份有限公司",
       "CompanyAbbreviation": "聚達",
@@ -12321,7 +12321,7 @@
       "IssueShares": "16500000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7971",
       "CompanyName": "視博網訊股份有限公司",
       "CompanyAbbreviation": "視博網訊",
@@ -12355,7 +12355,7 @@
       "IssueShares": "15660000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7972",
       "CompanyName": "三福生醫股份有限公司",
       "CompanyAbbreviation": "三福生醫",
@@ -12389,7 +12389,7 @@
       "IssueShares": "42595000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7973",
       "CompanyName": "數位至匯股份有限公司",
       "CompanyAbbreviation": "數位至匯",
@@ -12423,7 +12423,7 @@
       "IssueShares": "18326000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7974",
       "CompanyName": "數聯資安股份有限公司",
       "CompanyAbbreviation": "數聯資安",
@@ -12457,7 +12457,7 @@
       "IssueShares": "20914390"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "7975",
       "CompanyName": "佳宸科技股份有限公司",
       "CompanyAbbreviation": "佳宸",
@@ -12491,7 +12491,7 @@
       "IssueShares": "18100000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "8058",
       "CompanyName": "耐特科技材料股份有限公司",
       "CompanyAbbreviation": "耐特",
@@ -12525,7 +12525,7 @@
       "IssueShares": "68800000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "8098",
       "CompanyName": "慶康科技股份有限公司",
       "CompanyAbbreviation": "慶康科技",
@@ -12559,7 +12559,7 @@
       "IssueShares": "13235175"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "8119",
       "CompanyName": "公信電子股份有限公司",
       "CompanyAbbreviation": "公信",
@@ -12593,7 +12593,7 @@
       "IssueShares": "63661599"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "8244",
       "CompanyName": "大椽股份有限公司",
       "CompanyAbbreviation": "DIGITIMES",
@@ -12627,7 +12627,7 @@
       "IssueShares": "28354000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "8298",
       "CompanyName": "威睿科技股份有限公司",
       "CompanyAbbreviation": "威睿",
@@ -12661,7 +12661,7 @@
       "IssueShares": "25632015"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "8329",
       "CompanyName": "臺灣電視事業股份有限公司",
       "CompanyAbbreviation": "台視",
@@ -12695,7 +12695,7 @@
       "IssueShares": "280578115"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "8345",
       "CompanyName": "超秦企業股份有限公司",
       "CompanyAbbreviation": "超秦",
@@ -12729,7 +12729,7 @@
       "IssueShares": "60008000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "8359",
       "CompanyName": "錢櫃企業股份有限公司",
       "CompanyAbbreviation": "錢櫃",
@@ -12763,7 +12763,7 @@
       "IssueShares": "136500000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "8458",
       "CompanyName": "影一製作所股份有限公司",
       "CompanyAbbreviation": "影一",
@@ -12797,7 +12797,7 @@
       "IssueShares": "35850000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "8999",
       "CompanyName": "台灣積層工業股份有限公司",
       "CompanyAbbreviation": "台灣積層",
@@ -12831,7 +12831,7 @@
       "IssueShares": "36000000"
     },
     {
-      "Date": "1151204",
+      "Date": "1151207",
       "SecuritiesCompanyCode": "9957",
       "CompanyName": "燁聯鋼鐵股份有限公司",
       "CompanyAbbreviation": "燁聯",

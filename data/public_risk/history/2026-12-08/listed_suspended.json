@@ -1,0 +1,26 @@
+{
+  "generated_at_taipei": "2026-12-08T16:07:53.002650+08:00",
+  "feed": "listed_suspended",
+  "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWTAWU",
+  "retrieved_at": "2026-12-08T16:08:46.213833+08:00",
+  "status": "received_not_coverage_verified",
+  "http_status": 200,
+  "content_type": "application/json",
+  "bytes": 170,
+  "sha256": "14ee8e4457fbc9e9c69635cc576a3341dec33159138721ddaf98ec0da7327f3d",
+  "row_count": 1,
+  "source_date": null,
+  "issue": "date_not_proven_in_response",
+  "rows_received": 1,
+  "rows": [
+    {
+      "Number": "1",
+      "Code": "2314",
+      "Name": "台揚",
+      "TradingHaltDate": "1151110",
+      "TradingHaltTime": "080000",
+      "TradingResumptionDate": "1151111",
+      "TradingResumptionTime": "080000"
+    }
+  ]
+}

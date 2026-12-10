@@ -1,8 +1,8 @@
 {
-  "generated_at_taipei": "2026-12-10T18:30:38.295608+08:00",
+  "generated_at_taipei": "2026-12-10T19:14:14.936206+08:00",
   "feed": "listed_mops",
   "url": "https://mopsfin.twse.com.tw/opendata/t187ap04_L.csv",
-  "retrieved_at": "2026-12-10T18:32:01.069568+08:00",
+  "retrieved_at": "2026-12-10T19:14:39.309201+08:00",
   "status": "received_not_coverage_verified",
   "http_status": 200,
   "content_type": "text/csv",

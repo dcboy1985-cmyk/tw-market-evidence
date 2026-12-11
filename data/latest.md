@@ -1,6 +1,6 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-11T19:37:35.063990+08:00
+產生時間（台北）：2026-12-11T19:59:27.987382+08:00
 資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
@@ -90,7 +90,7 @@
 |---|---|---|---:|---|
 | twse_stocks | ok | 2026-12-11 | 1687 | https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261211&type=ALLBUT0999&response=json |
 | twse_index | ok | 2026-12-11 | 9 | https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261211&response=json |
-| twse_institutional | ok | 2026-12-11 | 1358 | https://www.twse.com.tw/rwd/zh/fund/T86?date=20261211&selectType=ALLBUT0999&response=json |
+| twse_institutional | ok | 2026-12-11 | 1361 | https://www.twse.com.tw/rwd/zh/fund/T86?date=20261211&selectType=ALLBUT0999&response=json |
 | twse_margin | ok | 2026-12-10 | 1323 | https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261210&selectType=ALL&response=json |
 | taifex_futures | ok | 2026-12-11 | 6 | https://www.taifex.com.tw/cht/3/futDailyMarketReport |
 | taifex_put_call | ok | 2026-12-11 | 1 | https://www.taifex.com.tw/cht/3/pcRatio |

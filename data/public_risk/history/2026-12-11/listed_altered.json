@@ -1,0 +1,67 @@
+{
+  "generated_at_taipei": "2026-12-11T19:37:35.063990+08:00",
+  "feed": "listed_altered",
+  "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT85U",
+  "retrieved_at": "2026-12-11T19:38:01.233664+08:00",
+  "status": "received_not_coverage_verified",
+  "http_status": 200,
+  "content_type": "application/json",
+  "bytes": 681,
+  "sha256": "af1dfe80a8f69d596fbd018a8bd44b0ae80eaf6689bf1f0c14707c494729920b",
+  "row_count": 10,
+  "source_date": null,
+  "issue": "date_not_proven_in_response",
+  "rows_received": 10,
+  "rows": [
+    {
+      "Code": "1213",
+      "Name": "大飲",
+      "PeriodicCallAuctionTrading": "  "
+    },
+    {
+      "Code": "1538",
+      "Name": "正峰",
+      "PeriodicCallAuctionTrading": "  "
+    },
+    {
+      "Code": "2314",
+      "Name": "台揚",
+      "PeriodicCallAuctionTrading": "**"
+    },
+    {
+      "Code": "2321",
+      "Name": "東訊",
+      "PeriodicCallAuctionTrading": "  "
+    },
+    {
+      "Code": "2424",
+      "Name": "隴華",
+      "PeriodicCallAuctionTrading": "  "
+    },
+    {
+      "Code": "3593",
+      "Name": "力銘",
+      "PeriodicCallAuctionTrading": "**"
+    },
+    {
+      "Code": "4943",
+      "Name": "康控-KY",
+      "PeriodicCallAuctionTrading": "**"
+    },
+    {
+      "Code": "6225",
+      "Name": "天瀚",
+      "PeriodicCallAuctionTrading": "  "
+    },
+    {
+      "Code": "8101",
+      "Name": "華冠",
+      "PeriodicCallAuctionTrading": "  "
+    },
+    {
+      "Code": "9110",
+      "Name": "越南控-DR",
+      "PeriodicCallAuctionTrading": "  "
+    }
+  ]
+}

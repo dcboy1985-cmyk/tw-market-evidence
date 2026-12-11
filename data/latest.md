@@ -1,6 +1,6 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-11T09:33:34.836268+08:00
+產生時間（台北）：2026-12-11T15:15:53.401898+08:00
 資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
@@ -17,13 +17,13 @@
 - 3481：收盤 33.75 TWD，資料日 2026-12-10；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
 - 台指期 一般 202612：開39638.0／高39736.0／低38668.0／收38930.0，資料歸屬日 2026-12-10（夜盤結束時刻未獨立證實）；來源：https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryDate=2026%2F12%2F10&commodity_id=TX&MarketCode=0
 - dow：49148.58984375，資料日 2026-12-10，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- ewt：87.87000274658203，資料日 2026-12-09，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- ewt：83.19999694824219，資料日 2026-12-10，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 - nasdaq：23334.33984375，資料日 2026-12-10，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq100：25980.1171875，資料日 2026-12-10，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nvidia：132.82000732421875，資料日 2026-12-09，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sox：8794.9453125，資料日 2026-12-10，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq100：25980.119140625，資料日 2026-12-10，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nvidia：125.56999969482422，資料日 2026-12-10，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sox：8794.9501953125，資料日 2026-12-10，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 - sp500：7046.56982421875，資料日 2026-12-10，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- tsm_adr：341.42999267578125，資料日 2026-12-09，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- tsm_adr：324.260009765625，資料日 2026-12-10，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 
 ## 期交所Put/Call比率（成交量與未平倉量分開）
 
@@ -32,7 +32,7 @@
 
 ## 台指期外資及陸資未平倉（口數）
 
-- 2026-12-10 外資台股期貨淨未平倉：-100,001口（多 9,739，空 109,740），來源 https://www.taifex.com.tw/cht/3/futContractsDate；不能等同單月口數或現貨買賣超。
+- 2026-12-10 外資台股期貨淨未平倉：-100,001口（多 9,739，空 109,740），來源 https://www.taifex.com.tw/cht/3/futContractsDate?queryDate=2026%2F12%2F10；不能等同單月口數或現貨買賣超。
 
 ## 關注股票與ETF T86 法人逐檔買賣超
 
@@ -64,11 +64,11 @@
 
 | ETF | 顯示日期/時間 | 市價/揭露價 | 盤中估計淨值 | 估計折溢價 | 前一營業日NAV數值（日期未證明） | 同日正式NAV |
 |---|---|---:|---:|---:|---:|---|
-| 0056 | 2026-12-11 09:33:30 | 45.260 | 45.170 | 0.199% | 46.660 | **仍缺** |
-| 00878 | 2026-12-11 09:33:29 | 27.800 | 27.710 | 0.325% | 28.380 | **仍缺** |
-| 00918 | 2026-12-11 09:33:42 | 28.920 | 28.800 | 0.417% | 29.400 | **仍缺** |
-| 00922 | 2026-12-11 09:33:29 | 31.570 | 31.590 | -0.063% | 33.140 | **仍缺** |
-| 00929 | 2026-12-11 09:33:38 | 22.350 | 22.250 | 0.449% | 23.130 | **仍缺** |
+| 0056 | 2026-12-11 13:30:45 | 45.000 | 44.810 | 0.424% | 46.660 | **仍缺** |
+| 00878 | 2026-12-11 15:16:22 | 27.500 | 27.380 | 0.438% | 28.380 | **仍缺** |
+| 00918 | 2026-12-11 15:16:37 | 28.600 | 28.490 | 0.386% | 29.400 | **仍缺** |
+| 00922 | 2026-12-11 15:16:22 | 31.250 | 31.290 | -0.128% | 33.140 | **仍缺** |
+| 00929 | 2026-12-11 15:16:39 | 22.130 | 22.110 | 0.090% | 23.130 | **仍缺** |
 來源：https://mis.twse.com.tw/stock/data/all_etf.txt。欄位 f 是**估計淨值**；h 是**上一營業日淨值**，並非該顯示日期的正式NAV。
 
 ## ETF原始參考入口
@@ -94,7 +94,7 @@
 | twse_margin | ok | 2026-12-10 | 1323 | https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261210&selectType=ALL&response=json |
 | taifex_futures | ok | 2026-12-10 | 6 | https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryDate=2026%2F12%2F10&commodity_id=TX&MarketCode=0 |
 | taifex_put_call | ok | 2026-12-10 | 1 | https://www.taifex.com.tw/cht/3/pcRatio |
-| taifex_institutional | ok | 2026-12-10 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate |
+| taifex_institutional | ok | 2026-12-10 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate?queryDate=2026%2F12%2F10 |
 | tpex_stocks | ok | 2026-12-10 | 1023 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
 | twse_mis_etf | ok | 未證實 | 375 | https://mis.twse.com.tw/stock/data/all_etf.txt |
 | sitca_formal_nav | ok | 2026-12-10 | 4504 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
@@ -104,9 +104,9 @@
 | us_dow | ok | 2026-12-10 | 4 | https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&range=7d |
 | us_nasdaq100 | ok | 2026-12-10 | 4 | https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?interval=1d&range=7d |
 | us_sox | ok | 2026-12-10 | 4 | https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?interval=1d&range=7d |
-| us_tsm_adr | ok | 2026-12-09 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/TSM?interval=1d&range=7d |
-| us_nvidia | ok | 2026-12-09 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&range=7d |
-| us_ewt | ok | 2026-12-09 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/EWT?interval=1d&range=7d |
+| us_tsm_adr | ok | 2026-12-10 | 4 | https://query1.finance.yahoo.com/v8/finance/chart/TSM?interval=1d&range=7d |
+| us_nvidia | ok | 2026-12-10 | 4 | https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&range=7d |
+| us_ewt | ok | 2026-12-10 | 4 | https://query1.finance.yahoo.com/v8/finance/chart/EWT?interval=1d&range=7d |
 
 ## 使用限制
 

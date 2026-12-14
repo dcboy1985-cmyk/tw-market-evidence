@@ -1,6 +1,6 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-14T18:02:08.195310+08:00
+產生時間（台北）：2026-12-14T18:39:06.716982+08:00
 資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
@@ -56,6 +56,7 @@
 | 00878 | 2026-12-14 | 27.470 | 27.3900 | +0.292% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
 | 00918 | 2026-12-14 | 28.570 | 28.5000 | +0.246% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
 | 00922 | 2026-12-14 | 31.520 | 31.5700 | -0.158% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
+| 00929 | 2026-12-14 | 22.100 | 22.0400 | +0.272% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
 
 央行銀行間USD/TWD收盤：33.040（2026-12-14）
 
@@ -96,7 +97,7 @@
 | taifex_institutional | ok | 2026-12-14 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate |
 | tpex_stocks | ok | 2026-12-14 | 1023 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
 | twse_mis_etf | ok | 未證實 | 368 | https://mis.twse.com.tw/stock/data/all_etf.txt |
-| sitca_formal_nav | ok | 2026-12-14 | 3629 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
+| sitca_formal_nav | ok | 2026-12-14 | 4325 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
 | cbc_usd_twd | ok | 2026-12-14 | 4708 | https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day |
 | us_sp500 | ok | 2026-12-11 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |
 | us_nasdaq | ok | 2026-12-11 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=7d |

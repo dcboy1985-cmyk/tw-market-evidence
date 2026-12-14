@@ -1,8 +1,8 @@
 {
-  "generated_at_taipei": "2026-12-14T18:02:08.195310+08:00",
+  "generated_at_taipei": "2026-12-14T18:39:06.716982+08:00",
   "feed": "otc_quotes",
   "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
-  "retrieved_at": "2026-12-14T18:03:33.797562+08:00",
+  "retrieved_at": "2026-12-14T18:40:10.059532+08:00",
   "status": "received_not_coverage_verified",
   "http_status": 200,
   "content_type": "application/json",

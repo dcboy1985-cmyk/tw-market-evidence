@@ -1,6 +1,6 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-15T19:38:42.312803+08:00
+產生時間（台北）：2026-12-16T00:04:55.771186+08:00
 資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
@@ -16,14 +16,14 @@
 - 2330：收盤 2,000.00 TWD，資料日 2026-12-15；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261215&type=ALLBUT0999&response=json
 - 3481：收盤 29.05 TWD，資料日 2026-12-15；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261215&type=ALLBUT0999&response=json
 - 台指期 一般 202612：開36731.0／高36786.0／低35966.0／收35967.0，資料歸屬日 2026-12-15（夜盤結束時刻未獨立證實）；來源：https://www.taifex.com.tw/cht/3/futDailyMarketReport
-- dow：48499.55078125，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- ewt：80.56999969482422，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq：23308.75，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq100：25951.630859375，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nvidia：123.62000274658203，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sox：8886.080078125，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sp500：6984.580078125，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- tsm_adr：323.20001220703125，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- dow：48029.41015625，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- ewt：71.38999938964844，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq：23308.814453125，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq100：25976.271484375，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nvidia：121.42500305175781，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sox：8957.9521484375，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sp500：6952.02001953125，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- tsm_adr：319.2950134277344，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 
 ## 期交所Put/Call比率（成交量與未平倉量分開）
 
@@ -44,7 +44,7 @@
 | 00918 | 2026-12-15 | 1,297,544 | 0 | -47,496,845 | -3,000 | -47,493,845 | 通過 |
 | 00922 | 2026-12-15 | -1,632,330 | 0 | -1,499,736 | -3,609 | -1,496,127 | 通過 |
 | 00929 | 2026-12-15 | -987,571 | 0 | -24,765,403 | -50,000 | -24,715,403 | 通過 |
-| 2330 | 2026-12-15 | -9,501,813 | -1,144,200 | 1,754,578 | 10,150 | 1,744,428 | 通過 |
+| 2330 | 2026-12-15 | -9,501,813 | -1,110,874 | 1,754,578 | 10,150 | 1,744,428 | 通過 |
 | 3481 | 2026-12-15 | 1,810,048 | -120,000 | 1,262,607 | 756,000 | 506,607 | 通過 |
 單位為「股」，**不是億元**；不能用收盤價乘淨股數冒充三大法人當日買賣超金額。
 
@@ -90,23 +90,23 @@
 |---|---|---|---:|---|
 | twse_stocks | ok | 2026-12-15 | 1692 | https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261215&type=ALLBUT0999&response=json |
 | twse_index | ok | 2026-12-15 | 11 | https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261215&response=json |
-| twse_institutional | ok | 2026-12-15 | 1332 | https://www.twse.com.tw/rwd/zh/fund/T86?date=20261215&selectType=ALLBUT0999&response=json |
-| twse_margin | ok | 2026-12-14 | 1323 | https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261214&selectType=ALL&response=json |
+| twse_institutional | ok | 2026-12-15 | 1335 | https://www.twse.com.tw/rwd/zh/fund/T86?date=20261215&selectType=ALLBUT0999&response=json |
+| twse_margin | ok | 2026-12-15 | 1324 | https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261215&selectType=ALL&response=json |
 | taifex_futures | ok | 2026-12-15 | 6 | https://www.taifex.com.tw/cht/3/futDailyMarketReport |
 | taifex_put_call | ok | 2026-12-15 | 1 | https://www.taifex.com.tw/cht/3/pcRatio |
 | taifex_institutional | ok | 2026-12-15 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate |
 | tpex_stocks | ok | 2026-12-15 | 1024 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
 | twse_mis_etf | ok | 未證實 | 367 | https://mis.twse.com.tw/stock/data/all_etf.txt |
-| sitca_formal_nav | ok | 2026-12-15 | 4182 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
+| sitca_formal_nav | ok | 2026-12-15 | 4507 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
 | cbc_usd_twd | ok | 2026-12-15 | 4709 | https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day |
-| us_sp500 | ok | 2026-12-14 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |
-| us_nasdaq | ok | 2026-12-14 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=7d |
-| us_dow | ok | 2026-12-14 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&range=7d |
-| us_nasdaq100 | ok | 2026-12-14 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?interval=1d&range=7d |
-| us_sox | ok | 2026-12-14 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?interval=1d&range=7d |
-| us_tsm_adr | ok | 2026-12-14 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/TSM?interval=1d&range=7d |
-| us_nvidia | ok | 2026-12-14 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&range=7d |
-| us_ewt | ok | 2026-12-14 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/EWT?interval=1d&range=7d |
+| us_sp500 | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |
+| us_nasdaq | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=7d |
+| us_dow | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&range=7d |
+| us_nasdaq100 | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?interval=1d&range=7d |
+| us_sox | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?interval=1d&range=7d |
+| us_tsm_adr | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/TSM?interval=1d&range=7d |
+| us_nvidia | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&range=7d |
+| us_ewt | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/EWT?interval=1d&range=7d |
 
 ## 使用限制
 

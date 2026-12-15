@@ -1,6 +1,6 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-16T00:04:55.771186+08:00
+產生時間（台北）：2026-12-16T00:41:44.430515+08:00
 資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
@@ -16,14 +16,14 @@
 - 2330：收盤 2,000.00 TWD，資料日 2026-12-15；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261215&type=ALLBUT0999&response=json
 - 3481：收盤 29.05 TWD，資料日 2026-12-15；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261215&type=ALLBUT0999&response=json
 - 台指期 一般 202612：開36731.0／高36786.0／低35966.0／收35967.0，資料歸屬日 2026-12-15（夜盤結束時刻未獨立證實）；來源：https://www.taifex.com.tw/cht/3/futDailyMarketReport
-- dow：48029.41015625，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- ewt：71.38999938964844，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq：23308.814453125，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq100：25976.271484375，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nvidia：121.42500305175781，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sox：8957.9521484375，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sp500：6952.02001953125，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- tsm_adr：319.2950134277344，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- dow：47964.98046875，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- ewt：71.46499633789062，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq：23321.919921875，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq100：25988.814453125，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nvidia：121.07980346679688，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sox：8955.7744140625，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sp500：6946.60009765625，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- tsm_adr：320.45001220703125，資料日 2026-12-15，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 
 ## 期交所Put/Call比率（成交量與未平倉量分開）
 

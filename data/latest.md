@@ -1,6 +1,6 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-16T11:43:53.712683+08:00
+產生時間（台北）：2026-12-16T15:08:10.683618+08:00
 資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
@@ -16,13 +16,13 @@
 - 2330：收盤 2,000.00 TWD，資料日 2026-12-15；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
 - 3481：收盤 29.05 TWD，資料日 2026-12-15；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
 - 台指期 一般 202612：開36731.0／高36786.0／低35966.0／收35967.0，資料歸屬日 2026-12-15（夜盤結束時刻未獨立證實）；來源：https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryDate=2026%2F12%2F15&commodity_id=TX&MarketCode=0
-- dow：47713.51171875，資料日 2026-12-15，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- dow：48499.55078125，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 - ewt：80.56999969482422，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq：23106.427734375，資料日 2026-12-15，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq100：25728.478515625，資料日 2026-12-15，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq：23308.75，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq100：25951.630859375，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 - nvidia：123.62000274658203，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sox：8840.1865234375，資料日 2026-12-15，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sp500：6893.4599609375，資料日 2026-12-15，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sox：8886.080078125，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sp500：6984.580078125，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 - tsm_adr：323.20001220703125，資料日 2026-12-14，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 
 ## 期交所Put/Call比率（成交量與未平倉量分開）
@@ -32,7 +32,7 @@
 
 ## 台指期外資及陸資未平倉（口數）
 
-- 2026-12-15 外資台股期貨淨未平倉：-93,429口（多 13,557，空 106,986），來源 https://www.taifex.com.tw/cht/3/futContractsDate；不能等同單月口數或現貨買賣超。
+- 2026-12-15 外資台股期貨淨未平倉：-93,429口（多 13,557，空 106,986），來源 https://www.taifex.com.tw/cht/3/futContractsDate?queryDate=2026%2F12%2F15；不能等同單月口數或現貨買賣超。
 
 ## 關注股票與ETF T86 法人逐檔買賣超
 
@@ -64,11 +64,11 @@
 
 | ETF | 顯示日期/時間 | 市價/揭露價 | 盤中估計淨值 | 估計折溢價 | 前一營業日NAV數值（日期未證明） | 同日正式NAV |
 |---|---|---:|---:|---:|---:|---|
-| 0056 | 2026-12-16 11:43:45 | 43.620 | 43.550 | 0.161% | 43.120 | **仍缺** |
-| 00878 | 2026-12-16 11:43:31 | 27.080 | 26.960 | 0.445% | 26.740 | **仍缺** |
-| 00918 | 2026-12-16 11:43:24 | 28.130 | 28.030 | 0.357% | 27.780 | **仍缺** |
-| 00922 | 2026-12-16 11:43:31 | 31.330 | 31.350 | -0.064% | 30.730 | **仍缺** |
-| 00929 | 2026-12-16 11:43:30 | 22.280 | 22.230 | 0.225% | 21.660 | **仍缺** |
+| 0056 | 2026-12-16 13:31:00 | 44.170 | 43.920 | 0.569% | 43.120 | **仍缺** |
+| 00878 | 2026-12-16 15:15:06 | 27.230 | 27.140 | 0.332% | 26.740 | **仍缺** |
+| 00918 | 2026-12-16 15:14:59 | 28.330 | 28.230 | 0.354% | 27.780 | **仍缺** |
+| 00922 | 2026-12-16 15:15:06 | 31.500 | 31.460 | 0.127% | 30.730 | **仍缺** |
+| 00929 | 2026-12-16 15:15:02 | 22.420 | 22.310 | 0.493% | 21.660 | **仍缺** |
 來源：https://mis.twse.com.tw/stock/data/all_etf.txt。欄位 f 是**估計淨值**；h 是**上一營業日淨值**，並非該顯示日期的正式NAV。
 
 ## ETF原始參考入口
@@ -94,16 +94,16 @@
 | twse_margin | ok | 2026-12-15 | 1324 | https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261215&selectType=ALL&response=json |
 | taifex_futures | ok | 2026-12-15 | 6 | https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryDate=2026%2F12%2F15&commodity_id=TX&MarketCode=0 |
 | taifex_put_call | ok | 2026-12-15 | 1 | https://www.taifex.com.tw/cht/3/pcRatio |
-| taifex_institutional | ok | 2026-12-15 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate |
+| taifex_institutional | ok | 2026-12-15 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate?queryDate=2026%2F12%2F15 |
 | tpex_stocks | ok | 2026-12-15 | 1024 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
 | twse_mis_etf | ok | 未證實 | 376 | https://mis.twse.com.tw/stock/data/all_etf.txt |
 | sitca_formal_nav | ok | 2026-12-15 | 4507 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
 | cbc_usd_twd | ok | 2026-12-15 | 4709 | https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day |
-| us_sp500 | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |
-| us_nasdaq | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=7d |
-| us_dow | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&range=7d |
-| us_nasdaq100 | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?interval=1d&range=7d |
-| us_sox | ok | 2026-12-15 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?interval=1d&range=7d |
+| us_sp500 | ok | 2026-12-14 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |
+| us_nasdaq | ok | 2026-12-14 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=7d |
+| us_dow | ok | 2026-12-14 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&range=7d |
+| us_nasdaq100 | ok | 2026-12-14 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?interval=1d&range=7d |
+| us_sox | ok | 2026-12-14 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?interval=1d&range=7d |
 | us_tsm_adr | ok | 2026-12-14 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/TSM?interval=1d&range=7d |
 | us_nvidia | ok | 2026-12-14 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&range=7d |
 | us_ewt | ok | 2026-12-14 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/EWT?interval=1d&range=7d |

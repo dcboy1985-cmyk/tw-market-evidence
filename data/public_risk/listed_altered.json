@@ -1,17 +1,17 @@
 {
-  "generated_at_taipei": "2026-12-18T23:00:27.110318+08:00",
+  "generated_at_taipei": "2026-12-22T23:53:14.364036+08:00",
   "feed": "listed_altered",
   "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT85U",
-  "retrieved_at": "2026-12-18T23:01:02.001913+08:00",
+  "retrieved_at": "2026-12-22T23:54:06.197446+08:00",
   "status": "received_not_coverage_verified",
   "http_status": 200,
   "content_type": "application/json",
-  "bytes": 681,
-  "sha256": "af1dfe80a8f69d596fbd018a8bd44b0ae80eaf6689bf1f0c14707c494729920b",
-  "row_count": 10,
+  "bytes": 614,
+  "sha256": "b29c9bf0d98c219533b17052d9926f03db2624db20c69c72b436bce2747775e9",
+  "row_count": 9,
   "source_date": null,
   "issue": "date_not_proven_in_response",
-  "rows_received": 10,
+  "rows_received": 9,
   "rows": [
     {
       "Code": "1213",
@@ -22,11 +22,6 @@
       "Code": "1538",
       "Name": "正峰",
       "PeriodicCallAuctionTrading": "  "
-    },
-    {
-      "Code": "2314",
-      "Name": "台揚",
-      "PeriodicCallAuctionTrading": "**"
     },
     {
       "Code": "2321",

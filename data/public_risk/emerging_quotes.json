@@ -1,8 +1,8 @@
 {
-  "generated_at_taipei": "2026-12-24T23:42:35.793313+08:00",
+  "generated_at_taipei": "2026-12-25T23:44:12.039102+08:00",
   "feed": "emerging_quotes",
   "url": "https://www.tpex.org.tw/web/emergingstock/lateststats/new_dl.php",
-  "retrieved_at": "2026-12-24T23:42:56.679021+08:00",
+  "retrieved_at": "2026-12-25T23:45:00.622362+08:00",
   "status": "received_not_coverage_verified",
   "http_status": 200,
   "content_type": "application/csv;charset=utf-8",

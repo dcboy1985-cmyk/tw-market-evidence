@@ -1,8 +1,8 @@
 {
-  "generated_at_taipei": "2026-12-24T23:42:35.793313+08:00",
+  "generated_at_taipei": "2026-12-25T23:44:12.039102+08:00",
   "feed": "otc_altered",
   "url": "https://www.tpex.org.tw/web/stock/aftertrading/cmode/chtm_result.php?l=zh-tw&o=data",
-  "retrieved_at": "2026-12-24T23:42:56.537169+08:00",
+  "retrieved_at": "2026-12-25T23:45:00.437576+08:00",
   "status": "received_not_coverage_verified",
   "http_status": 200,
   "content_type": "application/csv;charset=utf-8",

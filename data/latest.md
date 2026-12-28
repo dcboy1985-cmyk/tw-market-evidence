@@ -1,7 +1,7 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-28T10:14:03.675446+08:00
-資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
+產生時間（台北）：2026-12-28T10:46:42.467768+08:00
+資料完整性：**partial**；來源基本日期/連線檢查 18/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
 ## 正式已核實的欄位（以實際資料日期為準）
@@ -59,11 +59,11 @@
 
 | ETF | 顯示日期/時間 | 市價/揭露價 | 盤中估計淨值 | 估計折溢價 | 前一營業日NAV數值（日期未證明） | 同日正式NAV |
 |---|---|---:|---:|---:|---:|---|
-| 0056 | 2026-12-28 10:13:45 | 44.410 | 44.340 | 0.158% | 44.820 | **仍缺** |
-| 00878 | 2026-12-28 10:13:46 | 27.500 | 27.420 | 0.292% | 27.720 | **仍缺** |
-| 00918 | 2026-12-28 10:13:37 | 27.520 | 27.470 | 0.182% | 27.760 | **仍缺** |
-| 00922 | 2026-12-28 10:13:46 | 32.150 | 32.110 | 0.125% | 32.340 | **仍缺** |
-| 00929 | 2026-12-28 10:13:44 | 22.670 | 22.630 | 0.177% | 23.050 | **仍缺** |
+| 0056 | 2026-12-28 10:46:00 | 44.710 | 44.660 | 0.112% | 44.820 | **仍缺** |
+| 00878 | 2026-12-28 10:46:32 | 27.650 | 27.610 | 0.145% | 27.720 | **仍缺** |
+| 00918 | 2026-12-28 10:46:38 | 27.700 | 27.650 | 0.181% | 27.760 | **仍缺** |
+| 00922 | 2026-12-28 10:46:32 | 32.410 | 32.400 | 0.031% | 32.340 | **仍缺** |
+| 00929 | 2026-12-28 10:46:42 | 22.930 | 22.910 | 0.087% | 23.050 | **仍缺** |
 來源：https://mis.twse.com.tw/stock/data/all_etf.txt。欄位 f 是**估計淨值**；h 是**上一營業日淨值**，並非該顯示日期的正式NAV。
 
 ## ETF原始參考入口
@@ -78,6 +78,7 @@
 
 ## 未完成及來源錯誤（保留錯誤證據）
 
+- tpex_stocks: error，TimeoutError: The read operation timed out；https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes
 
 ## 來源驗收清單
 
@@ -90,7 +91,7 @@
 | taifex_futures | ok | 2026-12-24 | 2159 | https://openapi.taifex.com.tw/v1/DailyMarketReportFut |
 | taifex_put_call | ok | 2026-12-24 | 19 | https://openapi.taifex.com.tw/v1/PutCallRatio |
 | taifex_institutional | ok | 2026-12-24 | 66 | https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate |
-| tpex_stocks | ok | 2026-12-24 | 1024 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
+| tpex_stocks | error | 未證實 | 0 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
 | twse_mis_etf | ok | 未證實 | 376 | https://mis.twse.com.tw/stock/data/all_etf.txt |
 | sitca_formal_nav | ok | 2026-12-24 | 4503 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
 | cbc_usd_twd | ok | 2026-12-24 | 0 | https://www.cbc.gov.tw/tw/lp-645-1-1-60.html |

@@ -1,7 +1,7 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-29T07:56:33.538704+08:00
-資料完整性：**partial**；來源基本日期/連線檢查 18/19（不等於P0驗收）
+產生時間（台北）：2026-12-29T12:15:10.837552+08:00
+資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
 ## 正式已核實的欄位（以實際資料日期為準）
@@ -50,7 +50,13 @@
 
 ## 五檔ETF正式NAV與同日收盤折溢價（政府公開資料）
 
-目前沒有任何與收盤價同日、幣別及基金代碼經核對的正式NAV；不可用iNAV替代。
+| ETF | NAV日期 | 收盤價 | 正式淨值 | 正式折溢價 | 原始網址 |
+|---|---|---:|---:|---:|---|
+| 0056 | 2026-12-28 | 44.660 | 44.5600 | +0.224% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
+| 00878 | 2026-12-28 | 27.620 | 27.6000 | +0.072% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
+| 00918 | 2026-12-28 | 27.640 | 27.6200 | +0.072% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
+| 00922 | 2026-12-28 | 32.210 | 32.2200 | -0.031% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
+| 00929 | 2026-12-28 | 22.940 | 22.9400 | +0.000% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
 
 央行銀行間USD/TWD收盤：33.031（2026-12-28）
 
@@ -58,11 +64,11 @@
 
 | ETF | 顯示日期/時間 | 市價/揭露價 | 盤中估計淨值 | 估計折溢價 | 前一營業日NAV數值（日期未證明） | 同日正式NAV |
 |---|---|---:|---:|---:|---:|---|
-| 0056 | 2026-12-28 13:31:00 | 44.660 | 44.550 | 0.247% | 44.820 | **仍缺** |
-| 00878 | 2026-12-28 16:59:55 | 27.620 | 27.600 | 0.072% | 27.720 | **仍缺** |
-| 00918 | 2026-12-28 16:59:50 | 27.640 | 27.620 | 0.072% | 27.760 | **仍缺** |
-| 00922 | 2026-12-28 16:59:55 | 32.210 | 32.220 | -0.031% | 32.340 | **仍缺** |
-| 00929 | 2026-12-28 16:59:55 | 22.940 | 22.990 | -0.217% | 23.050 | **仍缺** |
+| 0056 | 2026-12-29 12:15:00 | 45.510 | 45.570 | -0.132% | 44.560 | **仍缺** |
+| 00878 | 2026-12-29 12:14:47 | 28.190 | 28.170 | 0.071% | 27.600 | **仍缺** |
+| 00918 | 2026-12-29 12:14:47 | 27.880 | 27.900 | -0.072% | 27.620 | **仍缺** |
+| 00922 | 2026-12-29 12:14:47 | 32.980 | 32.960 | 0.061% | 32.220 | **仍缺** |
+| 00929 | 2026-12-29 12:14:52 | 23.310 | 23.340 | -0.129% | 22.940 | **仍缺** |
 來源：https://mis.twse.com.tw/stock/data/all_etf.txt。欄位 f 是**估計淨值**；h 是**上一營業日淨值**，並非該顯示日期的正式NAV。
 
 ## ETF原始參考入口
@@ -77,7 +83,6 @@
 
 ## 未完成及來源錯誤（保留錯誤證據）
 
-- sitca_formal_nav: error，URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>；https://members.sitca.org.tw/OPF/K0000/files/F/03/nav.csv
 
 ## 來源驗收清單
 
@@ -91,8 +96,8 @@
 | taifex_put_call | ok | 2026-12-28 | 1 | https://www.taifex.com.tw/cht/3/pcRatio |
 | taifex_institutional | ok | 2026-12-28 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate |
 | tpex_stocks | ok | 2026-12-28 | 1025 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
-| twse_mis_etf | ok | 未證實 | 367 | https://mis.twse.com.tw/stock/data/all_etf.txt |
-| sitca_formal_nav | error | 未證實 | 0 | https://members.sitca.org.tw/OPF/K0000/files/F/03/nav.csv |
+| twse_mis_etf | ok | 未證實 | 376 | https://mis.twse.com.tw/stock/data/all_etf.txt |
+| sitca_formal_nav | ok | 2026-12-28 | 4344 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
 | cbc_usd_twd | ok | 2026-12-28 | 4717 | https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day |
 | us_sp500 | ok | 2026-12-28 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |
 | us_nasdaq | ok | 2026-12-28 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=7d |

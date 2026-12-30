@@ -1,12 +1,12 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-30T05:28:49.138597+08:00
+產生時間（台北）：2026-12-30T10:47:29.275173+08:00
 資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
 ## 正式已核實的欄位（以實際資料日期為準）
 
-- 加權指數：38,774.44，資料日 2026-12-29；來源：https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261229&response=json
+- 加權指數：38,774.44，資料日 2026-12-29；來源：https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK
 - 0056：收盤 45.62 TWD，資料日 2026-12-29；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
 - 00701：收盤 37.24 TWD，資料日 2026-12-29；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
 - 00878：收盤 28.27 TWD，資料日 2026-12-29；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
@@ -64,11 +64,11 @@
 
 | ETF | 顯示日期/時間 | 市價/揭露價 | 盤中估計淨值 | 估計折溢價 | 前一營業日NAV數值（日期未證明） | 同日正式NAV |
 |---|---|---:|---:|---:|---:|---|
-| 0056 | 2026-12-29 13:30:30 | 45.620 | 45.690 | -0.153% | 44.560 | **仍缺** |
-| 00878 | 2026-12-29 16:59:53 | 28.270 | 28.250 | 0.071% | 27.600 | **仍缺** |
-| 00918 | 2026-12-29 16:59:56 | 27.900 | 27.980 | -0.286% | 27.620 | **仍缺** |
-| 00922 | 2026-12-29 16:59:53 | 33.070 | 33.060 | 0.030% | 32.220 | **仍缺** |
-| 00929 | 2026-12-29 16:59:57 | 23.450 | 23.450 | 0.000% | 22.940 | **仍缺** |
+| 0056 | 2026-12-30 10:46:45 | 45.460 | 45.380 | 0.176% | 45.690 | **仍缺** |
+| 00878 | 2026-12-30 10:46:59 | 28.210 | 28.150 | 0.213% | 28.250 | **仍缺** |
+| 00918 | 2026-12-30 10:46:44 | 27.950 | 27.920 | 0.107% | 27.980 | **仍缺** |
+| 00922 | 2026-12-30 10:47:00 | 32.900 | 32.900 | 0.000% | 33.060 | **仍缺** |
+| 00929 | 2026-12-30 10:46:56 | 23.240 | 23.220 | 0.086% | 23.410 | **仍缺** |
 來源：https://mis.twse.com.tw/stock/data/all_etf.txt。欄位 f 是**估計淨值**；h 是**上一營業日淨值**，並非該顯示日期的正式NAV。
 
 ## ETF原始參考入口
@@ -89,14 +89,14 @@
 | 來源 | 狀態 | 原始資料日期 | 筆數 | 網址 |
 |---|---|---|---:|---|
 | twse_stocks | ok | 2026-12-29 | 1406 | https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL |
-| twse_index | ok | 2026-12-29 | 20 | https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261229&response=json |
+| twse_index | ok | 2026-12-29 | 20 | https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK |
 | twse_institutional | ok | 2026-12-29 | 1333 | https://www.twse.com.tw/rwd/zh/fund/T86?date=20261229&selectType=ALLBUT0999&response=json |
 | twse_margin | ok | 2026-12-29 | 1324 | https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261229&selectType=ALL&response=json |
 | taifex_futures | ok | 2026-12-29 | 6 | https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryDate=2026%2F12%2F29&commodity_id=TX&MarketCode=0 |
 | taifex_put_call | ok | 2026-12-29 | 1 | https://www.taifex.com.tw/cht/3/pcRatio |
 | taifex_institutional | ok | 2026-12-29 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate |
 | tpex_stocks | ok | 2026-12-29 | 1028 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
-| twse_mis_etf | ok | 未證實 | 367 | https://mis.twse.com.tw/stock/data/all_etf.txt |
+| twse_mis_etf | ok | 未證實 | 376 | https://mis.twse.com.tw/stock/data/all_etf.txt |
 | sitca_formal_nav | ok | 2026-12-29 | 4075 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
 | cbc_usd_twd | ok | 2026-12-29 | 4718 | https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day |
 | us_sp500 | ok | 2026-12-29 | 2 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |

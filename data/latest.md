@@ -1,29 +1,29 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2026-12-31T04:51:49.776122+08:00
+產生時間（台北）：2026-12-31T10:50:40.759675+08:00
 資料完整性：**partial**；來源基本日期/連線檢查 19/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
 ## 正式已核實的欄位（以實際資料日期為準）
 
-- 加權指數：39,075.91，資料日 2026-12-30；來源：https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261230&response=json
-- 0056：收盤 45.76 TWD，資料日 2026-12-30；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261230&type=ALLBUT0999&response=json
-- 00701：收盤 37.51 TWD，資料日 2026-12-30；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261230&type=ALLBUT0999&response=json
-- 00878：收盤 28.42 TWD，資料日 2026-12-30；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261230&type=ALLBUT0999&response=json
-- 00918：收盤 28.12 TWD，資料日 2026-12-30；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261230&type=ALLBUT0999&response=json
-- 00922：收盤 33.24 TWD，資料日 2026-12-30；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261230&type=ALLBUT0999&response=json
-- 00929：收盤 23.35 TWD，資料日 2026-12-30；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261230&type=ALLBUT0999&response=json
-- 2330：收盤 2,175.00 TWD，資料日 2026-12-30；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261230&type=ALLBUT0999&response=json
-- 3481：收盤 30.90 TWD，資料日 2026-12-30；來源：https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261230&type=ALLBUT0999&response=json
-- 台指期 一般 202701：開38856.0／高39329.0／低38580.0／收39205.0，資料歸屬日 2026-12-30（夜盤結束時刻未獨立證實）；來源：https://www.taifex.com.tw/cht/3/futDailyMarketReport
-- dow：49997.421875，資料日 2026-12-30，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- ewt：75.70899963378906，資料日 2026-12-30，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq：24718.1171875，資料日 2026-12-30，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq100：27544.5703125，資料日 2026-12-30，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nvidia：136.5850067138672，資料日 2026-12-30，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sox：9488.015625，資料日 2026-12-30，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sp500：7332.77001953125，資料日 2026-12-30，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- tsm_adr：341.864990234375，資料日 2026-12-30，intraday_not_final，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- 加權指數：39,075.91，資料日 2026-12-30；來源：https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK
+- 0056：收盤 45.76 TWD，資料日 2026-12-30；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
+- 00701：收盤 37.51 TWD，資料日 2026-12-30；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
+- 00878：收盤 28.42 TWD，資料日 2026-12-30；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
+- 00918：收盤 28.12 TWD，資料日 2026-12-30；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
+- 00922：收盤 33.24 TWD，資料日 2026-12-30；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
+- 00929：收盤 23.35 TWD，資料日 2026-12-30；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
+- 2330：收盤 2,175.00 TWD，資料日 2026-12-30；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
+- 3481：收盤 30.90 TWD，資料日 2026-12-30；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
+- 台指期 一般 202701：開38856.0／高39329.0／低38580.0／收39205.0，資料歸屬日 2026-12-30（夜盤結束時刻未獨立證實）；來源：https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryDate=2026%2F12%2F30&commodity_id=TX&MarketCode=0
+- dow：49962.51171875，資料日 2026-12-30，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- ewt：75.6500015258789，資料日 2026-12-30，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq：24729.818359375，資料日 2026-12-30，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq100：27555.18359375，資料日 2026-12-30，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nvidia：136.6699981689453，資料日 2026-12-30，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sox：9491.3505859375，資料日 2026-12-30，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sp500：7331.43994140625，資料日 2026-12-30，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- tsm_adr：341.3800048828125，資料日 2026-12-30，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 
 ## 期交所Put/Call比率（成交量與未平倉量分開）
 
@@ -64,11 +64,11 @@
 
 | ETF | 顯示日期/時間 | 市價/揭露價 | 盤中估計淨值 | 估計折溢價 | 前一營業日NAV數值（日期未證明） | 同日正式NAV |
 |---|---|---:|---:|---:|---:|---|
-| 0056 | 2026-12-30 13:30:45 | 45.760 | 45.750 | 0.022% | 45.690 | **仍缺** |
-| 00878 | 2026-12-30 16:59:53 | 28.420 | 28.340 | 0.282% | 28.250 | **仍缺** |
-| 00918 | 2026-12-30 16:59:57 | 28.120 | 28.150 | -0.107% | 27.980 | **仍缺** |
-| 00922 | 2026-12-30 16:59:53 | 33.240 | 33.280 | -0.120% | 33.060 | **仍缺** |
-| 00929 | 2026-12-30 16:59:59 | 23.350 | 23.290 | 0.258% | 23.410 | **仍缺** |
+| 0056 | 2026-12-31 10:50:15 | 45.390 | 45.300 | 0.199% | 45.750 | **仍缺** |
+| 00878 | 2026-12-31 10:50:15 | 28.260 | 28.190 | 0.248% | 28.340 | **仍缺** |
+| 00918 | 2026-12-31 10:50:05 | 27.960 | 27.850 | 0.395% | 28.150 | **仍缺** |
+| 00922 | 2026-12-31 10:50:15 | 33.130 | 33.150 | -0.060% | 33.290 | **仍缺** |
+| 00929 | 2026-12-31 10:50:20 | 23.490 | 23.490 | 0.000% | 23.240 | **仍缺** |
 來源：https://mis.twse.com.tw/stock/data/all_etf.txt。欄位 f 是**估計淨值**；h 是**上一營業日淨值**，並非該顯示日期的正式NAV。
 
 ## ETF原始參考入口
@@ -88,15 +88,15 @@
 
 | 來源 | 狀態 | 原始資料日期 | 筆數 | 網址 |
 |---|---|---|---:|---|
-| twse_stocks | ok | 2026-12-30 | 1698 | https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261230&type=ALLBUT0999&response=json |
-| twse_index | ok | 2026-12-30 | 21 | https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261230&response=json |
+| twse_stocks | ok | 2026-12-30 | 1406 | https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL |
+| twse_index | ok | 2026-12-30 | 21 | https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK |
 | twse_institutional | ok | 2026-12-30 | 1306 | https://www.twse.com.tw/rwd/zh/fund/T86?date=20261230&selectType=ALLBUT0999&response=json |
 | twse_margin | ok | 2026-12-30 | 1324 | https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261230&selectType=ALL&response=json |
-| taifex_futures | ok | 2026-12-30 | 6 | https://www.taifex.com.tw/cht/3/futDailyMarketReport |
+| taifex_futures | ok | 2026-12-30 | 6 | https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryDate=2026%2F12%2F30&commodity_id=TX&MarketCode=0 |
 | taifex_put_call | ok | 2026-12-30 | 1 | https://www.taifex.com.tw/cht/3/pcRatio |
 | taifex_institutional | ok | 2026-12-30 | 1 | https://www.taifex.com.tw/cht/3/futContractsDate |
 | tpex_stocks | ok | 2026-12-30 | 1028 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
-| twse_mis_etf | ok | 未證實 | 367 | https://mis.twse.com.tw/stock/data/all_etf.txt |
+| twse_mis_etf | ok | 未證實 | 376 | https://mis.twse.com.tw/stock/data/all_etf.txt |
 | sitca_formal_nav | ok | 2026-12-30 | 4503 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
 | cbc_usd_twd | ok | 2026-12-30 | 4719 | https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day |
 | us_sp500 | ok | 2026-12-30 | 3 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |

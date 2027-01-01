@@ -1,14 +1,30 @@
 {
   "data_gaps": [
+    "正式ETF NAV僅 0/5：缺 00922, 00918, 00878, 0056, 00929；SITCA來源 ok",
     "期交所Put/Call比率仍需數值核算或發布比率欄位不一致",
     "台指期外資未平倉淨口數尚未完成欄位核算",
     "taifex_futures: HTTPError: HTTP Error 403: Forbidden",
     "taifex_put_call: HTTPError: HTTP Error 403: Forbidden",
     "taifex_institutional: HTTPError: HTTP Error 403: Forbidden",
+    "twse_index: data date 2026-12-31, expected weekday 2027-01-01 (market holiday must be checked before deciding stale)",
+    "twse_stocks: data date 2026-12-31, expected weekday 2027-01-01 (market holiday must be checked before deciding stale)",
+    "twse_institutional: data date 2026-12-31, expected weekday 2027-01-01 (market holiday must be checked before deciding stale)",
+    "twse_margin: data date 2026-12-31, expected weekday 2027-01-01 (market holiday must be checked before deciding stale)",
+    "tpex_stocks: data date 2026-12-31, expected weekday 2027-01-01 (market holiday must be checked before deciding stale)",
     "台指近月OHLC: 無足夠可核實資料行",
-    "taifex_futures: date None, expected weekday 2026-12-31; verify actual exchange holiday/session",
-    "taifex_put_call: date None, expected weekday 2026-12-31; verify actual exchange holiday/session",
-    "taifex_institutional: date None, expected weekday 2026-12-31; verify actual exchange holiday/session"
+    "taifex_futures: date None, expected weekday 2027-01-01; verify actual exchange holiday/session",
+    "taifex_put_call: date None, expected weekday 2027-01-01; verify actual exchange holiday/session",
+    "taifex_institutional: date None, expected weekday 2027-01-01; verify actual exchange holiday/session",
+    "cbc_usd_twd: date 2026-12-31, expected weekday 2027-01-01; verify actual exchange holiday/session",
+    "00922: expected date 2027-01-01 close not verified",
+    "00918: expected date 2027-01-01 close not verified",
+    "00878: expected date 2027-01-01 close not verified",
+    "0056: expected date 2027-01-01 close not verified",
+    "00929: expected date 2027-01-01 close not verified",
+    "3481: expected date 2027-01-01 close not verified",
+    "00701: expected date 2027-01-01 close not verified",
+    "2330: expected date 2027-01-01 close not verified",
+    "Expected-date formal NAV matched 0/5"
   ],
   "etf_reference_urls": {
     "0056": "https://www.yuantaetfs.com/tradeInfo/comparison/0056/realtime",
@@ -17,61 +33,10 @@
     "00922": "https://www.cathaysite.com.tw/ETF/estimate?ETFTypeId=01&keyword=",
     "00929": "https://www.fhtrust.com.tw/ETF/etf_data_value"
   },
-  "expected_taiwan_weekday": "2026-12-31",
-  "generated_at_taipei": "2027-01-01T11:44:14.573976+08:00",
+  "expected_taiwan_weekday": "2027-01-01",
+  "generated_at_taipei": "2027-01-02T00:42:17.372391+08:00",
   "market": {
-    "etf_formal_nav": {
-      "0056": {
-        "close_price_twd": 45.46,
-        "currency": "TWD",
-        "date": "2026-12-31",
-        "formal_nav_twd": 45.32,
-        "premium_discount_pct": 0.30891,
-        "source": "sitca_formal_nav",
-        "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-        "verified": true
-      },
-      "00878": {
-        "close_price_twd": 28.35,
-        "currency": "TWD",
-        "date": "2026-12-31",
-        "formal_nav_twd": 28.31,
-        "premium_discount_pct": 0.14129,
-        "source": "sitca_formal_nav",
-        "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-        "verified": true
-      },
-      "00918": {
-        "close_price_twd": 28.18,
-        "currency": "TWD",
-        "date": "2026-12-31",
-        "formal_nav_twd": 28.08,
-        "premium_discount_pct": 0.35613,
-        "source": "sitca_formal_nav",
-        "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-        "verified": true
-      },
-      "00922": {
-        "close_price_twd": 33.1,
-        "currency": "TWD",
-        "date": "2026-12-31",
-        "formal_nav_twd": 33.08,
-        "premium_discount_pct": 0.06046,
-        "source": "sitca_formal_nav",
-        "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-        "verified": true
-      },
-      "00929": {
-        "close_price_twd": 23.41,
-        "currency": "TWD",
-        "date": "2026-12-31",
-        "formal_nav_twd": 23.34,
-        "premium_discount_pct": 0.29991,
-        "source": "sitca_formal_nav",
-        "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-        "verified": true
-      }
-    },
+    "etf_formal_nav": {},
     "etf_mis_indicative": {
       "0056": {
         "display_price_twd": 45.46,
@@ -367,7 +332,7 @@
         "date": "2026-12-31",
         "quote_status": "daily_close_candidate_secondary",
         "raw_timestamp": 1798727400,
-        "retrieved_at_taipei": "2027-01-01T11:45:04.575794+08:00",
+        "retrieved_at_taipei": "2027-01-02T00:43:17.378981+08:00",
         "source": "Yahoo Finance secondary, undocumented API",
         "verified_date_and_value": true,
         "verified_final_close": false
@@ -379,31 +344,31 @@
         "date": "2026-12-31",
         "quote_status": "daily_close_candidate_secondary",
         "raw_timestamp": 1798727400,
-        "retrieved_at_taipei": "2027-01-01T11:45:06.032489+08:00",
+        "retrieved_at_taipei": "2027-01-02T00:43:18.765420+08:00",
         "source": "Yahoo Finance secondary, undocumented API",
         "verified_date_and_value": true,
         "verified_final_close": false
       },
       "nasdaq": {
-        "close": 24493.16796875,
+        "close": 24493.169921875,
         "currency": "USD_or_index_points",
         "daily_bar_date_basis": "america_new_york_exchange_date",
         "date": "2026-12-31",
         "quote_status": "daily_close_candidate_secondary",
         "raw_timestamp": 1798727400,
-        "retrieved_at_taipei": "2027-01-01T11:45:04.311822+08:00",
+        "retrieved_at_taipei": "2027-01-02T00:43:17.124216+08:00",
         "source": "Yahoo Finance secondary, undocumented API",
         "verified_date_and_value": true,
         "verified_final_close": false
       },
       "nasdaq100": {
-        "close": 27264.361328125,
+        "close": 27264.359375,
         "currency": "USD_or_index_points",
         "daily_bar_date_basis": "america_new_york_exchange_date",
         "date": "2026-12-31",
         "quote_status": "daily_close_candidate_secondary",
         "raw_timestamp": 1798727400,
-        "retrieved_at_taipei": "2027-01-01T11:45:04.925968+08:00",
+        "retrieved_at_taipei": "2027-01-02T00:43:17.647893+08:00",
         "source": "Yahoo Finance secondary, undocumented API",
         "verified_date_and_value": true,
         "verified_final_close": false
@@ -415,19 +380,19 @@
         "date": "2026-12-31",
         "quote_status": "daily_close_candidate_secondary",
         "raw_timestamp": 1798727400,
-        "retrieved_at_taipei": "2027-01-01T11:45:05.744991+08:00",
+        "retrieved_at_taipei": "2027-01-02T00:43:18.488205+08:00",
         "source": "Yahoo Finance secondary, undocumented API",
         "verified_date_and_value": true,
         "verified_final_close": false
       },
       "sox": {
-        "close": 9339.9208984375,
+        "close": 9339.919921875,
         "currency": "USD_or_index_points",
         "daily_bar_date_basis": "america_new_york_exchange_date",
         "date": "2026-12-31",
         "quote_status": "daily_close_candidate_secondary",
         "raw_timestamp": 1798727400,
-        "retrieved_at_taipei": "2027-01-01T11:45:05.186729+08:00",
+        "retrieved_at_taipei": "2027-01-02T00:43:17.914445+08:00",
         "source": "Yahoo Finance secondary, undocumented API",
         "verified_date_and_value": true,
         "verified_final_close": false
@@ -439,7 +404,7 @@
         "date": "2026-12-31",
         "quote_status": "daily_close_candidate_secondary",
         "raw_timestamp": 1798727400,
-        "retrieved_at_taipei": "2027-01-01T11:45:04.049170+08:00",
+        "retrieved_at_taipei": "2027-01-02T00:43:16.868616+08:00",
         "source": "Yahoo Finance secondary, undocumented API",
         "verified_date_and_value": true,
         "verified_final_close": false
@@ -451,7 +416,7 @@
         "date": "2026-12-31",
         "quote_status": "daily_close_candidate_secondary",
         "raw_timestamp": 1798727400,
-        "retrieved_at_taipei": "2027-01-01T11:45:05.457716+08:00",
+        "retrieved_at_taipei": "2027-01-02T00:43:18.207231+08:00",
         "source": "Yahoo Finance secondary, undocumented API",
         "verified_date_and_value": true,
         "verified_final_close": false
@@ -461,110 +426,119 @@
       "date": "2026-12-31",
       "source": "cbc_usd_twd",
       "unit": "TWD/USD",
+      "url": "https://www.cbc.gov.tw/tw/lp-645-1-1-60.html",
       "usd_twd_close": 33.088,
       "verified": true
     }
   },
   "metrics": {
-    "cbc_usd_twd_verified": true,
-    "etf_formal_nav_ok": 5,
+    "cbc_usd_twd_verified": false,
+    "etf_formal_nav_ok": 0,
     "etf_formal_nav_target": 5,
     "etf_indicative_rows_ok": 5,
     "put_call_ratios_verified": false,
     "sources_ok": 16,
     "sources_total": 19,
     "taifex_foreign_oi_verified": false,
-    "taiwan_prices_ok": 8,
+    "taiwan_prices_ok": 0,
     "taiwan_prices_target": 8,
     "twse_institutional_tickers_verified": 8,
     "us_quotes_stale_or_unsynchronized": 0
   },
   "privacy": "public_market_data_only_no_personal_portfolio",
   "readiness": "partial",
-  "reference_date_taipei": "2027-01-01",
+  "reference_date_taipei": "2027-01-02",
   "schema_version": "0.6",
   "sources": {
     "cbc_usd_twd": {
-      "bytes": 192202,
-      "content_type": "application/json; charset=utf-8",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:45:02.440831+08:00",
-      "row_count": 4720,
-      "sha256": "23d4ea9ca86c3bab1fecb3a5a6c227d0c47fb97d85c8cef01388ba33df83c059",
+      "prior_api": {
+        "bytes": 192202,
+        "content_type": "application/json; charset=utf-8",
+        "http_status": 200,
+        "retrieved_at": "2027-01-02T00:43:13.609011+08:00",
+        "row_count": 4720,
+        "sha256": "23d4ea9ca86c3bab1fecb3a5a6c227d0c47fb97d85c8cef01388ba33df83c059",
+        "source_date": "2026-12-31",
+        "status": "ok",
+        "url": "https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day"
+      },
+      "retrieved_at": "2027-01-02T00:43:14.762225+08:00",
+      "sha256": "07ae11dbb3acb8438b9df3cbc449c7e83ebb83bdcd6c31f2127fc06848dd2bef",
       "source_date": "2026-12-31",
       "status": "ok",
-      "url": "https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day"
+      "url": "https://www.cbc.gov.tw/tw/lp-645-1-1-60.html"
     },
     "sitca_formal_nav": {
-      "bytes": 624731,
+      "bytes": 2941,
       "content_type": "application/octet-stream",
       "http_status": 200,
-      "matched_formal_nav_count": 5,
+      "matched_formal_nav_count": 0,
       "parse_issues": [],
-      "retrieved_at": "2027-01-01T11:44:58.043806+08:00",
-      "row_count": 4498,
-      "sha256": "0451c8c75b27eb18f0a53a642eaec1e65841f24490a4a62fb70c941eb34584ee",
+      "retrieved_at": "2027-01-02T00:43:12.368092+08:00",
+      "row_count": 23,
+      "sha256": "38ff46bfbf5a7a55639073d2b6244b18e905ef54a16e7a9f3c44795ea6ce9820",
       "source_date": "2026-12-31",
       "status": "ok",
       "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv"
     },
     "taifex_futures": {
       "issue": "HTTPError: HTTP Error 403: Forbidden",
-      "retrieved_at": "2027-01-01T11:44:21.334330+08:00",
+      "retrieved_at": "2027-01-02T00:42:23.608001+08:00",
       "status": "error",
       "url": "https://openapi.taifex.com.tw/v1/DailyMarketReportFut",
       "v06_fallback_attempts": [
         {
           "issue": "HTTPError: HTTP Error 403: Forbidden",
-          "retrieved_at": "2027-01-01T11:44:22.440171+08:00",
+          "retrieved_at": "2027-01-02T00:42:24.683740+08:00",
           "status": "error",
           "url": "https://www.taifex.com.tw/cht/3/futDailyMarketReport"
         },
         {
           "issue": "HTTPError: HTTP Error 403: Forbidden",
-          "retrieved_at": "2027-01-01T11:44:23.563220+08:00",
+          "retrieved_at": "2027-01-02T00:42:25.961779+08:00",
           "status": "error",
-          "url": "https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryDate=2026%2F12%2F31&commodity_id=TX&MarketCode=0"
+          "url": "https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryDate=2027%2F01%2F01&commodity_id=TX&MarketCode=0"
         }
       ]
     },
     "taifex_institutional": {
       "issue": "HTTPError: HTTP Error 403: Forbidden",
-      "retrieved_at": "2027-01-01T11:44:28.646246+08:00",
+      "retrieved_at": "2027-01-02T00:42:30.646505+08:00",
       "status": "error",
       "url": "https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate",
       "v06_fallback_attempts": [
         {
           "issue": "HTTPError: HTTP Error 403: Forbidden",
-          "retrieved_at": "2027-01-01T11:44:29.725001+08:00",
+          "retrieved_at": "2027-01-02T00:42:31.690841+08:00",
           "status": "error",
           "url": "https://www.taifex.com.tw/cht/3/futContractsDate"
         },
         {
           "issue": "HTTPError: HTTP Error 403: Forbidden",
-          "retrieved_at": "2027-01-01T11:44:30.847406+08:00",
+          "retrieved_at": "2027-01-02T00:42:32.736824+08:00",
           "status": "error",
-          "url": "https://www.taifex.com.tw/cht/3/futContractsDate?queryDate=2026%2F12%2F31"
+          "url": "https://www.taifex.com.tw/cht/3/futContractsDate?queryDate=2027%2F01%2F01"
         }
       ]
     },
     "taifex_put_call": {
       "issue": "HTTPError: HTTP Error 403: Forbidden",
-      "retrieved_at": "2027-01-01T11:44:24.882032+08:00",
+      "retrieved_at": "2027-01-02T00:42:27.251776+08:00",
       "status": "error",
       "url": "https://openapi.taifex.com.tw/v1/PutCallRatio",
       "v06_fallback_attempts": [
         {
           "issue": "HTTPError: HTTP Error 403: Forbidden",
-          "retrieved_at": "2027-01-01T11:44:26.049925+08:00",
+          "retrieved_at": "2027-01-02T00:42:28.302906+08:00",
           "status": "error",
           "url": "https://www.taifex.com.tw/cht/3/pcRatio"
         },
         {
           "issue": "HTTPError: HTTP Error 403: Forbidden",
-          "retrieved_at": "2027-01-01T11:44:27.233416+08:00",
+          "retrieved_at": "2027-01-02T00:42:29.348620+08:00",
           "status": "error",
-          "url": "https://www.taifex.com.tw/cht/3/pcRatio?queryStartDate=2026%2F12%2F31&queryEndDate=2026%2F12%2F31"
+          "url": "https://www.taifex.com.tw/cht/3/pcRatio?queryStartDate=2027%2F01%2F01&queryEndDate=2027%2F01%2F01"
         }
       ]
     },
@@ -572,7 +546,7 @@
       "bytes": 361878,
       "content_type": "application/json",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:44:32.204062+08:00",
+      "retrieved_at": "2027-01-02T00:42:34.038131+08:00",
       "row_count": 1028,
       "sha256": "0ff19b50cfb42e1110ec76fdbf9a69005be86db378229a3aa6b1e458832412d3",
       "source_date": "2026-12-31",
@@ -582,8 +556,22 @@
     "twse_index": {
       "bytes": 3022,
       "content_type": "application/json",
+      "fallback_attempts": [
+        {
+          "issue": "official_report_status_很抱歉，沒有符合條件的資料!",
+          "source_date": null,
+          "status": "error",
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20270101&response=json"
+        },
+        {
+          "issue": "official_report_status_很抱歉，沒有符合條件的資料!",
+          "source_date": null,
+          "status": "error",
+          "url": "https://www.twse.com.tw/exchangeReport/FMTQIK?date=20270101&response=json"
+        }
+      ],
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:44:16.644621+08:00",
+      "retrieved_at": "2027-01-02T00:42:20.394719+08:00",
       "row_count": 22,
       "sha256": "189ac005561d4231ab7aaa4de04b90e59a34557877305d458cf405a199f34524",
       "source_date": "2026-12-31",
@@ -594,7 +582,13 @@
       "bytes": 188529,
       "content_type": "application/json;charset=UTF-8",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:44:17.442491+08:00",
+      "prior_attempts": [
+        {
+          "date": "2027-01-01",
+          "issue": "official_report_status_很抱歉，沒有符合條件的資料!"
+        }
+      ],
+      "retrieved_at": "2027-01-02T00:42:22.109771+08:00",
       "row_count": 1328,
       "sha256": "9636ca165416b98736abf7a9760fd5749117ee1e46062a6888b84149e07720a3",
       "source_date": "2026-12-31",
@@ -605,7 +599,13 @@
       "bytes": 130189,
       "content_type": "application/json;charset=UTF-8",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:44:20.130809+08:00",
+      "prior_attempts": [
+        {
+          "date": "2027-01-01",
+          "issue": "official_report_status_很抱歉，沒有符合條件的資料"
+        }
+      ],
+      "retrieved_at": "2027-01-02T00:42:22.972271+08:00",
       "row_count": 1323,
       "sha256": "8b03db25a9a4976bc6a137e7553bb7c34959808f33b1b978e68568dc8ad75e45",
       "source_date": "2026-12-31",
@@ -617,9 +617,9 @@
       "http_status": 200,
       "latest_display_date": "2026-12-31",
       "matched_codes": 5,
-      "retrieved_at": "2027-01-01T11:44:57.200531+08:00",
+      "retrieved_at": "2027-01-02T00:43:11.159979+08:00",
       "row_count": 376,
-      "sha256": "36c6aa09cf9a3456ae6cc906de4288160a20fcefcbc81ca958aacdfcbeb09ac1",
+      "sha256": "b523291b43e03dd92d5283420d518be697de74bb6100db6ea56f6486e3e165e1",
       "status": "ok",
       "trust_level": "TWSE_MIS_issuer_supplied_indicative",
       "url": "https://mis.twse.com.tw/stock/data/all_etf.txt"
@@ -627,8 +627,22 @@
     "twse_stocks": {
       "bytes": 323714,
       "content_type": "application/json",
+      "fallback_attempts": [
+        {
+          "issue": "official_report_status_很抱歉，沒有符合條件的資料!",
+          "source_date": null,
+          "status": "error",
+          "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20270101&type=ALLBUT0999&response=json"
+        },
+        {
+          "issue": "official_report_status_很抱歉，沒有符合條件的資料!",
+          "source_date": null,
+          "status": "error",
+          "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?date=20270101&type=ALLBUT0999&response=json"
+        }
+      ],
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:44:14.574003+08:00",
+      "retrieved_at": "2027-01-02T00:42:17.372412+08:00",
       "row_count": 1406,
       "sha256": "0b1e1400eb8153b5687fb3a56cec7208fcbf3cf15842e3eca6715fb9ffff189e",
       "source_date": "2026-12-31",
@@ -638,9 +652,9 @@
     "us_dow": {
       "content_type": "application/json;charset=utf-8",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:45:04.575794+08:00",
+      "retrieved_at": "2027-01-02T00:43:17.378981+08:00",
       "row_count": 4,
-      "sha256": "f68c30597aae31c6ed7c4383a2b5a15b8c5939456fcbb19525884b906ce0c689",
+      "sha256": "124a7956c909f5143af72bcf671ef3480ad4daddc907099dd94e2d0b85d1d1b8",
       "source_date": "2026-12-31",
       "status": "ok",
       "trust_level": "secondary_unofficial",
@@ -649,9 +663,9 @@
     "us_ewt": {
       "content_type": "application/json;charset=utf-8",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:45:06.032489+08:00",
+      "retrieved_at": "2027-01-02T00:43:18.765420+08:00",
       "row_count": 4,
-      "sha256": "bf3355c13e28e23b2964ada6b42997d9407e8b2adfb48b0851d37df74003f714",
+      "sha256": "fd253826c0724c22364e49ae8da9bbf615e7e7aea70fac7d4de467ad9f4342e1",
       "source_date": "2026-12-31",
       "status": "ok",
       "trust_level": "secondary_unofficial",
@@ -660,9 +674,9 @@
     "us_nasdaq": {
       "content_type": "application/json;charset=utf-8",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:45:04.311822+08:00",
+      "retrieved_at": "2027-01-02T00:43:17.124216+08:00",
       "row_count": 4,
-      "sha256": "a822d602b32335605b09a6c9335fc7cffdbaac68ded10e21796673bd9d492372",
+      "sha256": "4555d0137f7db5c5e7f58c7de21682230b6fdafcd96b7caabed39b6f779721a7",
       "source_date": "2026-12-31",
       "status": "ok",
       "trust_level": "secondary_unofficial",
@@ -671,9 +685,9 @@
     "us_nasdaq100": {
       "content_type": "application/json;charset=utf-8",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:45:04.925968+08:00",
+      "retrieved_at": "2027-01-02T00:43:17.647893+08:00",
       "row_count": 4,
-      "sha256": "c9dfb5a848ec48a1dbe3d9505218d62b27639f389bfff915df36cb4dbb815b38",
+      "sha256": "4615a540bfcf56599dd2be3a48989b626e3bd4fffa64290bc4411ec0fdbb71d1",
       "source_date": "2026-12-31",
       "status": "ok",
       "trust_level": "secondary_unofficial",
@@ -682,9 +696,9 @@
     "us_nvidia": {
       "content_type": "application/json;charset=utf-8",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:45:05.744991+08:00",
+      "retrieved_at": "2027-01-02T00:43:18.488205+08:00",
       "row_count": 4,
-      "sha256": "614cf985377e4c2f9b68a4500b777b3c7e8b6f20aa8ca3f2f07bdbc1dd05095f",
+      "sha256": "f185c6e037e94afc7c816c07af3d5cf9b4eee1b6a03cdc938468656a703d9763",
       "source_date": "2026-12-31",
       "status": "ok",
       "trust_level": "secondary_unofficial",
@@ -693,9 +707,9 @@
     "us_sox": {
       "content_type": "application/json;charset=utf-8",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:45:05.186729+08:00",
+      "retrieved_at": "2027-01-02T00:43:17.914445+08:00",
       "row_count": 4,
-      "sha256": "cce3441e62bcd26ccdda7e9758918ab7d2e4dfe9f959573fabb2186f557720d8",
+      "sha256": "8e4e34685e42403b1532f5bccac5ef408ad90572c30d315dcfff8985d85ad74e",
       "source_date": "2026-12-31",
       "status": "ok",
       "trust_level": "secondary_unofficial",
@@ -704,9 +718,9 @@
     "us_sp500": {
       "content_type": "application/json;charset=utf-8",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:45:04.049170+08:00",
+      "retrieved_at": "2027-01-02T00:43:16.868616+08:00",
       "row_count": 4,
-      "sha256": "760395a11adf255dfab4c656c1b24b8ed4603b96b0c1ca033525a590485d557b",
+      "sha256": "3ccaae4beeaf339eec291c08a3ff8aff9527829078d31e34d566136545d0ef86",
       "source_date": "2026-12-31",
       "status": "ok",
       "trust_level": "secondary_unofficial",
@@ -715,9 +729,9 @@
     "us_tsm_adr": {
       "content_type": "application/json;charset=utf-8",
       "http_status": 200,
-      "retrieved_at": "2027-01-01T11:45:05.457716+08:00",
+      "retrieved_at": "2027-01-02T00:43:18.207231+08:00",
       "row_count": 4,
-      "sha256": "e85d0ac14651c5dffe06df59d67d209ca928d06b8454d23b1cac48c71ea791d4",
+      "sha256": "ec264122265e067e6403d826ca80139fe28f896bd17719e8ff6c1eb515eaba15",
       "source_date": "2026-12-31",
       "status": "ok",
       "trust_level": "secondary_unofficial",

@@ -1,6 +1,6 @@
 # 台股公開行情查證快照（機器生成，非交易建議）
 
-產生時間（台北）：2027-01-01T11:44:14.573976+08:00
+產生時間（台北）：2027-01-02T00:42:17.372391+08:00
 資料完整性：**partial**；來源基本日期/連線檢查 16/19（不等於P0驗收）
 > 這是行情證據底稿，不是完整盤前研究。任何缺口都不能視為0或正常。
 
@@ -17,10 +17,10 @@
 - 3481：收盤 30.05 TWD，資料日 2026-12-31；來源：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL
 - dow：49520.78125，資料日 2026-12-31，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 - ewt：75.22000122070312，資料日 2026-12-31，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq：24493.16796875，資料日 2026-12-31，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- nasdaq100：27264.361328125，資料日 2026-12-31，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq：24493.169921875，資料日 2026-12-31，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- nasdaq100：27264.359375，資料日 2026-12-31，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 - nvidia：134.85000610351562，資料日 2026-12-31，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
-- sox：9339.9208984375，資料日 2026-12-31，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
+- sox：9339.919921875，資料日 2026-12-31，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 - sp500：7265.60986328125，資料日 2026-12-31，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 - tsm_adr：339.0899963378906，資料日 2026-12-31，daily_close_candidate_secondary，Yahoo Finance secondary, undocumented API（非官方，需交叉驗證）
 
@@ -40,13 +40,7 @@
 
 ## 五檔ETF正式NAV與同日收盤折溢價（政府公開資料）
 
-| ETF | NAV日期 | 收盤價 | 正式淨值 | 正式折溢價 | 原始網址 |
-|---|---|---:|---:|---:|---|
-| 0056 | 2026-12-31 | 45.460 | 45.3200 | +0.309% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
-| 00878 | 2026-12-31 | 28.350 | 28.3100 | +0.141% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
-| 00918 | 2026-12-31 | 28.180 | 28.0800 | +0.356% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
-| 00922 | 2026-12-31 | 33.100 | 33.0800 | +0.060% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
-| 00929 | 2026-12-31 | 23.410 | 23.3400 | +0.300% | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
+目前沒有任何與收盤價同日、幣別及基金代碼經核對的正式NAV；不可用iNAV替代。
 
 央行銀行間USD/TWD收盤：33.088（2026-12-31）
 
@@ -90,8 +84,8 @@
 | taifex_institutional | error | 未證實 | 0 | https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate |
 | tpex_stocks | ok | 2026-12-31 | 1028 | https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes |
 | twse_mis_etf | ok | 未證實 | 376 | https://mis.twse.com.tw/stock/data/all_etf.txt |
-| sitca_formal_nav | ok | 2026-12-31 | 4498 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
-| cbc_usd_twd | ok | 2026-12-31 | 4720 | https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day |
+| sitca_formal_nav | ok | 2026-12-31 | 23 | https://www.sitca.org.tw/MemberK0000/F/03/nav.csv |
+| cbc_usd_twd | ok | 2026-12-31 | 0 | https://www.cbc.gov.tw/tw/lp-645-1-1-60.html |
 | us_sp500 | ok | 2026-12-31 | 4 | https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=7d |
 | us_nasdaq | ok | 2026-12-31 | 4 | https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=7d |
 | us_dow | ok | 2026-12-31 | 4 | https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&range=7d |
